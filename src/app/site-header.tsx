@@ -58,7 +58,7 @@ export function SiteHeader({ current, currentService }: { current: "home" | "abo
           </Link>
 
           <div className="header-contact">
-            <a className="contact-chip" href="https://www.google.com/maps/search/?api=1&amp;query=125+South+Main+Street+New+City+NY+10956" target="_blank" rel="noopener">
+            <a className="contact-chip" href="https://www.google.com/maps/search/?api=1&amp;query=New+City+Acupuncture+%26+Wellness+Center+New+City+NY&amp;query_place_id=ChIJFVn1tvvCwokR2vQx18-_UPE" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" strokeWidth="2" /><circle cx="12" cy="10" r="2.5" fill="currentColor" /></svg><SiteCopy scope={"shared"} id={"site-header-contact-chip"}>
               125 South Main Street, New City, NY 10956
             </SiteCopy></a>
@@ -94,6 +94,7 @@ export function SiteHeader({ current, currentService }: { current: "home" | "abo
                 <Link href="/services/chinese-herbal-medicine/" aria-current={currentService === "chinese-herbal-medicine" ? "page" : undefined} onClick={closeMenus}><SiteCopy scope={"shared"} id={"site-header-link-8"}>Chinese Herbal Medicine</SiteCopy></Link>
                 <Link href="/services/gua-sha/" aria-current={currentService === "gua-sha" ? "page" : undefined} onClick={closeMenus}><SiteCopy scope={"shared"} id={"site-header-link-9"}>Gua-Sha</SiteCopy></Link>
                 <Link href="/services/qi-gong/" aria-current={currentService === "qi-gong" ? "page" : undefined} onClick={closeMenus}><SiteCopy scope={"shared"} id={"site-header-link-10"}>Qi-Gong</SiteCopy></Link>
+                <Link href="/services/wellness-coaching/" aria-current={currentService === "wellness-coaching" ? "page" : undefined} onClick={closeMenus}><SiteCopy scope="shared" id="site-header-coaching">Wellness Coaching</SiteCopy></Link>
               </div>
             </div>
             <Link className={current === "faqs" ? "nav-link active" : "nav-link"} aria-current={current === "faqs" ? "page" : undefined} href="/faqs/" onClick={closeMenus}><SiteCopy scope={"shared"} id={"site-header-link-11"}>FAQs</SiteCopy></Link>

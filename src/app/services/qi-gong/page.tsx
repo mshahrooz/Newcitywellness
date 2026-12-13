@@ -1,4 +1,3 @@
-import { BuilderAnchor, SiteCopy } from "../../builder-page"
 import type { Metadata } from "next"
 import { ServiceDetailPage } from "../service-detail-page"
 
@@ -6,18 +5,6 @@ export const metadata: Metadata = {
   title: "Qi-Gong in New City, NY | New City Wellness",
   description: "Explore Qi-Gong at New City Acupuncture & Wellness Center and learn what to expect from guided practice in gentle movement, posture, and breathing.",
 }
-
-const visitSteps = [
-  { title: "Talk about how you move", copy: "Share your goals, any movements that feel difficult, and whether you would prefer to practice seated or standing." },
-  { title: "Learn a few gentle movements", copy: "Your instructor guides you through simple postures and slow, flowing movements. Take your time and ask for an adjustment if a movement feels uncomfortable." },
-  { title: "Bring movement and breath together", copy: "Practice moving at an easy pace while paying attention to your breath and posture. Ask which movements you can comfortably practice on your own." },
-]
-
-const questions = [
-  { title: "Do I need experience to begin?", copy: "No. You can start with a few basic postures and movements and learn them at your own pace." },
-  { title: "Can I practice Qi-Gong seated?", copy: "Yes. Qi-Gong can be practiced seated, standing, walking, or lying down, depending on the form. Let your instructor know what is comfortable for you." },
-  { title: "How is Qi-Gong different from Tai Chi?", copy: "Both can combine movement, breathing, and attention. Tai Chi grew out of a martial art and often uses longer sequences. Qi-Gong can include simpler repeated movements, still postures, or breathing exercises." },
-]
 
 export default function QiGongPage() {
   return (
@@ -28,15 +15,30 @@ export default function QiGongPage() {
       description="Gentle movement, mindful breathing, and quiet focus. Learn the practice at your own pace in New City, NY."
       heroPhoto={{ path: "qi-gong/hero-outdoor-practice.webp", width: 1000, height: 668 }}
       photo={{ path: "qi-gong/practice", height: 667, alt: "A group practicing slow, coordinated movements in a bright studio" }}
-      visitSteps={visitSteps}
-      questions={questions}
-      bookingCopy="New to Qi-Gong? Call the center to ask about guided practice, or book a visit online."
+      bookingCopy="Call to arrange private Qi-Gong instruction in New City or a virtual session."
+      supplementTitle="Videos & group"
       intro={
         <>
-          <BuilderAnchor page="qi-gong" section="practice" id="intro-after-1"><p><SiteCopy scope="qi-gong" id="intro-copy-1">Qi-Gong, also spelled qigong, is a traditional Chinese practice that brings together gentle movement, breathing, and meditation. <em>Qi</em> is often translated as “life energy,” and <em>gong</em> refers to the work of cultivating it through practice.</SiteCopy></p></BuilderAnchor>
-          <BuilderAnchor page="qi-gong" section="practice" id="intro-after-2"><p><SiteCopy scope="qi-gong" id="intro-copy-2">At New City Acupuncture &amp; Wellness Center, the focus is on learning simple movements with attention to posture and breathing. Some forms are practiced standing or walking, while others can be done sitting or lying down.</SiteCopy></p></BuilderAnchor>
-          <BuilderAnchor page="qi-gong" section="practice" id="intro-after-3"><p><SiteCopy scope="qi-gong" id="intro-copy-3">People often practice Qi-Gong for relaxation or to work on balance and ease of movement. </SiteCopy><a href="https://www.nccih.nih.gov/health/qigong-what-you-need-to-know"><SiteCopy scope="qi-gong" id="intro-copy-4">Learn more about Qi-Gong from the NIH.</SiteCopy></a></p></BuilderAnchor>
+          <p>Qi-Gong brings slow movement, breathing and body awareness together. During a visit, Mordechai may guide you through a movement and help you notice what changes when you soften your shoulders or slow your breath.</p>
+          <h3>Private and virtual instruction</h3>
+          <p>Learn one-on-one at the clinic or by video. You can practice seated or standing, ask questions as you move and take a short sequence home. You can also learn Qi-Gong on its own, without booking acupuncture.</p>
         </>
+      }
+      supplement={
+        <div className="learning-grid">
+          <div>
+            <span className="eyebrow">Wellness education videos</span>
+            <h2>Ba Duan Jin</h2>
+            <p>Also known as the Eight Brocades, this sequence pairs eight movements with a steady breath. Ask Mordechai about learning the sequence and visit the clinic’s channel for wellness videos.</p>
+            <a className="text-link" href="https://www.youtube.com/@NewCityAcuandWellness/videos" target="_blank" rel="noopener noreferrer">Visit our YouTube channel ↗</a>
+          </div>
+          <div>
+            <span className="eyebrow">Stay connected</span>
+            <h2>WhatsApp Wellness Education</h2>
+            <p>Join the clinic’s free group for practical tips on Qi-Gong, breathing exercises, acupressure and healthy living.</p>
+            <a className="text-link" href="https://chat.whatsapp.com/CAVA0CZ3FOH5ynfZUuRSWB" target="_blank" rel="noopener noreferrer">Join the WhatsApp group ↗</a>
+          </div>
+        </div>
       }
     />
   )

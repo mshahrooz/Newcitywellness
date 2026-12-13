@@ -20,8 +20,8 @@ const phone = "tel:+18455792428"
 
 const benefits = [
   ["01", "Visit limits", "How many acupuncture visits your plan may cover."],
-  ["02", "Deductible & copay", "Whether a deductible or copay applies to your visits."],
-  ["03", "Treatment coverage", "What portion of the cost your plan may cover."],
+  ["02", "Out-of-pocket costs", "Your deductible, copay or coinsurance."],
+  ["03", "Acupuncture coverage", "Which acupuncture services your plan covers."],
 ]
 
 export default function InsurancePage() {
@@ -43,8 +43,8 @@ export default function InsurancePage() {
               </nav>
               <h1 id="insurance-title" data-editor-field="hero-title">{editorValue("insurance", "hero-title", "Does your insurance cover acupuncture?")}</h1>
               <div className="gold-rule" aria-hidden="true" />
-              <p data-editor-field="hero-description"><FieldText page={"insurance"} id={"hero-description"}>{editorValue("insurance", "hero-description", "Our New City clinic can help you check your acupuncture benefits before your visit.")}</FieldText></p>
-              <a className="btn btn-gold insurance-hero-link" href="#verify-benefits"><SiteCopy scope={"insurance"} id={"insurance-btn"}>Check My Benefits </SiteCopy><span className="arrow" aria-hidden="true">↓</span></a>
+              <p data-editor-field="hero-description"><FieldText page={"insurance"} id={"hero-description"}>{editorValue("insurance", "hero-description", "Our New City clinic helps you check your out-of-network acupuncture benefits before your visit.")}</FieldText></p>
+              <a className="btn btn-gold insurance-hero-link" href="#verify-benefits"><SiteCopy scope={"insurance"} id={"insurance-btn"}>Verify My Benefits </SiteCopy><span className="arrow" aria-hidden="true">↓</span></a>
             </div>
           </div>
         </section></NativeSection>
@@ -81,7 +81,7 @@ export default function InsurancePage() {
                 loading="lazy"
                 referrerPolicy="strict-origin-when-cross-origin"
                 width="1024"
-                height="2800"
+                height="990"
               />
             </div>
           </div>

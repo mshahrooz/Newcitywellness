@@ -96,3 +96,11 @@
 @media (max-width: 600px) {
   .ncw-faqs .faq-check-list { grid-template-columns: minmax(0,1fr); }
 }
+
+.ncw-faqs .faq-grid { display: block; max-width: 915px; }
+.ncw-faqs .faq-head { margin-bottom: 18px; }
+.ncw-faqs .faq-head :is(.eyebrow, .gold-rule) { display: none; }
+.ncw-faqs .faq-head h2 { margin: 0; text-align: center; }
+.ncw-faqs .faq-list { gap: 10px; }
+.ncw-faqs .faq-item summary { padding: 15px clamp(14px,2vw,23px); min-height: 58px; }
+.ncw-faqs .faq-item .faq-answer { padding: 0 clamp(14px,2vw,23px) 20px; }

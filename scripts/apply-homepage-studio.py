@@ -274,7 +274,7 @@ def apply(root, output, prefix, key="home", route="", embed=None):
         '<link rel="stylesheet" href="' + versioned("homepage-studio/layout-v1.css") + '">'
         '<script defer src="' + versioned("homepage-studio/responsive-offsets.js") + '"></script>'
         '<script defer src="' + versioned("homepage-studio/homepage-v1.js") + '"></script>'
-        + (('<script defer src="' + versioned("homepage-studio/page-runtime.js") + '"></script>') if route else '')
+        + '<script defer src="' + versioned("homepage-studio/page-runtime.js") + '"></script>'
     )
     changed = HEAD_END.sub(lambda m: inject + m[0], changed, count=1)
     root_page.write_text(changed)
@@ -297,13 +297,15 @@ def emit_studio(root, output, prefix):
         html_file = output / route / "index.html"
         native_html = html_file.read_text()
         assets[key] = {"seo": baseline_seo(native_html)}
-        if route:
-            canvas = strip_scripts(native_html)
-            canvas = HEAD_END.sub(lambda m: f'<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="{base}studio/canvas-edits.css?v={suffix}">' + m[0], canvas, count=1)
-            target = output / f"studio/pages/{key}.html"
-            target.parent.mkdir(exist_ok=True)
-            target.write_text(canvas)
-            assets[key].update({"guard": guard(root, route), "canvas": hashlib.sha256(canvas.encode()).hexdigest()[:16]})
+        # Rebuild the home canvas as well, so editing cannot restore the old layout.
+        canvas = strip_scripts(native_html)
+        canvas = HEAD_END.sub(lambda m: f'<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="{base}studio/canvas-edits.css?v={suffix}">' + m[0], canvas, count=1)
+        target = output / (f"studio/pages/{key}.html" if route else "studio/canvas.html")
+        target.parent.mkdir(exist_ok=True)
+        target.write_text(canvas)
+        assets[key].update({"guard": guard(root, route), "canvas": hashlib.sha256(canvas.encode()).hexdigest()[:16]})
+        if not route:
+            (output / "studio/studio-revision.js").write_text("const STUDIO_SOURCE_REVISION = " + json.dumps(assets[key]["guard"]) + ";\n")
         published = apply(root, output, prefix, key, route, embeds.get(key))
         html = html_file.read_text()
         revision = hashlib.sha256(html.encode() + asset_hash.encode()).hexdigest()[:24]

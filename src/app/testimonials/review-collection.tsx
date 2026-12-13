@@ -1,7 +1,4 @@
-"use client"
-
 import { SiteCopy, copyText } from "../builder-page"
-import { useState } from "react"
 
 type Story = { topic: string; initials: string; quote: string; excerpt?: boolean }
 
@@ -12,7 +9,6 @@ const topics = {
   "Other Experiences": ["S. B.", "P. P.", "J. F.", "C. H.", "S. F.", "M. S.", "C. A.", "A. A.", "L. M."],
 } as const
 
-type Topic = keyof typeof topics
 
 function previewOf(quote: string) {
   const max = 260
@@ -23,13 +19,14 @@ function previewOf(quote: string) {
   return `${quote.slice(0, end)}${endOfSentence >= 135 ? "" : "…"}`
 }
 
-function ReviewCard({ story }: { story: Story }) {
+function ReviewCard({ story, index }: { story: Story; index: number }) {
+  const groups = Object.values(topics).map((group, i) => !group || (group as readonly string[]).includes(story.initials) ? i : -1).filter(i => i >= 0)
   const titleId = `story-${story.initials.replace(/[^A-Z]/g, "").toLowerCase()}`
   const quoteId = "reviews-quote-" + titleId
   const quote = copyText("testimonials", quoteId, story.quote)
   const preview = previewOf(quote)
   return (
-    <article className="reviews-card" aria-labelledby={titleId}>
+    <article className="reviews-card" data-groups={groups.join(" ")} aria-labelledby={titleId} hidden={index >= 3}>
       <div className="reviews-card-header">
         <h3 id={titleId}><SiteCopy scope={"testimonials"} id={"reviews-h3" + "-" + story.initials.toLowerCase().replace(/[^a-z]/g, "")}>{story.topic}</SiteCopy></h3>
         <svg className="reviews-quote-mark" viewBox="0 0 32 24" fill="none" aria-hidden="true">
@@ -58,20 +55,19 @@ function ReviewCard({ story }: { story: Story }) {
 }
 
 export function ReviewCollection({ stories }: { stories: Story[] }) {
-  const [active, setActive] = useState<Topic>("All Stories")
-  const group: readonly string[] | null = topics[active]
-  const filtered = group ? stories.filter(({ initials }) => group.includes(initials)) : stories
-
   return (
     <>
       <div className="reviews-filters" role="group" aria-label="Filter testimonials by topic">
-        {(Object.keys(topics) as Topic[]).map((label) => (
-          <button key={label} type="button" aria-pressed={label === active} aria-controls="review-results" onClick={() => setActive(label)}><SiteCopy scope={"testimonials"} id={"reviews-filter-" + Object.keys(topics).indexOf(label)}>{label}</SiteCopy></button>
+        {Object.keys(topics).map((label, index) => (
+          <button key={label} type="button" aria-pressed={index === 0} aria-controls="review-results"><SiteCopy scope={"testimonials"} id={"reviews-filter-" + Object.keys(topics).indexOf(label)}>{label}</SiteCopy></button>
         ))}
       </div>
-      <p className="reviews-count" role="status">{filtered.length} <SiteCopy scope="testimonials" id={filtered.length === 1 ? "reviews-singular" : "reviews-plural"}>{filtered.length === 1 ? "story" : "stories"}</SiteCopy></p>
+      <p className="reviews-count" role="status">Showing 3 of {stories.length} stories</p>
       <div className="reviews-grid" id="review-results">
-        {filtered.map((story) => <ReviewCard key={story.initials} story={story} />)}
+        {stories.map((story, index) => <ReviewCard key={story.initials} index={index} story={story} />)}
+      </div>
+      <div className="reviews-more">
+        <button className="btn" type="button" aria-controls="review-results">Load More <span aria-hidden="true">+</span></button>
       </div>
     </>
   )

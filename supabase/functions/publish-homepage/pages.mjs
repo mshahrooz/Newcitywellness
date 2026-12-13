@@ -9,6 +9,7 @@ export const PAGES = [
   ["gua-sha", "Gua Sha", "services/gua-sha"],
   ["moxibustion", "Moxibustion", "services/moxibustion"],
   ["qi-gong", "Qi Gong", "services/qi-gong"],
+  ["wellness-coaching", "Wellness Coaching", "services/wellness-coaching"],
   ["conditions-treated", "Conditions Treated", "conditions-treated"],
   ["contact-us", "Contact Us", "contact-us"],
   ["faqs", "FAQs", "faqs"],
@@ -30,6 +31,6 @@ export function pageDependencies(page, names) {
 
 // Keep the original clinic integrations, with no arbitrary iframe URLs.
 export const EMBEDS = {
-  "contact-us": "https://maps.google.com/maps?q=125%20South%20Main%20Street%20New%20City%2C%20NY%2010956&t=m&z=15&output=embed&iwloc=near",
+  "contact-us": "https://www.google.com/maps?cid=17388609060666995930&output=embed&z=16",
   "insurance": "https://acusimple.com/access2/8635/#/portal/public_form/1020736/"
 };

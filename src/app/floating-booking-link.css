@@ -49,3 +49,23 @@
   .floating-booking-link,
   .floating-booking-label { transition: none; }
 }
+
+/* In narrow layouts reserve space in the pinned header instead of overlaying content. */
+@media (min-width: 901px) and (max-width: 1471px) {
+  .ncw .header-nav .nav-inner { padding-right: 52px; }
+  .floating-booking-link { display: none; }
+  .ncw:has(.header-nav.is-pinned) ~ .floating-booking-link {
+    display: grid; top: 6px; bottom: auto; width: 38px; height: 38px; z-index: 62;
+    right: max(20px,calc((100vw - 1312px) / 2));
+  }
+}
+@media (max-width: 900px) {
+  .ncw .header-main { max-width: none; padding-right: 0; }
+  .ncw .header-main .brand { margin-right: 45px; }
+  .floating-booking-link {
+    top: 14px; right: 72px; bottom: auto; width: 40px; height: 40px; z-index: 65;
+  }
+}
+@media (max-width: 1471px) {
+  .floating-booking-label { display: none; }
+}

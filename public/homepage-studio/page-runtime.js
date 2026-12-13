@@ -1,123 +1,175 @@
-/* Interactions retained when a visual publication replaces the React page body. */
+/* Shared by the exported React site, visual publications and Studio previews.
+   No contact data or searches go to analytics. */
 function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
   const win = doc.defaultView;
   const controller = new win.AbortController();
-  const on = (node, event, fn) => node?.addEventListener(event, e => { if (!editing()) fn(e); }, { signal: controller.signal });
+  const on = (node, event, fn) => node?.addEventListener(event, e => {
+    if (!editing()) fn(e);
+  }, { signal: controller.signal });
+  const all = selector => Array.from(doc.querySelectorAll(selector));
 
-  const faq = [...doc.querySelectorAll('.faq-list > details')];
-  const photos = [...doc.querySelectorAll('.faq-media [data-photo]')];
-  const highlight = item => {
-    const index = item.hasAttribute('data-ncw-faq-photo') ? Number(item.dataset.ncwFaqPhoto) : faq.indexOf(item);
-    photos.forEach(photo => photo.classList.toggle('is-active', Number(photo.dataset.photo) === index));
-  };
-  for (const item of faq) on(item, 'toggle', () => { if (item.open) highlight(item); });
-  function faqHash() {
-    const item = faq.find(item => '#'+item.id === win.location.hash);
-    if (item) { item.open = true; highlight(item); item.scrollIntoView({block:'start'}); }
+  const mobile = win.matchMedia('(max-width: 640px)');
+  const footerLayout = () => all('.footer-links').forEach(section => { section.open = !mobile.matches; });
+  if (!preview) footerLayout();
+  on(mobile, 'change', footerLayout);
+
+  const search = doc.querySelector('#condition-query');
+  const categories = all('#conditions-list details');
+  const status = doc.querySelector('.find-status');
+  const normalize = text => text.toLowerCase().normalize('NFKD').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  function filterConditions() {
+    const words = normalize(search.value).split(' ').filter(Boolean);
+    let found = false;
+    for (const group of categories) {
+      const label = group.querySelector('summary').textContent;
+      const topics = Array.from(group.querySelectorAll('li'));
+      for (const item of topics) {
+        const haystack = normalize(label + ' ' + item.textContent);
+        item.hidden = !words.every(word => haystack.includes(word));
+      }
+      group.hidden = !topics.some(item => !item.hidden);
+      group.open = !group.hidden && !!words.length;
+      if (!group.hidden) found = true;
+    }
+    if (status) status.textContent = found ? '' : 'No matches. Try another term or call the clinic at 845-579-2428.';
   }
-  if (faq.length && !preview) { on(win, 'hashchange', faqHash); faqHash(); }
+  on(search, 'input', filterConditions);
+  function openAnchor() {
+    const target = [...categories, ...all('.faq-list > details')].find(item => '#' + item.id === win.location.hash);
+    if (!target) return;
+    if (search) { search.value = ''; filterConditions(); }
+    target.open = true;
+    win.requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  }
+  if (!preview) { on(win, 'hashchange', openAnchor); openAnchor(); }
 
-  for (const form of doc.querySelectorAll('form.faq-form, form.contact-page-form')) {
-    on(form, 'submit', e => {
-      e.preventDefault();
-      if (preview) return;
+  const filters = all('.reviews-filters button');
+  const reviews = all('#review-results > .reviews-card');
+  const count = doc.querySelector('.reviews-count');
+  const more = doc.querySelector('.reviews-more button');
+  if (reviews.length && more) {
+    const compact = win.matchMedia('(max-width: 700px)');
+    const pageSize = () => compact.matches ? 3 : win.matchMedia('(max-width: 1000px)').matches ? 4 : 6;
+    let topic = 0, limit = pageSize(), expanded = false;
+    function renderReviews() {
+      const matches = reviews.filter(card => topic === 0 || card.dataset.groups?.split(' ').includes(String(topic)));
+      const visible = new Set(matches.slice(0, limit));
+      for (const card of reviews) card.hidden = !visible.has(card);
+      filters.forEach((button, i) => button.setAttribute('aria-pressed', String(i === topic)));
+      if (count) count.textContent = 'Showing ' + visible.size + ' of ' + matches.length + (matches.length === 1 ? ' story' : ' stories');
+      more.hidden = limit >= matches.length;
+    }
+    filters.forEach((button, i) => on(button, 'click', () => {
+      topic = i; limit = pageSize(); expanded = false;
+      reviews.forEach(card => card.querySelector('details')?.removeAttribute('open'));
+      renderReviews();
+    }));
+    on(more, 'click', () => {
+      const previous = reviews.filter(card => !card.hidden);
+      expanded = true; limit += pageSize(); renderReviews();
+      const first = reviews.find(card => !card.hidden && !previous.includes(card));
+      if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }
+    });
+    for (const mq of [compact, win.matchMedia('(max-width: 1000px)')]) {
+      on(mq, 'change', () => { if (!expanded) { limit = pageSize(); renderReviews(); } });
+    }
+    if (!preview) renderReviews();
+  }
+
+  const form = doc.querySelector('form.contact-page-form');
+  if (form && !preview) {
+    const button = form.querySelector('button[type=submit]');
+    const message = form.querySelector('[role=status]');
+    const notify = (text, state) => {
+      message.textContent = text;
+      message.dataset.state = state;
+    };
+    on(form, 'submit', async event => {
+      event.preventDefault();
+      if (button.disabled || !form.reportValidity()) return;
       const data = new win.FormData(form);
-      if (data.get('website')) return;
-      const field = name => String(data.get(name) ?? '').trim();
-      const faqForm = form.classList.contains('faq-form');
-      const name = (faqForm ? [field('first_name'),field('last_name')] : [field('firstName'),field('lastName')]).filter(Boolean).join(' ');
-      const subject = faqForm ? 'Website question'+(name?' from '+name:'') : 'Website contact inquiry';
-      const message = [name?'Name: '+name:'','Email: '+field('email'),'Phone: '+field('phone'),'',field('message')].filter((text,i)=>i!==0||text).join('\n');
-      const status = form.querySelector('[role=status]');
-      if (status) status.textContent = 'Your email app will open a draft. Review and send it there, or write to newcitywellness@gmail.com.';
-      win.location.href = 'mailto:newcitywellness@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
-    });
-  }
-
-  const groups = [
-    null,
-    'AB IB JG KB JK BA KD ES RB ML HB OK'.split(' '),
-    'DG EW AR BA YF KB ES AS'.split(' '),
-    'SB PP JF CM SM AA LM'.split(' ')
-  ];
-  const reviewButtons = [...doc.querySelectorAll('.reviews-filters button')];
-  const reviews = [...doc.querySelectorAll('#review-results > .reviews-card')];
-  const reviewCount = doc.querySelector('.reviews-count');
-  reviewButtons.forEach((button,index) => on(button,'click',() => {
-    const filter = groups[index];
-    let count = 0;
-    for (const card of reviews) {
-      const initials = card.getAttribute('aria-labelledby')?.replace(/^story-/,'').toUpperCase();
-      card.hidden = !!filter && !filter.includes(initials);
-      if (!card.hidden) count++;
-    }
-    reviewButtons.forEach(b => b.setAttribute('aria-pressed', String(b===button)));
-    if (reviewCount) reviewCount.textContent = count+' '+(count===1?'story':'stories');
-  }));
-
-  const panel = doc.querySelector('#condition-search-panel');
-  const form = panel?.querySelector('form[role=search]'), input = form?.querySelector('input[type=search]');
-  const trigger = doc.querySelector('.condition-search-trigger'), results = doc.querySelector('#conditions-list');
-  if (trigger && input && panel && results) {
-    const sections = [...results.querySelectorAll('.condition-section')];
-    const countLabel = form.querySelector('.condition-result-count');
-    const note = results.querySelector('#did-you-know');
-    const field = input.closest('.condition-search-field');
-    const clear = doc.createElement('button');
-    clear.dataset.studioRuntime = ''; clear.type = 'button'; clear.className = 'condition-search-clear'; clear.textContent = 'Clear'; clear.hidden = true;
-    field?.append(clear);
-    const empty = doc.createElement('div');
-    empty.dataset.studioRuntime = ''; empty.className = 'container condition-empty'; empty.textContent = 'No matching topics. Try a broader search or contact the clinic.'; empty.hidden = true;
-    results.append(empty);
-    const dot = doc.createElement('span'); dot.dataset.studioRuntime = ''; dot.className = 'condition-search-dot'; dot.hidden = true;
-    trigger.append(dot);
-    const originalCounts = sections.map(s => s.querySelector('.condition-count')?.textContent);
-    const normalize = text => text.toLowerCase().normalize('NFKD').replace(/[’']/g, '').replace(/[^a-z0-9]+/g,' ').trim();
-    function update() {
-      const words = normalize(input.value).split(/\s+/).filter(Boolean);
-      let total = 0, categories = 0;
-      sections.forEach((section,i) => {
-        const title = normalize(section.querySelector('h2')?.textContent || '');
-        const topics = [...section.querySelectorAll('li.chip')];
-        let matches = 0;
-        topics.forEach(topic=>{
-          const text = title+' '+normalize(topic.textContent);
-          topic.hidden = !words.every(word=>text.includes(word));
-          topic.classList.toggle('is-match', !!words.length&&!topic.hidden);
-          if (!topic.hidden) matches++;
+      const field = name => String(data.get(name) || '').trim();
+      if (data.get('_honey')) return;
+      if (!field('message')) {
+        notify('Please enter a message before sending.', 'error');
+        form.elements.message.focus();
+        return;
+      }
+      const email = field('email');
+      const payload = {
+        name: [field('firstName'), field('lastName')].filter(Boolean).join(' '),
+        email, _replyto: email, phone: field('phone'), message: field('message'),
+        _subject: 'New City Wellness | Website inquiry', _honey: '',
+      };
+      button.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      notify('Sending your message…', 'sending');
+      const abort = new win.AbortController();
+      const timeout = win.setTimeout(() => abort.abort(), 25000);
+      try {
+        const response = await win.fetch('https://formsubmit.co/ajax/newcitywellness@gmail.com', {
+          method: 'POST', headers: { Accept: 'application/json' },
+          body: new win.URLSearchParams(payload), signal: abort.signal,
+          credentials: 'omit', referrerPolicy: 'strict-origin-when-cross-origin',
         });
-        section.hidden = !!words.length&&!matches;
-        const label = section.querySelector('.condition-count');
-        if (label) label.textContent = words.length ? matches+' of '+topics.length+' topics' : originalCounts[i];
-        total+=matches; categories+=matches>0;
-      });
-      results.classList.toggle('is-searching', !!words.length);
-      results.setAttribute('aria-label', words.length?'Condition search results':'Conditions by category');
-      if (note) note.hidden=!!words.length;
-      empty.hidden=total>0||!words.length;
-      clear.hidden=!input.value;
-      dot.hidden=!words.length||!panel.hidden;
-      if(countLabel)countLabel.textContent=words.length?(total?total+' '+(total===1?'topic':'topics')+' in '+categories+' '+(categories===1?'category':'categories'):'No matching topics'):total+' topics to explore';
-    }
-    function toggle(open) {
-      panel.hidden = !open;
-      trigger.setAttribute('aria-expanded', String(open));
-      trigger.setAttribute('aria-label', open?'Close condition search':'Open condition search');
-      if (open) input.focus({preventScroll:true});
-      dot.hidden=open||!normalize(input.value);
-    }
-    on(trigger,'click',()=>toggle(panel.hidden));
-    on(input,'input',update);
-    on(clear,'click',()=>{input.value='';update();input.focus();});
-    on(form,'submit',e=>{e.preventDefault();toggle(false);results.focus({preventScroll:true});results.scrollIntoView({block:'start'});});
-    on(doc,'pointerdown',e=>{if(!panel.hidden&&!e.target.closest('.condition-search-widget'))toggle(false);});
-    on(doc,'keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&!e.defaultPrevented){e.preventDefault();toggle(false);trigger.focus();}});
-    on(doc.querySelector('.condition-finder nav'),'click',e=>{
-      if(!e.target.closest('a[href^="#"]')||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
-      if (input.value) {input.value='';update();}
+        const result = await response.json();
+        if (/activat|confirm your email/i.test(result.message || '')) {
+          notify('The clinic needs to activate this form. Please call 845-579-2428 or use the email link above.', 'error');
+        } else if (response.ok && String(result.success) === 'true') {
+          form.reset();
+          notify('Thank you. Your message has been submitted. We’ll reply to your email address.', 'success');
+        } else { throw new Error('Submission was not confirmed'); }
+      } catch {
+        notify('We couldn’t confirm delivery. Your message is still here. Please try again or call 845-579-2428.', 'error');
+      } finally {
+        win.clearTimeout(timeout);
+        button.disabled = false;
+        form.removeAttribute('aria-busy');
+      }
     });
-    on(win,'hashchange',()=>{if (input.value) {input.value='';update();}});
+    button.disabled = false;
   }
-  return () => { controller.abort(); };
+
+  if (!preview) {
+    // Keep GitHub review traffic separate from the clinic's production GA4 property.
+    const live = ['newcitywellness.com', 'www.newcitywellness.com'].includes(win.location.hostname);
+    const layer = win.dataLayer = win.dataLayer || [];
+    function gtag() { layer.push(arguments); }
+    if (live && !doc.querySelector('script[src*="gtm.js?id=GTM-5RFTKP7Z"]')) {
+      layer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      const tag = doc.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5RFTKP7Z';
+      doc.head.appendChild(tag);
+    }
+    // The clinic's GTM container already sends appointment_click for booking URLs.
+    const track = (event, action) => {
+      layer.push({ event, action });
+      if (live && event === 'insurance_verification') {
+        gtag('event', event, { action, send_to: 'G-0SWB66EGWM' });
+      }
+    };
+    on(doc, 'click', event => {
+      const link = event.target.closest?.('a[href]');
+      if (!link) return;
+      if (link.href.startsWith('https://acusimple.com/bookings/8635')) track('appointment_click', 'open_calendar');
+      else if (link.hash === '#verify-benefits') track('insurance_verification', 'jump_to_form');
+      else if (link.classList.contains('insurance-direct')) track('insurance_verification', 'open_form');
+    });
+    const insurance = doc.querySelector('.insurance-frame iframe');
+    if (insurance && win.IntersectionObserver) {
+      const observer = new win.IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          track('insurance_verification', 'form_view');
+          observer.disconnect();
+        }
+      }, {threshold: 0.08});
+      observer.observe(insurance);
+      controller.signal.addEventListener('abort', () => observer.disconnect());
+    }
+  }
+  return () => controller.abort();
 }
-if (!document.currentScript?.hasAttribute('data-preview-runtime')) enableStudioPageBehavior(document);
+if (!document.currentScript?.matches('[data-preview-runtime],[data-next-runtime]') && document.querySelector('.ncw')) {
+  enableStudioPageBehavior(document);
+}

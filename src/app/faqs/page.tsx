@@ -6,8 +6,6 @@ import Link from "next/link"
 import { SiteHeader } from "../site-header"
 import { SiteFooter } from "../site-footer"
 import { FaqAccordion } from "./faq-accordion"
-import { faqPhotos } from "./faq-photos"
-import { QuestionForm } from "./question-form"
 import "../wellness.css"
 import "../services/services.css"
 import "./faqs.css"
@@ -75,37 +73,18 @@ export default function FaqsPage() {
           </div>
         </section></NativeSection>
 
-        <NativeSection id="questions" label="Frequently asked questions"><FaqAccordion questions={questions} photos={faqPhotos} /></NativeSection>
+        <NativeSection id="questions" label="Frequently asked questions"><FaqAccordion questions={questions} /></NativeSection>
 
-        <NativeSection id="ask" label="Ask us"><section className="faq-ask" id="ask-us" aria-labelledby="ask-title">
-          <div className="container faq-ask-grid">
-            <div className="copy">
-              <span className="eyebrow"><SiteCopy scope={"faqs"} id={"faqs-eyebrow"}>Ask Us</SiteCopy></span>
-              <BuilderAnchor page={"faqs"} section={"ask"} id={"faqs-after-ask-title"}><h2 className="section-title" id="ask-title"><SiteCopy scope={"faqs"} id={"faqs-ask-title"}>Do You Have a Question?</SiteCopy></h2></BuilderAnchor>
-              <div className="gold-rule" aria-hidden="true" />
-              <BuilderAnchor page={"faqs"} section={"ask"} id={"faqs-after-p"}><p><SiteCopy scope={"faqs"} id={"faqs-p-14"}>Use the form to draft an email, or reach the clinic directly.</SiteCopy></p></BuilderAnchor>
-              <dl className="faq-contact-list">
-                <div><dt><SiteCopy scope={"faqs"} id={"faqs-dt-4"}>Call</SiteCopy></dt><dd><a href="tel:+18455792428"><SiteCopy scope={"faqs"} id={"faqs-a-4"}>845-579-2428</SiteCopy></a></dd></div>
-                <div><dt><SiteCopy scope={"faqs"} id={"faqs-dt-5"}>Email</SiteCopy></dt><dd><a href="mailto:newcitywellness@gmail.com"><SiteCopy scope={"faqs"} id={"faqs-a-5"}>newcitywellness@gmail.com</SiteCopy></a></dd></div>
-                <div><dt><SiteCopy scope={"faqs"} id={"faqs-dt-6"}>Visit</SiteCopy></dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=125+South+Main+Street+New+City+NY+10956" target="_blank" rel="noopener noreferrer"><SiteCopy scope={"faqs"} id={"faqs-a-6"}>125 South Main Street, New City, NY 10956</SiteCopy></a></dd></div>
-                <div><dt><SiteCopy scope={"faqs"} id={"faqs-dt-7"}>Hours</SiteCopy></dt><dd><SiteCopy scope={"faqs"} id={"faqs-dd-4"}>Sunday–Thursday: 9:00 am – 9:00 pm<br />Friday: 9:00 am – 2:00 pm<br />Saturday: Closed</SiteCopy></dd></div>
-              </dl>
+        <NativeSection id="ask" label="Ask us">
+          <section className="cta-band" id="ask-us" aria-labelledby="ask-title">
+            <div className="container cta-inner">
+              <h2 id="ask-title">Still have a question?</h2>
+              <div className="cta-actions">
+                <Link className="btn btn-gold" href="/contact-us/#contact-details">Contact Us <span aria-hidden="true">→</span></Link>
+              </div>
             </div>
-            <QuestionForm />
-          </div>
-        </section></NativeSection>
-
-        <NativeSection id="contact" label="Get in touch"><section className="cta-band" aria-labelledby="faq-contact-title">
-          <div className="container cta-inner">
-            <span className="eyebrow"><SiteCopy scope={"faqs"} id={"faqs-eyebrow-2"}>Get In Touch</SiteCopy></span>
-            <h2 id="faq-contact-title" data-editor-field="closing-heading"><FieldText page={"faqs"} id={"closing-heading"}>{editorValue("faqs", "closing-heading", "Still have a question?")}</FieldText></h2>
-            <p data-editor-field="closing-copy"><FieldText page={"faqs"} id={"closing-copy"}>{editorValue("faqs", "closing-copy", "Call the clinic before your visit, or book online when you’re ready.")}</FieldText></p>
-            <div className="cta-actions">
-              <a className="btn btn-gold" href="https://acusimple.com/bookings/8635" target="_blank" rel="noopener noreferrer"><SiteCopy scope={"faqs"} id={"faqs-btn-3"}>Book Appointment </SiteCopy><span className="arrow" aria-hidden="true">→</span></a>
-              <a className="cta-phone" href="tel:+18455792428"><SiteCopy scope={"faqs"} id={"faqs-cta-phone"}>845-579-2428</SiteCopy></a>
-            </div>
-          </div>
-        </section></NativeSection>
+          </section>
+        </NativeSection>
         <EditorBlocks page={"faqs"} />
       </BuilderMain>
       <SiteFooter />

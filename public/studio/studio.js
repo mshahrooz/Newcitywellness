@@ -5,7 +5,7 @@ const pages=typeof STUDIO_PAGES==='undefined'?[['home','Home','']]:STUDIO_PAGES;
 const pageAssets=typeof STUDIO_PAGE_ASSETS==='undefined'?{}:STUDIO_PAGE_ASSETS;
 const picker=$('page-picker');
 const pageIdentity=()=>page[0]==='home'?'new-city-wellness-homepage':'new-city-wellness-'+page[0];
-const canvasPath=()=>page[0]==='home'?'canvas.html?v=font-device1':'pages/'+page[0]+'.html?v='+pageAssets[page[0]].canvas;
+const canvasPath=()=>page[0]==='home'?'canvas.html?v='+pageAssets.home.canvas:'pages/'+page[0]+'.html?v='+pageAssets[page[0]].canvas;
 const storageKey=()=>{
   const key=page[0]==='home'?'ncw.bakery.home.v1':'ncw.studio.page.v1.'+page[0];
   const account=typeof StudioWorkflow==='undefined'?null:StudioWorkflow.account();

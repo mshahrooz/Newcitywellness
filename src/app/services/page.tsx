@@ -5,7 +5,6 @@ import { BuilderMain, NativeSection, FieldText, SiteCopy, BuilderAnchor } from "
 import Link from "next/link"
 import { SiteHeader } from "../site-header"
 import { SiteFooter } from "../site-footer"
-import { Ornament } from "../wellness-art"
 import { therapies } from "./content"
 import { serviceDetailHref } from "./service-links"
 import "../wellness.css"
@@ -13,25 +12,15 @@ import "./services.css"
 
 export const metadata: Metadata = {
   title: "Services | New City Acupuncture & Wellness Center",
-  description: "Acupuncture, Chinese herbal medicine, cupping, Gua-Sha, Tui-Na medical massage, moxibustion, and Qi-Gong in New City, NY.",
+  description: "Acupuncture, Chinese herbal medicine, cupping, Gua-Sha, Tui-Na medical massage, moxibustion, Qi-Gong, and wellness coaching in New City, NY.",
 }
 
 const basePath = process.env.BASE_PATH || ""
 const imageBase = `${basePath}/images/services`
-const sessionActivities = ["Qigong", "Breathing", "Meditation", "Relaxation"]
-
-function Chips({ items, group }: { items: readonly string[]; group: string }) {
-  return (
-    <ul className="chips">
-      {items.map((item, index) => <li key={item} className="chip"><SiteCopy scope={"services"} id={"services-chip-" + group + "-" + (index + 1)}>{item}</SiteCopy></li>)}
-    </ul>
-  )
-}
-
 function Therapy({ therapy, reverse }: { therapy: (typeof therapies)[number]; reverse: boolean }) {
   const titleId = `service-${therapy.id}`
   const href = serviceDetailHref(therapy.id)
-  const src = `${imageBase}/${therapy.image}.webp`
+  const src = `${imageBase}/${therapy.image}${therapy.width === 1000 ? "-1000" : ""}.webp`
   return (
     <section id={therapy.id} className={`block service ${reverse ? "block--cream" : "block--paper"}`} aria-labelledby={titleId}>
       <div className={`container split${reverse ? " split--reverse" : ""}`}>
@@ -39,7 +28,7 @@ function Therapy({ therapy, reverse }: { therapy: (typeof therapies)[number]; re
           <img
             src={src}
             srcSet={`${imageBase}/${therapy.image}-640.webp 640w, ${src} ${therapy.width}w`}
-            sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1304px) 45vw, 584px"
+            sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1304px) 38vw, 460px"
             alt={therapy.alt}
             width={therapy.width}
             height={therapy.height}
@@ -52,8 +41,6 @@ function Therapy({ therapy, reverse }: { therapy: (typeof therapies)[number]; re
           <BuilderAnchor page={"services"} section={therapy.id} id={"services-after-section-title" + "-" + therapy.id}><h2 className="section-title" id={titleId}><SiteCopy scope={"services"} id={"services-section-title" + "-" + therapy.id}>{therapy.title}</SiteCopy></h2></BuilderAnchor>
           <div className="gold-rule" aria-hidden="true" />
           <BuilderAnchor page={"services"} section={therapy.id} id={"services-after-p" + "-" + therapy.id}><p><SiteCopy scope={"services"} id={"services-p" + "-" + therapy.id}>{therapy.description}</SiteCopy></p></BuilderAnchor>
-          <BuilderAnchor page={"services"} section={therapy.id} id={"services-after-chip-label" + "-" + therapy.id}><p className="chip-label"><SiteCopy scope={"services"} id={"services-chip-label" + "-" + therapy.id}>At a glance</SiteCopy></p></BuilderAnchor>
-          <Chips items={therapy.highlights} group={therapy.id} />
           {href.startsWith("/") ? (
             <Link className="btn service-btn" href={href} aria-label={`Read more about ${therapy.title}`}><SiteCopy scope={"services"} id={"services-btn" + "-" + therapy.id}>
               Read More </SiteCopy><span className="arrow" aria-hidden="true">→</span>
@@ -95,17 +82,15 @@ export default function ServicesPage() {
               </nav>
               <h1 id="services-title" className="rise d1" data-editor-field="hero-title">{editorValue("services", "hero-title", "Services")}</h1>
               <div className="gold-rule rise d2" aria-hidden="true" />
-              <p className="rise d3" data-editor-field="hero-description"><FieldText page={"services"} id={"hero-description"}>{editorValue("services", "hero-description", "Traditional Chinese medicine modalities for optimal health, inner peace, and an overall good quality of life.")}</FieldText></p>
+              <p className="rise d3" data-editor-field="hero-description"><FieldText page={"services"} id={"hero-description"}>{editorValue("services", "hero-description", "Explore acupuncture, traditional Chinese therapies, guided movement and one-on-one wellness coaching.")}</FieldText></p>
             </div>
           </div>
         </section></NativeSection>
 
         <NativeSection id="statement" label="Our approach to treatment"><section className="statement" aria-label="Our approach to treatment">
           <div className="container statement-inner service-reveal">
-            <Ornament />
-            <p data-editor-field="secondary-copy"><FieldText page={"services"} id={"secondary-copy"}>{editorValue("services", "secondary-copy", "Our wellness center offers holistic treatment plans specifically tailored to your needs, balancing the emotional health, physical well-being, and lifestyle of each person.")}</FieldText></p>
             <nav aria-labelledby="jump-label">
-              <BuilderAnchor page={"services"} section={"statement"} id={"services-after-jump-label"}><p id="jump-label" className="jump-label"><SiteCopy scope={"services"} id={"services-jump-label"}>Jump to a service</SiteCopy></p></BuilderAnchor>
+              <BuilderAnchor page={"services"} section={"statement"} id={"services-after-jump-label"}><p id="jump-label" className="jump-label"><SiteCopy scope={"services"} id={"services-jump-label"}>Choose a service</SiteCopy></p></BuilderAnchor>
               <ul className="chips chips--center">
                 {therapies.map((therapy) => <li key={therapy.id}><a className="chip" href={`#${therapy.id}`}><SiteCopy scope={"services"} id={"services-jump-" + therapy.id}>{therapy.label}</SiteCopy></a></li>)}
               </ul>
@@ -114,33 +99,6 @@ export default function ServicesPage() {
         </section></NativeSection>
 
         {therapies.map((therapy, index) => <NativeSection key={therapy.id} id={therapy.id} label={therapy.title}><Therapy therapy={therapy} reverse={index % 2 === 1} /></NativeSection>)}
-
-        <NativeSection id="sessions" label="Weekly Group Sessions"><section className="sessions-wrap" aria-labelledby="sessions-title">
-          <div className="container">
-            <div className="sessions service-reveal">
-              <figure className="sessions-media">
-                <img
-                  src={`${basePath}/images/about/practitioner-treatment.jpg`}
-                  alt="Mordechai Genut working with a patient at New City Acupuncture & Wellness Center"
-                  width={640}
-                  height={640}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
-              <div className="sessions-copy">
-                <span className="session-badge">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg><SiteCopy scope={"services"} id={"services-session-badge"}>
-                  Mondays · 9:30 am
-                </SiteCopy></span>
-                <h2 id="sessions-title" data-editor-field="session-heading"><FieldText page={"services"} id={"session-heading"}>{editorValue("services", "session-heading", "Weekly Group Sessions")}</FieldText></h2>
-                <div className="gold-rule" aria-hidden="true" />
-                <p data-editor-field="session-copy"><FieldText page={"services"} id={"session-copy"}>{editorValue("services", "session-copy", "Start the week with affordable group sessions in Qigong, breathing, meditation, and relaxation. The sessions take place at our New City wellness center and focus on gentle movement, posture, and relaxation. Call the center for details before attending.")}</FieldText></p>
-                <Chips items={sessionActivities} group="sessions" />
-              </div>
-            </div>
-          </div>
-        </section></NativeSection>
 
         <NativeSection id="contact" label="Get in touch"><section className="cta-band" aria-labelledby="cta-title">
           <div className="container cta-inner service-reveal">

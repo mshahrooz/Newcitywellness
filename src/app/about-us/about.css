@@ -1,8 +1,6 @@
 /* Layout and visual treatments from the supplied About design. */
 .ncw.ncw-about {
   --max: 1240px;
-  --section-y: clamp(64px, 8vw, 112px);
-  --gap: clamp(32px, 5vw, 72px);
   --radius: 18px;
   overflow-x: clip;
 }
@@ -348,4 +346,33 @@
     right: 8px;
     opacity: .055;
   }
+}
+
+.ncw-about .page-hero-photo { left: 48%; }
+.ncw-about .page-hero-photo img { object-position: 50% 24%; transform: none; }
+.ncw-about .page-hero-photo::after { background: linear-gradient(90deg,#153a2b 1%,rgb(21 58 43 / 68%) 22%,transparent 80%); }
+.ncw-about .bio-aside { top: 82px; gap: 16px; }
+.ncw-about .bio-photo { width: min(100%,320px); margin-inline: auto; }
+.ncw-about .creds { padding: 19px 21px; gap: 14px; }
+.ncw-about .copy p { line-height: 1.65; }
+.ncw-about .cred strong { font-size: .94rem; }
+.ncw-about .bio-grid { gap: clamp(22px,4vw,52px); }
+.ncw-about .statement-inner p { text-wrap: pretty; }
+.ncw-about .split-media { min-height: 0; }
+@media (max-width: 1000px) {
+  .ncw-about .page-hero-photo { left: 20%; }
+  .ncw-about .page-hero-photo::after { background: linear-gradient(90deg,#153a2b,rgb(21 58 43 / 83%) 40%,rgb(21 58 43 / 40%)); }
+}
+@media (max-width: 900px) {
+  .ncw-about .bio-aside { position: static; grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); align-items: center; }
+  .ncw-about .bio-copy { margin-inline: auto; }
+  .ncw-about .split { gap: 22px; }
+  .ncw-about .split-media.frame { max-width: 460px; justify-self: center; width: 100%; }
+}
+@media (max-width: 560px) {
+  .ncw-about .bio-aside { grid-template-columns: 1fr; }
+  .ncw-about .bio-photo { width: min(56%,190px); }
+  .ncw-about .creds { gap: 10px; padding: 15px; }
+  .ncw-about .cred-icon { height: 34px; width: 34px; }
+  .ncw-about .split-media.frame { max-width: 330px; }
 }

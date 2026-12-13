@@ -41,7 +41,7 @@ export default function ConditionsPage() {
           </div>
         </section></NativeSection>
 
-        <NativeSection id="directory" label="Condition directory and search"><ConditionDirectory imageBase={imageBase} /></NativeSection>
+        <NativeSection id="directory" label="Condition directory and search"><ConditionDirectory /></NativeSection>
 
         <NativeSection id="contact" label="Get in touch"><section className="cta-band" aria-labelledby="conditions-contact-title">
           <div className="container cta-inner">

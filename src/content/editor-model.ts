@@ -12,6 +12,7 @@ export const pages = [
   ["chinese-herbal-medicine", "/services/chinese-herbal-medicine/", "Chinese Herbal Medicine"],
   ["gua-sha", "/services/gua-sha/", "Gua-Sha"],
   ["qi-gong", "/services/qi-gong/", "Qi-Gong"],
+  ["wellness-coaching", "/services/wellness-coaching/", "Wellness Coaching"],
   ["faqs", "/faqs/", "FAQs"],
   ["conditions", "/conditions-treated/", "Conditions Treated"],
   ["testimonials", "/testimonials/", "Testimonials"],
@@ -65,6 +66,7 @@ export const fieldLabels = {
   "moxibustion-card-heading": "Moxibustion card title",
   "herbal-card-heading": "Herbal Medicine card title",
   "gua-sha-card-heading": "Gua-Sha card title",
+  "wellness-coaching-card-heading": "Wellness Coaching card title",
   "qi-gong-card-heading": "Qi-Gong card title"
 } as const
 export type FieldKey = keyof typeof fieldLabels
@@ -74,6 +76,7 @@ export const imageLabels = {
   "hero": "Hero photo",
   "practitioner": "Practitioner photo",
   "treatment": "Treatment photo",
+  "wellness-coaching-card": "Wellness Coaching card photo",
   "qi-gong-card": "Qi-Gong card photo",
   "first-visit": "First visit photo",
   "acupuncture-card": "Acupuncture card photo",

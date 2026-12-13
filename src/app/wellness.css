@@ -2000,3 +2000,168 @@
 .ncw .acu-faq-list details[open] > p {
   animation: ncwFadeIn var(--motion-surface) var(--motion-ease) both;
 }
+
+/* Clinic spacing and shared calls to action */
+.ncw.ncw-home, .ncw.ncw-about, .ncw.ncw-services {
+  --section-y: clamp(30px, 3.65vw, 54px);
+  --gap: clamp(24px, 4vw, 56px);
+  --header-main-height: 80px;
+}
+.ncw main [id] { scroll-margin-top: var(--section-scroll-offset); }
+.ncw main [hidden] { display: none !important; }
+.ncw main .section-heading { margin-bottom: 24px; }
+.ncw main .section-heading .ornament { margin-top: 10px; }
+.ncw main .section-heading p { margin-top: 8px; }
+.ncw main .btn { min-height: 46px; padding-inline: 23px; }
+.ncw main .page-hero { padding-block: clamp(34px, 3.9vw, 58px); }
+.ncw main .page-hero h1 { font-size: clamp(2.6rem,4.7vw,4.1rem); margin-bottom: 14px; }
+.ncw main .page-hero .gold-rule { margin: 0 0 14px; }
+.ncw main .page-hero .crumbs { margin: 0 0 16px; }
+.ncw main .page-hero .btn { margin-top: 20px; }
+.ncw main .cta-band { padding-block: clamp(28px,3.25vw,46px); }
+.ncw main .cta-inner > .eyebrow { display: none; }
+.ncw main .cta-inner h2 { margin: 0 auto 10px; font-size: clamp(1.9rem,3vw,2.55rem); }
+.ncw main .cta-inner > p { font-size: 1rem; line-height: 1.5; }
+.ncw main .cta-actions { margin-top: 18px; gap: 12px 24px; }
+.ncw main .cta-actions .btn { min-height: 48px; padding-inline: 24px; }
+.ncw main .cta-actions .cta-phone { font-size: 1rem; }
+.ncw main .statement { padding-block: var(--section-y); }
+.ncw main .statement .ornament { margin-bottom: 12px; }
+.ncw main .statement p { font-size: clamp(1.32rem,2vw,1.7rem); }
+.ncw .dropdown-menu { max-height: calc(100dvh - 150px); overflow: auto; }
+.ncw .is-pinned .dropdown-menu { max-height: calc(100dvh - 70px); }
+@media (max-width: 1070px) {
+  .ncw .header-main { gap: 12px; }
+  .ncw .header-contact { gap: 12px; }
+  .ncw .header-book { padding-inline: 14px; }
+  .ncw .nav-inner { gap: 15px; }
+  .ncw .site-header .header-logo-image { width: 240px; }
+}
+@media (max-width: 900px) {
+  .ncw.ncw-home, .ncw.ncw-about, .ncw.ncw-services { --header-main-height: 68px; }
+  .ncw .header-main { gap: 8px; }
+  .ncw .site-header .header-logo-image { width: min(237px, calc(100vw - 145px)); }
+  .ncw .nav-inner { gap: 0; }
+  .ncw .nav-inner .dropdown-menu { max-height: none; overflow: visible; }
+}
+@media (max-width: 600px) {
+  .ncw main .page-hero h1 { font-size: clamp(2.3rem,10.5vw,3.05rem); }
+  .ncw main .page-hero p { font-size: .96rem; line-height: 1.5; }
+  .ncw main .page-hero { padding-block: 28px; }
+  .ncw main .page-hero .crumbs { font-size: .72rem; flex-wrap: wrap; }
+  .ncw main .cta-actions .btn { font-size: .7rem; padding-inline: 19px; }
+}
+
+/* Keep the patient and fine needles clear of the hero text. */
+.ncw-home .hero { min-height: clamp(440px,37vw,570px); background: var(--forest); }
+.ncw-home .hero-media { left: 30%; }
+.ncw-home .hero-media img { object-position: 40% 53%; transform: scaleX(-1); animation: none; }
+.ncw-home .hero-media::after { background: linear-gradient(90deg,#153a2b 0%,rgb(21 58 43 / 85%) 13%,rgb(21 58 43 / 23%) 38%,transparent 66%); }
+.ncw-home .hero-content { padding-block: clamp(46px,4vw,72px); }
+.ncw-home .hero-copy { max-width: 53%; }
+.ncw-home .hero h1 { font-size: clamp(2.4rem,4.1vw,3.7rem); line-height: 1.03; text-wrap: balance; }
+.ncw-home .hero p { max-width: min(460px,86%); }
+.ncw-home .hero-actions { margin-top: 22px; gap: 12px; }
+.ncw-home .hero-actions .btn { padding-inline: 18px; font-size: .72rem; }
+.ncw-home .welcome, .ncw-home .home-insurance { background: var(--cream); border-block: 1px solid var(--line); }
+.ncw-home :is(.welcome, .home-insurance) .container {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px 36px; padding-block: clamp(22px,2.5vw,34px); max-width: 1150px;
+}
+.ncw-home :is(.welcome, .home-insurance) h2 { color: var(--forest); font: 700 clamp(1.6rem,2.4vw,2.12rem)/1.1 var(--serif); text-wrap: balance; }
+.ncw-home :is(.welcome, .home-insurance) p { max-width: 78ch; line-height: 1.55; font-size: .95rem; margin-top: 8px; }
+.ncw-home .welcome-video { display: flex; align-items: center; gap: 12px; color: var(--forest); font-size: .9rem; font-weight: 700; flex: none; }
+.ncw-home .welcome-video:hover { text-decoration: underline; text-underline-offset: .25em; }
+.ncw-home .play-icon { display: grid; place-items: center; width: 46px; height: 46px; flex: none; background: var(--forest); color: var(--gold-pale); border-radius: 50%; box-shadow: 0 0 0 3px var(--cream),0 0 0 4px var(--gold-soft); }
+.ncw-home .home-insurance .btn { flex-shrink: 0; }
+.ncw-home :is(.therapies, .practitioner, .conditions, .testimonials, .contact-section) { padding-block: var(--section-y); }
+.ncw-home .therapy-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(12px,1.4vw,20px); }
+.ncw-home .therapy-card > a { display: flex; flex-direction: column; height: 100%; }
+.ncw-home .therapy-image { height: auto; aspect-ratio: 1.93; }
+.ncw-home .therapy-body { display: flex; flex: 1; flex-direction: column; justify-content: space-between; padding: 14px 10px; gap: 6px; }
+.ncw-home .therapy-body h3 { margin: auto 0; font-weight: 700; font-size: clamp(1.15rem,1.58vw,1.45rem); }
+.ncw-home .therapy-body .text-link { justify-content: center; }
+.ncw-home .services-overview-link { margin-top: 22px; }
+.ncw-home .first-visit-wrap { padding: 0; }
+.ncw-home .first-visit { padding: 24px 36px; min-height: 160px; background-color: #e9e9d1; }
+.ncw-home .first-visit .eyebrow { display: none; }
+.ncw-home .first-visit-media { left: 43%; }
+.ncw-home .first-visit-media img { object-position: 50% 58%; }
+.ncw-home .first-visit-media::after { background: linear-gradient(90deg,#e9e9d1,transparent 55%); }
+.ncw-home .practitioner-grid { max-width: 1010px; grid-template-columns: minmax(210px,.6fr) 1.35fr; gap: clamp(20px,4vw,55px); }
+.ncw-home .practitioner-photo { max-width: 274px; }
+.ncw-home .practitioner-copy .gold-rule { margin-block: 16px; }
+.ncw-home .condition-grid { gap: 11px; }
+.ncw-home .condition-card { min-height: 100px; padding: 13px 6px; gap: 8px; }
+.ncw-home .condition-card svg { width: 32px; height: 32px; }
+.ncw-home .condition-card span { line-height: 1.16; }
+.ncw-home .testimonial-card { min-height: 0; grid-template-columns: minmax(0,1fr); padding: 22px; }
+.ncw-home .testimonial-card .leaf-art { display: none; }
+.ncw-home .testimonial-copy { display: flex; flex-direction: column; }
+.ncw-home .testimonial-copy p { font-size: .9rem; line-height: 1.52; }
+.ncw-home .testimonial-copy .reviewer { margin-top: auto; padding-top: 14px; }
+.ncw-home .testimonial-more { margin-top: 22px; }
+.ncw-home .contact-grid { max-width: 1150px; grid-template-columns: minmax(0,1fr) minmax(330px,1fr) auto; gap: 26px; align-items: center; }
+.ncw-home .contact-intro { padding: 0; border: none; }
+.ncw-home .contact-intro .eyebrow { display: none; }
+.ncw-home .clinic-hours { padding: 16px 20px; }
+.ncw-home .clinic-hours h3 { margin-bottom: 6px; }
+.ncw-home .clinic-hours .hours-row { flex-flow: row wrap; gap: 2px 10px; justify-content: space-between; padding-block: 7px; }
+.ncw-home .contact-grid > .btn { justify-self: start; }
+@media (min-width: 601px) and (max-width: 900px) {
+  .ncw-home .testimonial-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+  .ncw-home .testimonial-card { padding: 16px; }
+}
+@media (max-width: 990px) {
+  .ncw-home .contact-grid { grid-template-columns: minmax(0,1fr) minmax(310px,1fr); gap: 14px; }
+  .ncw-home .clinic-hours { grid-row: 1 / 3; grid-column: 2; }
+  .ncw-home .hero-actions .btn { font-size: .65rem; padding-inline: 13px; gap: 5px; }
+  .ncw-home .hero h1 { font-size: clamp(2rem,4.4vw,2.7rem); }
+}
+@media (max-width: 760px) {
+  .ncw-home .hero { min-height: auto; align-items: end; }
+  .ncw-home .hero-media { inset: 0 0 auto; height: clamp(192px,55vw,325px); }
+  .ncw-home .hero-media img { transform: none; object-position: center; }
+  .ncw-home .hero-media::after { background: linear-gradient(180deg,transparent 54%,rgb(21 58 43 / 32%) 73%,var(--forest) 100%); }
+  .ncw-home .hero-content { width: calc(100% - 36px); padding: calc(clamp(192px,55vw,325px) - 15px) 0 26px; }
+  .ncw-home .hero-copy { max-width: none; }
+  .ncw-home .hero h1 { max-width: 550px; font-size: clamp(1.9rem,8vw,2.7rem); line-height: 1.04; margin-bottom: 13px; }
+  .ncw-home .hero p { max-width: 60ch; line-height: 1.5; font-size: .94rem; }
+  .ncw-home .hero-actions { gap: 8px; margin-top: 17px; }
+  .ncw-home .hero-actions .btn { min-height: 44px; font-size: clamp(.6rem,2.75vw,.72rem); padding-inline: 11px; letter-spacing: .03em; }
+  .ncw-home :is(.welcome, .home-insurance) .container { align-items: start; flex-direction: column; }
+  .ncw-home .play-icon { height: 37px; width: 37px; margin-left: 4px; }
+  .ncw-home .therapy-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .ncw-home .therapy-image { aspect-ratio: 1.67; }
+  .ncw-home .therapy-body { padding: 11px 6px; gap: 4px; }
+  .ncw-home .therapy-body h3 { font-size: 1.13rem; }
+  .ncw-home .therapy-body .text-link { font-size: .65rem; }
+  .ncw-home .first-visit { min-height: 0; padding: 20px; }
+  .ncw-home .first-visit-copy { width: 68%; }
+  .ncw-home .first-visit-media::after { background: linear-gradient(90deg,#e9e9d1,rgb(233 233 209 / 74%) 47%,transparent 80%); }
+  .ncw-home .condition-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .ncw-home .condition-card { min-height: 68px; padding: 10px; flex-direction: row; }
+  .ncw-home .condition-card svg { width: 24px; height: 24px; flex: 0 0 24px; }
+  .ncw-home .condition-card span { overflow-wrap: anywhere; font-size: .8rem; }
+}
+@media (max-width: 650px) {
+  .ncw-home .contact-grid, .ncw-home .practitioner-grid { grid-template-columns: 1fr; gap: 14px; }
+  .ncw-home .practitioner-photo { max-width: 176px; }
+  .ncw-home .practitioner-copy { padding: 0; }
+  .ncw-home .clinic-hours { grid-area: auto; padding: 13px; }
+  .ncw-home .contact-details a { overflow-wrap: anywhere; }
+}
+
+.ncw .google-reviews {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 5px 14px; font: 600 .95rem/1.35 var(--sans); position: relative;
+  color: var(--forest); text-decoration: none; width: fit-content; max-width: 100%;
+}
+.ncw .google-score { display: inline-flex; align-items: center; gap: 10px; }
+.ncw .google-score strong { font-size: 1.55rem; letter-spacing: -.04em; }
+.ncw .google-score span { color: #91651d; letter-spacing: 2px; font-size: 1.23rem; }
+.ncw .google-open { text-decoration: underline; text-underline-offset: .25em; }
+.ncw .google-reviews:hover .google-open { text-decoration-thickness: 2px; }
+.ncw-home .google-reviews { color: white; margin: 0 auto 22px; }
+.ncw-home .google-score span, .ncw-home .google-open { color: #f2d591; }
+.ncw-home .testimonials .section-heading { margin-bottom: 12px; }

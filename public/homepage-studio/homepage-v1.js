@@ -65,18 +65,6 @@
     update();
   });
 
-  // Match the original homepage: open the visitor's email app. No form data is sent by the site.
-  document.querySelectorAll('form.contact-form').forEach(form => form.addEventListener('submit', event => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const subject = encodeURIComponent('Website enquiry - New City Acupuncture & Wellness Center');
-    const body = encodeURIComponent(
-      'Name: ' + (data.get('name') || '') + '\nEmail: ' + (data.get('email') || '') +
-      '\nPhone: ' + (data.get('phone') || '') + '\n\nMessage:\n' + (data.get('message') || '')
-    );
-    location.href = 'mailto:newcitywellness@gmail.com?subject=' + subject + '&body=' + body;
-  }));
-
   document.querySelectorAll('.bs-bg-layer video').forEach(video => {
     video.muted = true;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

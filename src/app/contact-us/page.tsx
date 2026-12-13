@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 const phone = "tel:+18455792428"
 const email = "newcitywellness@gmail.com"
 const booking = "https://acusimple.com/bookings/8635"
-const directions = "https://www.google.com/maps/dir/?api=1&destination=125+South+Main+Street%2C+New+City%2C+NY+10956"
-const map = "https://maps.google.com/maps?q=125%20South%20Main%20Street%20New%20City%2C%20NY%2010956&t=m&z=15&output=embed&iwloc=near"
+const directions = "https://www.google.com/maps/dir/?api=1&destination=New+City+Acupuncture+%26+Wellness+Center&destination_place_id=ChIJFVn1tvvCwokR2vQx18-_UPE"
+const map = "https://www.google.com/maps?cid=17388609060666995930&output=embed&z=16"
 const officeHours = [
   ["Sunday–Thursday", "9:00 am – 9:00 pm"],
   ["Friday", "9:00 am – 2:00 pm"],
@@ -28,7 +28,7 @@ const officeHours = [
 ]
 
 export default function ContactPage() {
-  const hero = `${process.env.BASE_PATH || ""}/images/contact/contact-hero.webp`
+  const hero = `${process.env.BASE_PATH || ""}/images/about/treatment-room-640.webp`
 
   return (
     <div className="ncw ncw-services ncw-contact">
@@ -36,7 +36,7 @@ export default function ContactPage() {
       <BuilderMain page={"contact"} id="main-content">
         <NativeSection id="hero" label="Contact hero"><section className="page-hero page-hero--photo contact-hero" aria-labelledby="contact-title">
           <div className="page-hero-photo" aria-hidden="true">
-            <img data-editor-image="hero" {...editorImage("contact", "hero", { src: hero, width: 1500, height: 1000, alt: "" })} fetchPriority="high" />
+            <img data-editor-image="hero" {...editorImage("contact", "hero", { src: hero, width: 640, height: 663, alt: "" })} fetchPriority="high" />
           </div>
           <BrandMark className="page-hero-art" />
           <div className="container">
@@ -70,8 +70,8 @@ export default function ContactPage() {
             <div className="contact-page-panel">
               <span className="eyebrow"><SiteCopy scope={"contact"} id={"contact-us-eyebrow-2"}>General Inquiries</SiteCopy></span>
               <h2 className="section-title" data-editor-field="secondary-heading"><FieldText page={"contact"} id={"secondary-heading"}>{editorValue("contact", "secondary-heading", "Send us a message")}</FieldText></h2>
-              <BuilderAnchor page={"contact"} section={"details"} id={"contact-us-after-p"}><p><SiteCopy scope={"contact"} id={"contact-us-p"}>For help checking your acupuncture benefits, please use the </SiteCopy><Link href="/insurance/"><SiteCopy scope={"contact"} id={"contact-us-link-2"}>insurance verification form</SiteCopy></Link><SiteCopy scope={"contact"} id={"contact-us-p-2"}>.</SiteCopy></p></BuilderAnchor>
-              <ContactForm email={email} />
+              <BuilderAnchor page={"contact"} section={"details"} id={"contact-us-after-p"}><p><SiteCopy scope={"contact"} id={"contact-us-p"}>For help checking your acupuncture benefits, please use the </SiteCopy><Link href="/insurance/#verify-benefits"><SiteCopy scope={"contact"} id={"contact-us-link-2"}>insurance verification form</SiteCopy></Link><SiteCopy scope={"contact"} id={"contact-us-p-2"}>.</SiteCopy></p></BuilderAnchor>
+              <ContactForm />
             </div>
           </div>
         </section></NativeSection>

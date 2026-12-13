@@ -8,18 +8,6 @@ export const metadata: Metadata = {
   description: "Learn how Chinese herbal formulas are selected at New City Acupuncture & Wellness Center, what forms they come in, and what to discuss at your first visit.",
 }
 
-const visitSteps = [
-  { title: "Review what you already take", copy: "Bring a list of your prescriptions, over-the-counter medicines, supplements, and any herbs you use. Share relevant health conditions and allergies." },
-  { title: "Discuss a formula", copy: "Your practitioner can explain whether an herbal formula is appropriate, what it contains, and why they’re considering it. Ask what to expect and whether there are interactions to review with your doctor or pharmacist." },
-  { title: "Plan a follow-up", copy: "If you decide to try a formula, ask when to check in and what side effects to watch for. Let your healthcare team know about any new herbal products you use." },
-]
-
-const questions = [
-  { title: "Does everyone get the same herbal formula?", copy: "No. The clinic describes an individualized approach, so the choice of ingredients and preparation may differ from person to person." },
-  { title: "Can herbs interact with my medication?", copy: "Yes. Herbal products can interact with prescription and over-the-counter medicines. Ask your doctor or pharmacist to review the specific ingredients before starting a formula, and don’t change prescribed medication on your own." },
-  { title: "Can I discuss herbs at an acupuncture visit?", copy: "Yes. The clinic may discuss Chinese herbal medicine alongside acupuncture. Call ahead if you want to know how to book a visit that covers both." },
-]
-
 export default function ChineseHerbalMedicinePage() {
   return (
     <ServiceDetailPage
@@ -29,8 +17,6 @@ export default function ChineseHerbalMedicinePage() {
       description="An individualized approach to traditional herbal formulas in New City, NY."
       heroPhoto={{ path: "chinese-herbal-medicine/hero-herbal-tea.webp", width: 1320, height: 880 }}
       photo={{ path: "chinese-herbal-medicine/treatment", height: 750, alt: "Ginger, dried botanicals, and other ingredients arranged on a table" }}
-      visitSteps={visitSteps}
-      questions={questions}
       bookingCopy="Have a question about Chinese herbal medicine? Call the center or book your visit online."
       intro={
         <>

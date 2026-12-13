@@ -1,3 +1,4 @@
+import { GoogleReviews } from "../google-reviews"
 import type { Metadata } from "next"
 import { editorImage, editorValue, hasEditorImage } from "../../content/editor-model"
 import { EditorBlocks } from "../editor-blocks"
@@ -22,8 +23,6 @@ const collection = testimonials.filter((story) => story !== featured)
 const bookingUrl = "https://acusimple.com/bookings/8635"
 
 export default function TestimonialsPage() {
-  const images = `${process.env.BASE_PATH || ""}/images/about`
-
   const heroImages = `${process.env.BASE_PATH || ""}/images/testimonials`
 
   return (
@@ -60,13 +59,7 @@ export default function TestimonialsPage() {
                 <figcaption><span className="reviews-initials" aria-hidden="true">MG</span><span><strong><SiteCopy scope={"testimonials"} id={"testimonials-strong"}>{featured.initials}</SiteCopy></strong><small><SiteCopy scope={"testimonials"} id={"testimonials-small"}>New City Wellness patient</SiteCopy></small></span></figcaption>
               </figure>
             </div>
-            <figure className="reviews-feature-photo">
-              <picture className="frame">
-                <source media="(min-width: 820px)" srcSet={`${images}/treatment-room-960.avif`} type="image/avif" />
-                <img src={`${images}/treatment-room-640.webp`} alt="A treatment room at New City Acupuncture and Wellness Center" width={640} height={663} loading="lazy" decoding="async" />
-              </picture>
-              <figcaption><SiteCopy scope={"testimonials"} id={"testimonials-figcaption"}>Inside the New City clinic</SiteCopy></figcaption>
-            </figure>
+            <GoogleReviews />
           </div>
         </section></NativeSection>
 
@@ -75,7 +68,7 @@ export default function TestimonialsPage() {
             <header className="reviews-intro">
               <Ornament />
               <span className="eyebrow"><SiteCopy scope={"testimonials"} id={"testimonials-eyebrow-2"}>Patient Experiences</SiteCopy></span>
-              <BuilderAnchor page={"testimonials"} section={"directory"} id={"testimonials-after-stories-title"}><h2 id="stories-title" className="section-title"><SiteCopy scope={"testimonials"} id={"testimonials-stories-title"}>More stories from our patients</SiteCopy></h2></BuilderAnchor>
+              <BuilderAnchor page={"testimonials"} section={"directory"} id={"testimonials-after-stories-title"}><h2 id="stories-title" className="section-title"><SiteCopy scope={"testimonials"} id={"testimonials-stories-title"}>Patient stories</SiteCopy></h2></BuilderAnchor>
               <BuilderAnchor page={"testimonials"} section={"directory"} id={"testimonials-after-p"}><p><SiteCopy scope={"testimonials"} id={"testimonials-p-2"}>These testimonials describe individual experiences. They do not predict what another patient will experience or replace medical advice.</SiteCopy></p></BuilderAnchor>
             </header>
             <ReviewCollection stories={collection} />

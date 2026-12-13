@@ -86,7 +86,7 @@ test("identifies protected-branch and token-scope errors separately at publishin
 })
 
 test("validates page keys, filenames, image dimensions and block identities", () => {
-  assert.equal(model.pages.length, 15)
+  assert.equal(model.pages.length, 16)
   assert.equal(model.validContent(draft), true)
   const altered = structuredClone(draft)
   altered.pages.home.blocks[1].file = "https://example.org/a.pdf"

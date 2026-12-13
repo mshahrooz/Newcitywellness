@@ -76,3 +76,35 @@
 @media (prefers-reduced-motion: reduce) {
   .ncw .clinic-social-link { transition: none; }
 }
+.ncw .site-footer.clinic-footer { padding: 36px 0 22px; }
+.ncw .clinic-footer .footer-grid { gap: clamp(20px,3vw,36px); }
+.ncw .clinic-footer .footer-bottom { margin-top: 22px; padding-top: 16px; }
+.ncw .clinic-footer .footer-col li { margin-bottom: 5px; }
+.ncw .clinic-footer .footer-contact li { margin-bottom: 11px; }
+.ncw .clinic-footer .footer-links summary, .ncw .clinic-footer .footer-col h3 { color: var(--gold-pale); font: 700 1.24rem/1.2 var(--serif); margin: 0 0 12px; }
+.ncw .footer-links summary { list-style: none; cursor: pointer; }
+.ncw .footer-links summary::-webkit-details-marker { display: none; }
+.ncw .footer-links:not([open]) summary::after { content: " +"; }
+@media (min-width: 1025px) {
+  .ncw .clinic-footer .footer-grid { grid-template-columns: 1.12fr .75fr .94fr minmax(245px,1.2fr); }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .ncw .clinic-footer .footer-grid { grid-template-columns: .9fr 1fr minmax(232px,1.24fr); }
+  .ncw .clinic-footer .clinic-footer-brand { grid-column: 1 / -1; display: flex; align-items: center; gap: 22px; }
+  .ncw .clinic-footer .clinic-footer-brand p { margin: 0; max-width: 450px; }
+}
+@media (max-width: 640px) {
+  .ncw .site-footer.clinic-footer { padding: 26px 0 16px; }
+  .ncw .clinic-footer .footer-grid { grid-template-columns: 1fr; gap: 0; }
+  .ncw .clinic-footer .clinic-footer-brand { margin-bottom: 14px; }
+  .ncw .clinic-footer .clinic-footer-brand p { display: none; }
+  .ncw .clinic-footer .footer-brand-logo { width: 218px; }
+  .ncw .clinic-footer .footer-links { border-block-end: 1px solid #ffffff32; }
+  .ncw .clinic-footer .footer-links summary { display: flex; justify-content: space-between; padding-block: 13px; margin: 0; }
+  .ncw .footer-links[open] summary::after { content: "−"; }
+  .ncw .footer-links ul { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+  .ncw .footer-links a { display: inline-block; padding-block: 6px; }
+  .ncw .clinic-footer .footer-col h3 { margin-top: 17px; }
+  .ncw .clinic-footer .footer-contact li { margin-bottom: 8px; }
+  .ncw .clinic-footer .footer-bottom { margin-top: 8px; flex-direction: column-reverse; gap: 10px; align-items: start; }
+}

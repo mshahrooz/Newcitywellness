@@ -22,7 +22,7 @@ export default function AboutPage() {
 
       <NativeSection id="hero" label="About hero"><section className="page-hero page-hero--photo" aria-labelledby="about-title">
         <div className="page-hero-photo" aria-hidden="true">
-          <img data-editor-image="hero" {...editorImage("about", "hero", { src: `${process.env.BASE_PATH || ""}/images/about/hero-plumeria.webp`, width: 1500, height: 726, alt: "" })} fetchPriority="high" />
+          <img data-editor-image="hero" {...editorImage("about", "hero", { src: `${process.env.BASE_PATH || ""}/images/about/practitioner-treatment.jpg`, width: 640, height: 640, alt: "" })} fetchPriority="high" />
         </div>
         <svg className="page-hero-art" viewBox="0 0 84 74" fill="none" aria-hidden="true">
           <path d="M42 68C41 48 41 25 42 7" stroke="currentColor" strokeWidth="0.9" strokeLinecap="round" />
@@ -52,22 +52,19 @@ export default function AboutPage() {
               <img src={about.photos[0].src} alt="Mordechai Genut, licensed acupuncturist and owner of New City Acupuncture and Wellness Center" width={411} height={410} decoding="async" />
             </figure>
             <div className="creds clinic-reveal delay-1">
-              <div className="cred">
-                <span className="cred-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M2 9l10-5 10 5-10 5L2 9Z" /><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" /></svg></span>
-                <div><strong><SiteCopy scope={"about"} id={"about-us-strong"}>Master’s in Oriental Medicine</SiteCopy></strong><span><SiteCopy scope={"about"} id={"about-us-span"}>Touro College, 2009</SiteCopy></span></div>
-              </div>
-              <div className="cred">
-                <span className="cred-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z" /><path d="m9 12 2 2 4-4" /></svg></span>
-                <div><strong><SiteCopy scope={"about"} id={"about-us-strong-2"}>NYS Licensed Acupuncturist</SiteCopy></strong><span><SiteCopy scope={"about"} id={"about-us-span-2"}>Holistic health practitioner</SiteCopy></span></div>
-              </div>
-              <div className="cred">
-                <span className="cred-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M12 8v8M8 12h8" /></svg></span>
-                <div><strong><SiteCopy scope={"about"} id={"about-us-strong-3"}>Clinical Internship</SiteCopy></strong><span><SiteCopy scope={"about"} id={"about-us-span-3"}>Lutheran Medical Center, Brooklyn</SiteCopy></span></div>
-              </div>
-              <div className="cred">
-                <span className="cred-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9" /></svg></span>
-                <div><strong><SiteCopy scope={"about"} id={"about-us-strong-4"}>3rd Degree Black Belt</SiteCopy></strong><span><SiteCopy scope={"about"} id={"about-us-span-4"}>Master Level Instructor · 20+ years</SiteCopy></span></div>
-              </div>
+              {[
+                ["NYS Licensed Acupuncturist", "M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z M9 12l2 2 4-4"],
+                ["Master’s Degree in Oriental Medicine", "M2 9l10-5 10 5-10 5-10-5Z M6 11.5V16c0 4 12 4 12 0v-4.5"],
+                ["Certified Wellness Coach", "M4 5h16v12h-8l-5 4v-4H4V5Z M8 11l3 2 5-5"],
+                ["Holistic Health Practitioner", "M4 20l12-12 M6 18C-1 5 14 7 21 3c-1 9-2 19-15 15Z"],
+              ].map(([label, path], index) => (
+                <div className="cred" key={label}>
+                  <span className="cred-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={path} /></svg>
+                  </span>
+                  <strong><SiteCopy scope="about" id={`credential-${index}`}>{label}</SiteCopy></strong>
+                </div>
+              ))}
             </div>
           </aside>
 
@@ -77,7 +74,7 @@ export default function AboutPage() {
             <div className="gold-rule"></div>
             <BuilderAnchor page={"about"} section={"bio"} id={"about-us-after-lead"}><p className="lead"><SiteCopy scope={"about"} id={"about-us-lead"}>Mordechai Genut is a NYS licensed acupuncturist and holistic health practitioner. He is the owner of New City Acupuncture &amp; Wellness Center located in New City, NY. He graduated with a Master’s Degree in Oriental Medicine from Touro College in 2009. He gained valuable hands-on experience at Lutheran Medical Center in Brooklyn, NY where he interned in the Oncology Support and in the Neurological and Orthopedic Rehabilitation units. His focus was helping patients rehabilitate from post stroke and paralysis.</SiteCopy></p></BuilderAnchor>
             <p data-editor-field="secondary-copy"><FieldText page={"about"} id={"secondary-copy"}>{editorValue("about", "secondary-copy", "Mordechai has successfully treated hundreds of patients over the years. He is very passionate about helping others heal from pain and illness. When Mordechai was younger, he suffered painful digestive issues throughout his childhood and adolescent years. It was recommended that he see an herbalist and acupuncturist to help manage his debilitating condition. Upon successful treatments, Mordechai became very interested in learning more about Traditional Chinese Medicine. Nowadays Mordechai’s goal is to help others maintain a mindful and well-balanced lifestyle to allow for optimal health, inner peace, and an overall good quality of life.")}</FieldText></p>
-            <BuilderAnchor page={"about"} section={"bio"} id={"about-us-after-p"}><p><SiteCopy scope={"about"} id={"about-us-p"}>Mordechai has a passion for health and wellness and is an avid student of life. He is constantly learning and growing which has helped him to become a more centered, calmer, focused person. Mordechai is trained in the internal Chinese systems of Martial Arts including Tai Chi, Ba Gua, and Xing Yi, which focuses on the importance of maintaining a healthy internal environment to develop strength, maintain inner peace, and preserve health. Mordechai holds a 3rd Degree Black Belt and is a Master Level Instructor with over 20 years’ experience in the martial arts. He has been teaching many karate classes, self-defense seminars, Qi-Gong healing therapy programs, specialized breathing and exercises for the elderly and special needs population, and Tai Chi basic techniques to individuals and groups throughout New York, New Jersey, and surrounding areas.</SiteCopy></p></BuilderAnchor>
+            <BuilderAnchor page={"about"} section={"bio"} id={"about-us-after-p"}><p><SiteCopy scope={"about"} id={"about-us-p"}>Mordechai has a passion for health and wellness and is an avid student of life. He is constantly learning and growing which has helped him to become a more centered, calmer, focused person. Mordechai is trained in the internal Chinese systems of Martial Arts including Tai Chi, Ba Gua, and Xing Yi, which focuses on the importance of maintaining a healthy internal environment to develop strength, maintain inner peace, and preserve health. Mordechai holds a Fourth-Degree Black Belt and is a Master Level Instructor with over 25 years of martial arts experience. He has been teaching many karate classes, self-defense seminars, Qi-Gong healing therapy programs, specialized breathing and exercises for the elderly and special needs population, and Tai Chi basic techniques to individuals and groups throughout New York, New Jersey, and surrounding areas.</SiteCopy></p></BuilderAnchor>
             <BuilderAnchor page={"about"} section={"bio"} id={"about-us-after-p-2"}><p><SiteCopy scope={"about"} id={"about-us-p-2"}>Mordechai prides himself on his professional, attentive, caring approach to medicine. With the knowledge and experience Mordechai possesses, his treatments are catered to each individual with focus on a treatment plan that is specialized for each person. No two people are looked at the same and there is no cookie cutter solution to solve a problem. A lot of time is spent with a client and researching the needs of the client.</SiteCopy></p></BuilderAnchor>
             <blockquote className="pullquote"><SiteCopy scope={"about"} id={"about-us-pullquote"}>
               “Two patients can both come into the office with headaches, however each person’s root cause will be different thereby making the treatment plan different for each.”
@@ -161,32 +158,6 @@ export default function AboutPage() {
               <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip-12"}>Chinese medical massage</SiteCopy></li>
               <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip-13"}>And more</SiteCopy></li>
             </ul>
-          </div>
-        </div>
-      </section></NativeSection>
-
-
-      <NativeSection id="sessions" label="Weekly Group Sessions"><section className="sessions-wrap" aria-labelledby="sessions-title">
-        <div className="container">
-          <div className="sessions clinic-reveal">
-            <figure className="sessions-media about-full-photo">
-              <img src={about.photos[3].src} alt="Hands-on treatment at New City Acupuncture &amp; Wellness Center" loading="lazy" width={640} height={640} decoding="async" />
-            </figure>
-            <div className="sessions-copy">
-              <span className="session-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg><SiteCopy scope={"about"} id={"about-us-session-badge"}>
-                Mondays · 9:30 am
-              </SiteCopy></span>
-              <h2 id="sessions-title" data-editor-field="session-heading"><FieldText page={"about"} id={"session-heading"}>{editorValue("about", "session-heading", "Weekly Group Sessions")}</FieldText></h2>
-              <div className="gold-rule"></div>
-              <p data-editor-field="session-copy"><FieldText page={"about"} id={"session-copy"}>{editorValue("about", "session-copy", "To help you start the week in a relaxed, focused and calm manner, we offer affordable weekly group sessions in Qigong, breathing, meditation, and relaxation. These sessions help improve posture, strengthen muscles, release stiffness in the joints, and enhance calmness. Join us Monday’s at 9:30 am right here in our wellness center.")}</FieldText></p>
-              <ul className="chips">
-                <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip-14"}>Qigong</SiteCopy></li>
-                <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip-15"}>Breathing</SiteCopy></li>
-                <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip-16"}>Meditation</SiteCopy></li>
-                <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip-17"}>Relaxation</SiteCopy></li>
-              </ul>
-            </div>
           </div>
         </div>
       </section></NativeSection>

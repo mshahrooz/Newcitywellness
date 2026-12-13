@@ -7,18 +7,6 @@ export const metadata: Metadata = {
   description: "Learn how cupping uses suction, what the temporary marks mean, and what to expect at your first visit to New City Acupuncture & Wellness Center.",
 }
 
-const visitSteps = [
-  { title: "Talk through your concerns", copy: "Point out where you feel soreness or stiffness and tell your practitioner about any skin conditions or areas you’d prefer them to avoid." },
-  { title: "Begin your treatment", copy: "Your practitioner places cups over selected areas. You may feel a steady pulling sensation. Let your practitioner know if the suction feels too strong or uncomfortable." },
-  { title: "Check in afterward", copy: "After the cups come off, your practitioner can explain what to expect from any marks and answer questions about how the area feels." },
-]
-
-const questions = [
-  { title: "What do the round marks mean?", copy: "Suction can leave temporary red or purple circles where the cups were placed. The color does not measure toxins or show how well the treatment worked." },
-  { title: "What does cupping feel like?", copy: "People often describe a pulling or tight feeling where a cup is placed. The sensation varies. Tell your practitioner right away if it feels painful or too strong." },
-  { title: "What should I mention before my first visit?", copy: "Tell the clinic about sensitive or irritated skin, eczema or psoriasis, and medications that affect bleeding. This helps the practitioner decide whether cupping is appropriate and whether to avoid certain areas." },
-]
-
 export default function CuppingPage() {
   return (
     <ServiceDetailPage
@@ -28,8 +16,6 @@ export default function CuppingPage() {
       description="A traditional suction-cup therapy in New City, NY. Learn what it feels like and what to expect at your visit."
       heroPhoto={{ path: "cupping/hero-cupping-therapy.webp", width: 1440, height: 961 }}
       photo={{ path: "cupping/treatment", height: 665, alt: "Suction cups placed on a patient’s back during cupping therapy" }}
-      visitSteps={visitSteps}
-      questions={questions}
       bookingCopy="Have a question about cupping? Call the center or book your visit online."
       intro={
         <>

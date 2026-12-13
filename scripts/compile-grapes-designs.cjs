@@ -4,7 +4,7 @@ const sanitize = require("sanitize-html")
 const postcss = require("postcss")
 const selectorParser = require("postcss-selector-parser")
 
-const pages = new Set(["home", "about", "services", "acupuncture", "chinese-medical-massage-tui-na", "cupping", "moxibustion", "chinese-herbal-medicine", "gua-sha", "qi-gong", "faqs", "conditions", "testimonials", "insurance", "contact"])
+const pages = new Set(["home", "about", "services", "acupuncture", "chinese-medical-massage-tui-na", "cupping", "moxibustion", "chinese-herbal-medicine", "gua-sha", "qi-gong", "wellness-coaching", "faqs", "conditions", "testimonials", "insurance", "contact"])
 const base = process.env.BASE_PATH || ""
 const sitePath = /^\/(?!\/)[a-z0-9_./%~#?=&:+-]+$/i
 const youtube = /^https:\/\/www\.youtube-nocookie\.com\/embed\/[a-z\d_-]{11}$/i

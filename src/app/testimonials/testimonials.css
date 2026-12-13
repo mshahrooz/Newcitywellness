@@ -120,3 +120,26 @@
   .ncw-testimonials .reviews-grid { grid-template-columns: minmax(0, 1fr); }
   .ncw-testimonials .reviews-filters { max-width: 390px; margin-inline: auto; }
 }
+
+.ncw-testimonials .reviews-feature-inner { max-width: 1090px; gap: var(--gap); align-items: center; }
+.ncw-testimonials .reviews-feature-copy > :is(.eyebrow,.gold-rule) { display: none; }
+.ncw-testimonials #featured-story-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ncw-testimonials .reviews-feature-quote blockquote { font-size: clamp(1.35rem,2.25vw,1.82rem); }
+.ncw-testimonials .reviews-feature-quote figcaption { margin-top: 14px; }
+.ncw-testimonials .reviews-feature-inner .google-reviews { order: -1; display: grid; text-align: center; justify-self: center; gap: 9px; padding-block: 12px; }
+.ncw-testimonials .reviews-feature-inner { grid-template-columns: minmax(245px,.8fr) minmax(0,1.7fr); }
+.ncw-testimonials .google-score strong { font-size: 2rem; }
+.ncw-testimonials .google-score span { font-size: 1.36rem; }
+.ncw-testimonials .reviews-intro .ornament, .ncw-testimonials .reviews-intro .eyebrow { display: none; }
+.ncw-testimonials .reviews-intro h2 { margin-top: 0; }
+.ncw-testimonials .reviews-intro { margin-bottom: 18px; }
+.ncw-testimonials .reviews-more { text-align: center; }
+.ncw-testimonials .reviews-more .btn { margin-top: 25px; }
+.ncw-testimonials .reviews-card { padding: clamp(17px,2vw,24px); }
+@media (max-width: 700px) {
+  .ncw-testimonials .reviews-feature-inner, .ncw-testimonials .reviews-grid { grid-template-columns: minmax(0,1fr); }
+  .ncw-testimonials .reviews-feature-inner { gap: 14px; }
+  .ncw-testimonials .reviews-feature-inner .google-reviews { padding-top: 0; }
+  .ncw-testimonials .reviews-filters { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .ncw-testimonials .reviews-filters button { padding-inline: 6px; }
+}

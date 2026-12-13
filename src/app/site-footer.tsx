@@ -17,7 +17,8 @@ export function SiteFooter() {
           </div>
 
           <nav className="footer-col" aria-label="Quick links">
-            <h3><SiteCopy scope={"shared"} id={"site-footer-h3"}>Quick Links</SiteCopy></h3>
+            <details className="footer-links" open>
+              <summary><SiteCopy scope={"shared"} id={"site-footer-h3"}>Quick Links</SiteCopy></summary>
             <ul>
               <li><Link href="/"><SiteCopy scope={"shared"} id={"site-footer-link"}>Home</SiteCopy></Link></li>
               <li><Link href="/about-us/"><SiteCopy scope={"shared"} id={"site-footer-link-2"}>About Us</SiteCopy></Link></li>
@@ -28,10 +29,12 @@ export function SiteFooter() {
               <li><Link href="/insurance/"><SiteCopy scope={"shared"} id={"site-footer-link-7"}>Insurance</SiteCopy></Link></li>
               <li><Link href="/contact-us/"><SiteCopy scope={"shared"} id={"site-footer-link-8"}>Contact Us</SiteCopy></Link></li>
             </ul>
+          </details>
           </nav>
 
           <nav className="footer-col" aria-label="Our services">
-            <h3><SiteCopy scope={"shared"} id={"site-footer-h3-2"}>Our Services</SiteCopy></h3>
+            <details className="footer-links" open>
+              <summary><SiteCopy scope={"shared"} id={"site-footer-h3-2"}>Our Services</SiteCopy></summary>
             <ul>
               <li><Link href="/services/acupuncture/"><SiteCopy scope={"shared"} id={"site-footer-link-9"}>Acupuncture</SiteCopy></Link></li>
               <li><Link href="/services/chinese-medical-massage-tui-na/"><SiteCopy scope={"shared"} id={"site-footer-link-10"}>Tui-Na</SiteCopy></Link></li>
@@ -40,7 +43,9 @@ export function SiteFooter() {
               <li><Link href="/services/chinese-herbal-medicine/"><SiteCopy scope={"shared"} id={"site-footer-link-13"}>Chinese Herbal Medicine</SiteCopy></Link></li>
               <li><Link href="/services/gua-sha/"><SiteCopy scope={"shared"} id={"site-footer-link-14"}>Gua-Sha</SiteCopy></Link></li>
               <li><Link href="/services/qi-gong/"><SiteCopy scope={"shared"} id={"site-footer-link-15"}>Qi-Gong</SiteCopy></Link></li>
+              <li><Link href="/services/wellness-coaching/"><SiteCopy scope="shared" id="site-footer-coaching">Wellness Coaching</SiteCopy></Link></li>
             </ul>
+          </details>
           </nav>
 
           <div className="footer-col">
@@ -56,7 +61,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
-                <a href="https://www.google.com/maps/search/?api=1&amp;query=125+South+Main+Street+New+City+NY+10956" target="_blank" rel="noopener"><SiteCopy scope={"shared"} id={"site-footer-a-3"}>125 South Main Street<br />New City, NY 10956</SiteCopy></a>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=New+City+Acupuncture+%26+Wellness+Center+New+City+NY&amp;query_place_id=ChIJFVn1tvvCwokR2vQx18-_UPE" target="_blank" rel="noopener"><SiteCopy scope={"shared"} id={"site-footer-a-3"}>125 South Main Street<br />New City, NY 10956</SiteCopy></a>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>

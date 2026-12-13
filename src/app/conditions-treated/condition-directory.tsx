@@ -1,194 +1,56 @@
-"use client"
-
-import { SiteCopy, copyText } from "../builder-page"
-import { Fragment, useEffect, useRef, useState } from "react"
-import Link from "next/link"
-import { Ornament } from "../wellness-art"
 import { conditionGroups } from "./conditions-data"
+import { SiteCopy } from "../builder-page"
 
-const normalize = (value: string) => value.toLowerCase().normalize("NFKD").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim()
-const totalTopics = conditionGroups.reduce((total, group) => total + group.topics.length, 0)
-const researchNotes = [
-  "Research suggests acupuncture may help with some types of pain, including chronic low-back pain, knee osteoarthritis pain, and some headaches.",
-  "Evidence varies by condition. Discuss what you hope to get out of acupuncture and how it would fit alongside your existing care.",
-  "At your first visit, share your health history, medications, and goals so your practitioner can discuss whether complementary care is appropriate for you.",
-]
+// Keep original fragment identifiers so bookmarked categories still open.
+const categories = {
+  musculoskeletal: ["Musculoskeletal pain", "M9 4a3 3 0 1 0-5 4 3 3 0 0 0 4 5l4-4M15 20a3 3 0 1 0 5-4 3 3 0 0 0-4-5l-4 4M8 13l5-5M16 11l-5 5"],
+  emotional: ["Stress & emotional health", "M9 21v-4a8 8 0 1 1 10-8l2 4h-3v4h-4v4 M8 9q4-7 7 0t-7 0Z"],
+  digestive: ["Digestive issues", "M9 2v6c0 4 4-2 7-1 6 1 5 12-2 12H9l-2 3M5 22v-4c0-3 4-3 4-6S6 9 6 6V2"],
+  "womens-health": ["Women’s health", "M18 8a6 6 0 1 1-12 0 6 6 0 0 1 12 0M12 14v8M8 18h8"],
+  neurological: ["Neurological", "M12 4c-3-4-8 0-7 3-4 3-3 7 0 9-1 5 5 7 7 3 2 4 8 2 7-3 3-2 4-6 0-9 1-3-4-7-7-3v15M5 7l3 2m11-2-3 2m-11 7 3-2m11 2-3-2"],
+  respiratory: ["Respiratory", "M12 2v10M12 12l-5 4m5-4 5 4M9 7C5 6 1 18 3 20s6 0 6-3V7M15 7c4-1 8 11 6 13s-6 0-6-3V7"],
+  prenatal: ["Prenatal care", "M12 20S3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12ZM9 11h6m-3-3v6"],
+  postpartum: ["Postpartum", "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 2c-6 6 6 6 4 1M8 12h.1m7.9 0h.1M9 16q3 3 6 0"],
+  urogenital: ["Urogenital", "M12 2C8 7 5 11 5 14a7 7 0 0 0 14 0c0-3-3-7-7-12ZM9 14c0 2 1 3 3 3"],
+  skin: ["Skin conditions", "M3 7l9-4 9 4-9 4-9-4ZM3 12l9 4 9-4M3 17l9 4 9-4"],
+  "general-wellness": ["General wellness", "M3 21 16 8M6 18C-1 5 14 7 21 3c-1 9-2 19-15 15Z"],
+} as const
 
-export function ConditionDirectory({ imageBase }: { imageBase: string }) {
-  const [query, setQuery] = useState("")
-  const [searchOpen, setSearchOpen] = useState(false)
-  const searchWidget = useRef<HTMLDivElement>(null)
-  const searchButton = useRef<HTMLButtonElement>(null)
-  const searchInput = useRef<HTMLInputElement>(null)
-  const searchResults = useRef<HTMLDivElement>(null)
-  const [jump, setJump] = useState<{ id: string } | null>(null)
-  const keywords = normalize(query).split(/\s+/).filter(Boolean)
-  const searching = keywords.length > 0
-  const results = conditionGroups.map((group) => {
-    const title = normalize(copyText("conditions", "directory-title-" + group.id, group.title))
-    const titleHit = keywords.every((word) => title.includes(word))
-    const topics = titleHit ? group.topics : group.topics.filter((topic) => {
-      const text = title + " " + normalize(copyText("conditions", "directory-topic-" + group.id + "-" + (group.topics as readonly string[]).indexOf(topic), topic))
-      return keywords.every((word) => text.includes(word))
-    })
-    return { group, topics }
-  })
-  const matchCount = results.reduce((total, entry) => total + entry.topics.length, 0)
-  const categoryCount = results.filter(({ topics }) => topics.length > 0).length
-
-  useEffect(() => {
-    function followHash() {
-      const id = window.location.hash.slice(1)
-      if (!conditionGroups.some((group) => group.id === id)) return
-      setQuery("")
-      setJump({ id })
-    }
-    window.addEventListener("hashchange", followHash)
-    return () => window.removeEventListener("hashchange", followHash)
-  }, [])
-
-  useEffect(() => {
-    if (jump) document.getElementById(jump.id)?.scrollIntoView({ block: "start", behavior: "instant" })
-  }, [jump])
-
-  useEffect(() => {
-    if (!searchOpen) return
-    searchInput.current?.focus({ preventScroll: true })
-    function dismissOnOutsidePress(event: PointerEvent) {
-      if (event.target instanceof Node && !searchWidget.current?.contains(event.target)) setSearchOpen(false)
-    }
-    function dismissOnEscape(event: KeyboardEvent) {
-      if (event.key !== "Escape" || event.defaultPrevented) return
-      event.preventDefault()
-      setSearchOpen(false)
-      if (searchWidget.current?.contains(document.activeElement)) searchButton.current?.focus({ preventScroll: true })
-    }
-    document.addEventListener("pointerdown", dismissOnOutsidePress)
-    document.addEventListener("keydown", dismissOnEscape)
-    return () => {
-      document.removeEventListener("pointerdown", dismissOnOutsidePress)
-      document.removeEventListener("keydown", dismissOnEscape)
-    }
-  }, [searchOpen])
-
-  function viewResults() {
-    setSearchOpen(false)
-    searchResults.current?.focus({ preventScroll: true })
-    searchResults.current?.scrollIntoView({ block: "start", behavior: "instant" })
-  }
-
+export function ConditionDirectory() {
   return (
-    <>
-      <section className="statement condition-finder" id="directory" aria-labelledby="directory-title">
-        <div className="container statement-inner">
-          <Ornament />
-          <h2 id="directory-title"><SiteCopy scope={"conditions"} id={"directory-directory-title"}>Not sure if we can help? Browse by category.</SiteCopy></h2>
-          <nav aria-labelledby="condition-jump-label">
-            <p className="condition-jump-label" id="condition-jump-label"><SiteCopy scope={"conditions"} id={"directory-condition-jump-label"}>Jump to a category</SiteCopy></p>
-            <ul className="chips chips--center">
-              {conditionGroups.map((group) => (
-                <li key={group.id}><a className="chip" href={`#${group.id}`} onClick={(event) => {
-                  if (!searching || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
-                  event.preventDefault()
-                  setQuery("")
-                  if (window.location.hash !== "#" + group.id) window.history.pushState(null, "", "#" + group.id)
-                  setJump({ id: group.id })
-                }}><SiteCopy scope={"conditions"} id={"directory-link-" + group.id}>{group.title}</SiteCopy></a></li>
-              ))}
-            </ul>
-          </nav>
-          <p className="condition-context-note"><SiteCopy scope={"conditions"} id={"directory-condition-context-note"}>These are topics to discuss with a practitioner, not a list of proven treatments. Complementary care does not replace diagnosis, prescribed treatment, or emergency care.</SiteCopy></p>
+    <section className="condition-finder" id="directory" aria-labelledby="directory-title">
+      <div className="container">
+        <div className="find-head">
+          <h2 className="section-title" id="directory-title">Browse by category</h2>
+          <label className="find-field">
+            <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg>
+            <input type="search" aria-label="Search conditions" id="condition-query" placeholder="Search for back pain, IBS, stress…" autoComplete="off" aria-controls="conditions-list" />
+          </label>
         </div>
-      </section>
-
-      <div id="conditions-list" ref={searchResults} tabIndex={-1} role="region" aria-label={searching ? "Condition search results" : "Conditions by category"} className={searching ? "conditions is-searching" : "conditions"}>
-        {results.map(({ group, topics }, index) => {
-          if (!topics.length) return null
-          const reverse = index % 2 === 1
-          return (
-            <Fragment key={group.id}>
-              <section className={`block condition-section ${reverse ? "block--cream" : "block--paper"}`} id={group.id} aria-labelledby={`${group.id}-title`}>
-                <div className={`container split${reverse ? " split--reverse" : ""}`}>
-                  <figure className={`frame split-media${reverse ? " frame--right" : ""}`}>
-                    <img src={`${imageBase}/${group.id}.webp`} alt="" width={640} height={360} loading="lazy" decoding="async" />
-                  </figure>
-                  <div className="split-copy copy">
-                    <span className="eyebrow condition-count"><SiteCopy scope={"conditions"} id={"directory-topic-label-" + group.id}>{searching ? `${topics.length} of ${group.topics.length} topics` : `${group.topics.length} topics`}</SiteCopy></span>
-                    <h2 className="section-title" id={`${group.id}-title`}><SiteCopy scope={"conditions"} id={"directory-title-" + group.id}>{group.title}</SiteCopy></h2>
-                    <div className="gold-rule" aria-hidden="true" />
-                    <ul className="chips" aria-labelledby={`${group.id}-title`}>
-                      {topics.map((topic) => {
-                        const hit = searching && keywords.every((word) => normalize(topic).includes(word))
-                        return <li key={topic} className={`chip${hit ? " is-match" : ""}`}><SiteCopy scope={"conditions"} id={"directory-topic-" + group.id + "-" + (group.topics as readonly string[]).indexOf(topic)}>{topic}</SiteCopy></li>
-                      })}
-                    </ul>
-                    {"note" in group && <p className="condition-section-note"><SiteCopy scope={"conditions"} id={"directory-note-" + group.id}>{group.note}</SiteCopy></p>}
-                  </div>
-                </div>
-              </section>
-              {group.id === "musculoskeletal" && !searching && (
-                <section className="condition-dyk" id="did-you-know" aria-labelledby="dyk-title">
-                  <div className="container condition-dyk-grid">
-                    <div>
-                      <span className="eyebrow"><SiteCopy scope={"conditions"} id={"directory-eyebrow-2"}>Good to Know</SiteCopy></span>
-                      <h2 id="dyk-title"><SiteCopy scope={"conditions"} id={"directory-dyk-title"}>Did you know that…</SiteCopy></h2>
-                      <div className="gold-rule" aria-hidden="true" />
-                      <a href="https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety"><SiteCopy scope={"conditions"} id={"directory-a"}>Read the NIH guide to acupuncture </SiteCopy><span aria-hidden="true">↗</span></a>
-                    </div>
-                    <ol>
-                      {researchNotes.map((note, i) => <li key={note}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><p><SiteCopy scope={"conditions"} id={"directory-research-" + i}>{note}</SiteCopy></p></li>)}
-                    </ol>
-                  </div>
-                </section>
-              )}
-            </Fragment>
-          )
-        })}
-        {!matchCount && (
-          <div className="container condition-empty">
-            <h2 className="section-title"><SiteCopy scope={"conditions"} id={"directory-section-title-2"}>We couldn’t find that on the list</SiteCopy></h2>
-            <p><SiteCopy scope={"conditions"} id={"directory-p-2"}>Try a broader term, or contact the clinic with your question.</SiteCopy></p>
-            <div>
-              <a className="btn" href="tel:+18455792428"><SiteCopy scope={"conditions"} id={"directory-btn"}>Call 845-579-2428</SiteCopy></a>
-              <Link className="btn btn-gold" href="/faqs/#ask-us"><SiteCopy scope={"conditions"} id={"directory-btn-2"}>Ask a Question </SiteCopy><span className="arrow" aria-hidden="true">→</span></Link>
-            </div>
-          </div>
-        )}
-      </div>
-      <div className="condition-search-widget" ref={searchWidget}>
-        <button
-          className="condition-search-trigger"
-          type="button"
-          ref={searchButton}
-          aria-expanded={searchOpen}
-          aria-controls="condition-search-panel"
-          aria-label={searchOpen ? "Close condition search" : searching ? "Open condition search, filter active" : "Open condition search"}
-          title={searchOpen ? "Close search" : "Search conditions"}
-          onClick={() => setSearchOpen(!searchOpen)}
-        >
-          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-            {searchOpen ? <path d="m6 6 12 12M18 6 6 18" /> : <><circle cx="10.5" cy="10.5" r="6.25" /><path d="m15 15 4.5 4.5" /></>}
-          </svg>
-          {searching && !searchOpen && <span className="condition-search-dot" aria-hidden="true" />}
-        </button>
-        <div className="condition-search-panel" id="condition-search-panel" hidden={!searchOpen}>
-          <form role="search" aria-labelledby="condition-search-label" onSubmit={(event) => { event.preventDefault(); viewResults() }}>
-            <label htmlFor="condition-query" id="condition-search-label"><SiteCopy scope={"conditions"} id={"directory-condition-search-label"}>Search conditions</SiteCopy></label>
-            <div className="condition-search-field">
-              <input data-builder-copy={"directory-placeholder-condition-que"} data-builder-attr="placeholder" id="condition-query" ref={searchInput} type="search" enterKeyHint="search" aria-controls="conditions-list" autoComplete="off" value={query}
-                onChange={(event) => setQuery(event.currentTarget.value)} placeholder={copyText("conditions", "directory-placeholder-condition-que", "Try back pain, IBS, or sleep")} />
-              {query && <button type="button" className="condition-search-clear" onClick={() => { setQuery(""); searchInput.current?.focus() }}><SiteCopy scope={"conditions"} id={"directory-condition-search-clear"}>Clear</SiteCopy></button>}
-            </div>
-            <div className="condition-search-actions">
-              <p className="condition-result-count" role="status">
-                <SiteCopy scope={"conditions"} id={"directory-condition-result-count"}>{!searching ? `${totalTopics} topics to explore` : !matchCount ? "No matching topics" :
-                  `${matchCount} ${matchCount === 1 ? "topic" : "topics"} in ${categoryCount} ${categoryCount === 1 ? "category" : "categories"}`}</SiteCopy>
-              </p>
-              <button type="submit" className="condition-search-results"><SiteCopy scope={"conditions"} id={"directory-condition-search-results"}>View results </SiteCopy><span aria-hidden="true">→</span></button>
-            </div>
-          </form>
+        <p className="find-status" role="status" />
+        <div id="conditions-list">
+          {Object.entries(categories).map(([id, [label, path]]) => {
+            const group = conditionGroups.find(group => group.id === id)!
+            return (
+              <details className="condition-section" key={id} id={id}>
+                <summary>
+                  <svg width="25" height="25" viewBox="0 0 24 24" strokeWidth="1.6" stroke="currentColor" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path} /></svg>
+                  <SiteCopy scope="conditions" id={"directory-title-" + id}>{label}</SiteCopy>
+                </summary>
+                <ul>
+                  {group.topics.map((topic, index) => <li key={topic}><SiteCopy scope="conditions" id={`directory-topic-${id}-${index}`}>{topic}</SiteCopy></li>)}
+                </ul>
+                {"note" in group && <p>{group.note}</p>}
+              </details>
+            )
+          })}
         </div>
+        <aside id="did-you-know">
+          <h3>Did you know?</h3>
+          <p>Evidence for acupuncture varies by condition. Use this list to start a conversation with your practitioner. Continue your medical care and prescribed treatments. For an emergency, call 911.</p>
+          <a href="https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety" className="text-link">NIH guide to acupuncture ↗</a>
+        </aside>
       </div>
-    </>
+    </section>
   )
 }

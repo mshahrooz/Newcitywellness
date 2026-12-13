@@ -1,3 +1,4 @@
+import { ClinicBehavior } from "./clinic-behavior";
 import type { Metadata } from "next";
 import "./local-fonts.css";
 import "./globals.css";
@@ -48,6 +49,7 @@ export default function RootLayout({
         {children}
         <FloatingBookingLink />
         <Toaster />
+        <ClinicBehavior />
       </body>
     </html>
   );
