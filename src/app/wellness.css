@@ -2056,7 +2056,11 @@
 .ncw-home .hero { min-height: clamp(440px,37vw,570px); background: var(--forest); }
 .ncw-home .hero-media { left: 30%; }
 .ncw-home .hero-media img { object-position: 40% 53%; transform: scaleX(-1); animation: none; }
-.ncw-home .hero-media::after { background: linear-gradient(90deg,#153a2b 0%,rgb(21 58 43 / 85%) 13%,rgb(21 58 43 / 23%) 38%,transparent 66%); }
+.ncw-home .hero-media::after {
+  /* Cover the mirrored photo's edge when its 30% offset falls between pixels. */
+  left: -3px;
+  background: linear-gradient(90deg,var(--forest) 3px,rgb(21 58 43 / 85%) 13%,rgb(21 58 43 / 23%) 38%,transparent 66%);
+}
 .ncw-home .hero-content { padding-block: clamp(46px,4vw,72px); }
 .ncw-home .hero-copy { max-width: 53%; }
 .ncw-home .hero h1 { font-size: clamp(2.4rem,4.1vw,3.7rem); line-height: 1.03; text-wrap: balance; }
@@ -2122,7 +2126,7 @@
   .ncw-home .hero { min-height: auto; align-items: end; }
   .ncw-home .hero-media { inset: 0 0 auto; height: clamp(192px,55vw,325px); }
   .ncw-home .hero-media img { transform: none; object-position: center; }
-  .ncw-home .hero-media::after { background: linear-gradient(180deg,transparent 54%,rgb(21 58 43 / 32%) 73%,var(--forest) 100%); }
+  .ncw-home .hero-media::after { left: 0; background: linear-gradient(180deg,transparent 54%,rgb(21 58 43 / 32%) 73%,var(--forest) 100%); }
   .ncw-home .hero-content { width: calc(100% - 36px); padding: calc(clamp(192px,55vw,325px) - 15px) 0 26px; }
   .ncw-home .hero-copy { max-width: none; }
   .ncw-home .hero h1 { max-width: 550px; font-size: clamp(1.9rem,8vw,2.7rem); line-height: 1.04; margin-bottom: 13px; }
