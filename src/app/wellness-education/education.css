@@ -1,0 +1,81 @@
+.ncw-education {--max:1180px}
+.ncw-education main button,.ncw-education summary {cursor:pointer}
+.ncw-education main :focus-visible {outline:3px solid #a06117;outline-offset:4px}
+.ncw-education main h2 {font:700 clamp(2rem,3vw,2.7rem)/1.12 var(--serif);color:var(--forest)}
+.edu-hero {position:relative;isolation:isolate;background:#f2ebda}
+.edu-hero img {position:absolute;right:0;top:0;width:61%;height:100%;object-fit:cover;object-position:75% 56%;z-index:-2}
+.edu-hero::before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f2ebda 39%,#f2ebdaeb 46%,transparent 73%);z-index:-1}
+.edu-hero .container {padding-block:clamp(36px,4vw,64px)}
+.edu-hero h1 {font:700 clamp(3.1rem,5.25vw,4.85rem)/1.05 var(--serif);letter-spacing:-.035em;color:var(--forest);margin:10px 0 15px}
+.edu-hero p {max-width:min(47%,49ch);line-height:1.6;font-size:1.06rem;color:var(--ink-soft);text-wrap:pretty}
+.edu-hero .btn {margin-top:23px}
+.edu-shelf {padding:clamp(32px,3.4vw,52px) 0;min-height:410px}
+.edu-top,.edu-search,.edu-folders,.ncw .edu-folders button,.edu-interview,.edu-dialog header,.edu-extras {display:flex;align-items:center}
+.edu-top,.edu-dialog header {justify-content:space-between;gap:18px}
+.edu-search {background:var(--paper-warm);border:1px solid #c6cdbf;border-radius:30px;gap:10px;padding:9px 16px;color:var(--forest-soft);width:280px}
+.edu-search:focus-within {box-shadow:0 0 0 2px var(--forest-soft)}
+.ncw .edu-search input {font-size:1rem;line-height:1.6;width:100%;min-width:0;outline:none;background:none;color:var(--forest)}
+.edu-search input::placeholder {color:var(--muted)}
+.edu-folders {flex-wrap:wrap;gap:10px;margin:20px 0 26px}
+.ncw .edu-folders button {flex-wrap:nowrap;gap:9px;border:1px solid #c6cdbf;background:var(--paper-warm);color:var(--forest);padding:10px 17px;border-radius:10px;font-size:.91rem;font-weight:600;line-height:1.5;overflow-wrap:anywhere;transition:background .2s}
+.edu-folders svg,.edu-search svg {width:19px;flex:none}
+.edu-folders small {font-size:.8rem;opacity:.86;font-weight:500}
+.ncw .edu-folders button:hover {background:#e7ecdf}
+.ncw .edu-folders button[aria-pressed=true] {background:var(--forest);border-color:var(--forest);color:white}
+.ncw .edu-folders button[aria-pressed=true] svg {color:#f3d38d}
+.edu-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ncw button.edu-card {text-align:left;display:flex;flex-direction:column;overflow:hidden;width:100%;height:100%;background:#fffefa;border:1px solid var(--line);box-shadow:0 4px 15px #22381209;border-radius:18px;transition:box-shadow .25s}
+.edu-cover {display:grid;place-items:center;width:100%;aspect-ratio:16/9;overflow:hidden;position:relative;background:var(--cream)}
+.edu-cover img {width:100%;height:100%;object-fit:cover;transition:transform .55s}
+.edu-play {position:absolute;display:grid;place-items:center;width:54px;aspect-ratio:1;border-radius:50%;background:var(--paper-warm);color:var(--forest);box-shadow:0 0 0 6px #ffffff47,0 4px 14px #142f2030}
+.edu-play svg {width:22px}
+.edu-cover small {position:absolute;bottom:12px;right:14px;font-size:.76rem;color:white;letter-spacing:.03em;background:#11271ed9;border-radius:5px;padding:2px 9px;font-weight:600}
+.ncw button.edu-card:hover {box-shadow:var(--shadow)}
+@media(prefers-reduced-motion:no-preference){.edu-card:hover img {transform:scale(1.045)}}
+.edu-caption {display:block;padding:20px 22px 23px;color:var(--muted);font-size:.93rem;line-height:1.52;overflow-wrap:anywhere;width:100%}
+.edu-caption > span {display:block;font-size:.69rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--forest-mist)}
+.edu-caption strong {display:block;font:700 clamp(1.55rem,2vw,1.78rem)/1.1 var(--serif);margin:7px 0;color:var(--forest)}
+.ncw .edu-retry,.ncw .edu-extras :is(button,a) {color:var(--forest);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.edu-interview {border-block:1px solid var(--line);padding-block:30px;gap:28px}
+.edu-interview img {width:128px;border-radius:50%}
+.edu-interview .btn {flex:none;margin-left:auto}
+.ncw .edu-interview h2 {font-size:clamp(1.7rem,2.6vw,2.2rem);margin:6px 0}
+.edu-note {text-align:center;font-size:.86rem;color:var(--muted);padding:24px 0 36px}
+.edu-dialog {position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:18px;overflow:auto;max-height:92dvh;width:min(94vw,900px);max-width:94vw;background:var(--paper);color:var(--ink);overscroll-behavior:contain}
+.edu-dialog::backdrop {background:#081e19d9}
+.edu-dialog header {padding:14px 20px}
+.ncw .edu-dialog h2 {font-size:clamp(1.4rem,3vw,2rem);overflow-wrap:anywhere}
+.ncw .edu-dialog header button {width:44px;height:44px;border-radius:50%;background:var(--cream);flex:none;font-size:28px;line-height:1}
+.edu-dialog :is(video,iframe) {display:block;background:#080e0b;width:100%;aspect-ratio:16/9;max-height:62dvh;border:0}
+.edu-dialog video {height:auto;aspect-ratio:auto;min-height:180px}
+.edu-extras {padding:18px 22px;gap:12px 28px;justify-content:space-between;flex-wrap:wrap;font-size:.94rem}
+.edu-extras details[open] {width:100%}
+.edu-extras details p {margin-top:10px}
+@media(max-width:950px){
+  .edu-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .edu-interview {gap:17px}
+  .edu-interview img {width:95px}
+}
+@media(max-width:760px){
+  .edu-interview,.edu-top {flex-direction:column}
+  .edu-top {align-items:stretch;gap:14px}
+  .edu-search {width:100%}
+  .edu-interview {text-align:center}
+  .ncw .edu-interview .btn {margin:auto}
+  .edu-hero img {width:100%;height:100%;object-position:right center}
+  .edu-hero::before {background:linear-gradient(90deg,#f2ebdafc 0%,#f2ebdaf0 38%,#f2ebda85 74%,#f2ebda42)}
+  .edu-hero p {max-width:78%;font-size:1rem}
+  .edu-hero h1 {font-size:clamp(2.25rem,9.2vw,3.25rem)}
+  .edu-folders {gap:8px;margin:15px 0 20px}
+  .ncw .edu-folders button {padding:10px 11px;font-size:.82rem;gap:6px}
+  .edu-folders svg {width:16px}
+}
+@media(max-width:590px){
+  .edu-grid {grid-template-columns:minmax(0,1fr)}
+  .edu-folders {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .ncw .edu-folders button {text-align:left;line-height:1.25;min-height:48px;padding:9px;font-size:.78rem}
+  .edu-folders small {margin-left:auto}
+  .edu-hero .btn {font-size:.68rem;padding-inline:14px}
+  .edu-hero p {max-width:87%}
+  .edu-caption {padding:17px 18px 20px}
+}

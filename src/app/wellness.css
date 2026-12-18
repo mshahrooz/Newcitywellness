@@ -2169,3 +2169,20 @@
 .ncw-home .google-reviews { color: white; margin: 0 auto 22px; }
 .ncw-home .google-score span, .ncw-home .google-open { color: #f2d591; }
 .ncw-home .testimonials .section-heading { margin-bottom: 12px; }
+
+/* Leave room for the education link and pinned logo on smaller laptops. */
+@media(min-width:901px) and (max-width:1150px){
+  .ncw .nav-inner {gap:clamp(10px,calc(6vw - 44px),22px)}
+  .ncw .nav-brand .header-logo-image {width:clamp(130px,15vw,170px)}
+  .ncw .nav-inner .nav-link,.ncw .nav-inner .nav-dropdown-toggle {font-size:.76rem;letter-spacing:0;white-space:nowrap}
+}
+.ncw .education-invite {background:var(--forest);color:white}
+.ncw .education-invite .container {display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:clamp(32px,4vw,54px)}
+.ncw .education-invite h2 {font:700 clamp(2.2rem,3.7vw,3.3rem)/1.1 var(--serif);margin:6px 0 10px;color:var(--paper)}
+.ncw .education-invite p {color:#ebeede;max-width:59ch;line-height:1.6}
+.ncw .education-invite .eyebrow {color:#efd49e}
+.ncw .education-invite .btn {flex:none;background:#ecd099;color:var(--forest-deep)}
+.ncw .education-invite .btn:hover {background:#f9e6bf}
+@media(max-width:760px){
+  .ncw .education-invite .container {flex-direction:column;text-align:center}
+}

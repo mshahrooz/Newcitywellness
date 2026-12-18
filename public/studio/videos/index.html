@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Video Studio · New City Wellness</title>
+<script defer src="../publisher-config.js"></script>
+<script defer src="manager.js"></script>
+<style>
+*{box-sizing:border-box}
+body{background:#faf7ef;color:#173b2a;margin:0;font:16px/1.55 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:30px 18px 80px}
+h1,h2{font:normal 2.6rem/1.15 Georgia,serif;letter-spacing:-.035em;margin:22px 0 14px}
+h2{font-size:1.9rem;margin-top:0}
+a{color:inherit}
+nav,article,.row{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+section{background:white;padding:clamp(18px,4vw,35px);border:1px solid #d9ded3;border-radius:18px;margin:14px 0}
+#login{max-width:490px}
+label,legend{display:block;font-weight:600;font-size:.92rem}
+input,button,select{font:inherit;color:inherit}
+input,select{display:block;width:100%;margin:6px 0 16px;padding:11px;border:1px solid #a2b3a8;background:#fffefa;border-radius:9px;font-size:16px}
+button{background:#153a2b;color:white;border:0;padding:12px 21px;border-radius:30px;font-size:.94rem;cursor:pointer;font-weight:600}
+button:disabled{opacity:.6;cursor:wait}
+button.secondary{color:#153a2b;background:#e9efe6;padding:10px 17px}
+:focus-visible{outline:3px solid #bb8647;outline-offset:3px}
+fieldset{border:0;margin:0;padding:0}
+#covers{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:12px 0 20px}
+#covers input{position:absolute;opacity:0;width:1px;height:1px}
+#covers img{width:100%;border-radius:9px;display:block;cursor:pointer}
+#covers input:checked+img{outline:3px solid #17432c;outline-offset:3px}
+#covers input:focus-visible+img{box-shadow:0 0 0 7px #dab76c}
+article{padding:15px 0;border-top:1px solid #e2e6de}
+article div{flex:1;min-width:160px;overflow-wrap:anywhere}
+small{display:block;color:#506453}
+#status:not(:empty){background:#fff3cd;padding:14px;border-radius:10px;position:sticky;top:8px;z-index:2}
+[hidden]{display:none!important}
+@media(max-width:560px){#covers{grid-template-columns:repeat(3,1fr)}article div{flex-basis:100%}h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">← Page Studio</a><a href="../../wellness-education/" target="_blank" rel="noopener">View video library ↗</a><button class="secondary" id="logout" hidden>Sign out</button></nav>
+<h1>Wellness Education</h1>
+<p role="status" id="status"></p>
+<section id="login">
+<h2>Video Studio</h2>
+<p>Use your Page Studio publisher account to manage videos and folders.</p>
+<form id="signin">
+<label>Email<input name="email" required type="email" autocomplete="username"></label>
+<label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+<button>Sign in</button>
+</form>
+</section>
+<div id="workspace" hidden>
+<section>
+<h2 id="heading">Add a video</h2>
+<form id="editor">
+<label>Video title<input name="title" required maxlength="95"></label>
+<label>Folder · choose one or type a new name<input required name="topic" list="topics" maxlength="40" placeholder="e.g. Qi-Gong"></label>
+<datalist id="topics"></datalist>
+<label>Short description (optional)<input name="description" maxlength="220"></label>
+<div id="media">
+<label>Video source<select name="kind"><option value="mp4">Upload an MP4</option><option value="youtube">YouTube link</option></select></label>
+<label id="upload">Choose a saved video · MP4 up to 25 MB<input type="file" name="file" accept="video/mp4,.mp4" required></label>
+<label id="youtube" hidden>YouTube video or Short<input type="url" name="link" placeholder="https://youtu.be/…"></label>
+</div>
+<fieldset><legend>Cover image</legend><div id="covers"></div></fieldset>
+<p id="notice">Publishing makes the video public. Only share recordings you have permission to publish. For larger videos, use a YouTube link.</p>
+<div class="row"><button id="save">Publish video</button><button type="button" id="cancel" class="secondary" hidden>Cancel edit</button></div>
+</form>
+</section>
+<section><div class="row"><h2>Library</h2><button class="secondary" id="refresh">Refresh</button></div>
+<p>Hide a video to remove its listing. Direct file links remain public. Folders with no visible videos disappear automatically.</p>
+<div id="list"></div></section>
+</div>
+</main>
+</body>
+</html>

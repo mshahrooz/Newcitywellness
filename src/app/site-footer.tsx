@@ -25,6 +25,7 @@ export function SiteFooter() {
               <li><Link href="/services/"><SiteCopy scope={"shared"} id={"site-footer-link-3"}>Services</SiteCopy></Link></li>
               <li><Link href="/faqs/"><SiteCopy scope={"shared"} id={"site-footer-link-4"}>FAQs</SiteCopy></Link></li>
               <li><Link href="/conditions-treated/"><SiteCopy scope={"shared"} id={"site-footer-link-5"}>Conditions Treated</SiteCopy></Link></li>
+              <li><Link href="/wellness-education/">Wellness Education</Link></li>
               <li><Link href="/testimonials/"><SiteCopy scope={"shared"} id={"site-footer-link-6"}>Testimonials</SiteCopy></Link></li>
               <li><Link href="/insurance/"><SiteCopy scope={"shared"} id={"site-footer-link-7"}>Insurance</SiteCopy></Link></li>
               <li><Link href="/contact-us/"><SiteCopy scope={"shared"} id={"site-footer-link-8"}>Contact Us</SiteCopy></Link></li>

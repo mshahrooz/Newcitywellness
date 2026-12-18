@@ -150,6 +150,22 @@ export default function Home() {
           </div>
         </section></NativeSection>
 
+        <NativeSection id="wellness-education" label="Wellness Education">
+          <section className="education-invite" aria-labelledby="education-heading">
+            <div className="container">
+              <div>
+                <span className="eyebrow">Video library</span>
+                <h2 id="education-heading">Wellness Education</h2>
+                <p>Take a moment for yourself with short videos on mindful breathing, movement and everyday habits.</p>
+              </div>
+              <Link href="/wellness-education/" className="btn btn-gold">
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 2l13 8-13 8z" /></svg>
+                Explore wellness videos
+              </Link>
+            </div>
+          </section>
+        </NativeSection>
+
         {/* ===================== Conditions ===================== */}
         <NativeSection id="conditions" label="Areas We Support"><section className="conditions" aria-labelledby="conditions-title">
           <div className="container">

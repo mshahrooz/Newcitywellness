@@ -9,7 +9,7 @@ function HeaderLogo() {
   return <img className="header-logo-image" src={`${process.env.BASE_PATH || ""}/images/new-city-logo.webp`} width={280} height={56} alt="" />
 }
 
-export function SiteHeader({ current, currentService }: { current: "home" | "about" | "services" | "faqs" | "conditions" | "testimonials" | "insurance" | "contact"; currentService?: PublishedService }) {
+export function SiteHeader({ current, currentService }: { current: "home" | "about" | "services" | "faqs" | "conditions" | "testimonials" | "insurance" | "education" | "contact"; currentService?: PublishedService }) {
   const [scrolled, setScrolled] = useState(false)
   const [navPinned, setNavPinned] = useState(false)
   const header = useRef<HTMLElement>(null)
@@ -99,6 +99,7 @@ export function SiteHeader({ current, currentService }: { current: "home" | "abo
             </div>
             <Link className={current === "faqs" ? "nav-link active" : "nav-link"} aria-current={current === "faqs" ? "page" : undefined} href="/faqs/" onClick={closeMenus}><SiteCopy scope={"shared"} id={"site-header-link-11"}>FAQs</SiteCopy></Link>
             <Link className={current === "conditions" ? "nav-link active" : "nav-link"} aria-current={current === "conditions" ? "page" : undefined} href="/conditions-treated/" onClick={closeMenus}><SiteCopy scope={"shared"} id={"site-header-link-12"}>Conditions</SiteCopy></Link>
+            <Link className={current === "education" ? "nav-link active" : "nav-link"} aria-current={current === "education" ? "page" : undefined} href="/wellness-education/" onClick={closeMenus}>Wellness Education</Link>
             <Link className={current === "testimonials" ? "nav-link active" : "nav-link"} aria-current={current === "testimonials" ? "page" : undefined} href="/testimonials/" onClick={closeMenus}><SiteCopy scope={"shared"} id={"site-header-link-13"}>Testimonials</SiteCopy></Link>
             <Link className={current === "insurance" ? "nav-link active" : "nav-link"} aria-current={current === "insurance" ? "page" : undefined} href="/insurance/" onClick={closeMenus}><SiteCopy scope={"shared"} id={"site-header-link-14"}>Insurance</SiteCopy></Link>
             <Link className={current === "contact" ? "nav-link active" : "nav-link"} aria-current={current === "contact" ? "page" : undefined} href="/contact-us/" onClick={closeMenus}><SiteCopy scope={"shared"} id={"site-header-link-15"}>Contact</SiteCopy></Link>
