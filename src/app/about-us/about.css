@@ -349,7 +349,7 @@
 }
 
 .ncw-about .page-hero-photo { left: 48%; }
-.ncw-about .page-hero-photo img { object-position: 50% 24%; transform: none; }
+.ncw-about .page-hero-photo img { object-position: 50% 0%; transform: none; }
 .ncw-about .page-hero-photo::after { background: linear-gradient(90deg,#153a2b 1%,rgb(21 58 43 / 68%) 22%,transparent 80%); }
 .ncw-about .bio-aside { top: 82px; gap: 16px; }
 .ncw-about .bio-photo { width: min(100%,320px); margin-inline: auto; }
