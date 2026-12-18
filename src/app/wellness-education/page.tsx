@@ -14,7 +14,7 @@ export default function EducationPage() {
       <SiteHeader current="education" />
       <main id="main-content">
         <section className="edu-hero" aria-labelledby="edu-title">
-          <img src={`${process.env.BASE_PATH || ""}/images/services/qi-gong/hero-outdoor-practice.webp`} alt="" width={1000} height={668} fetchPriority="high" />
+          <img src={`${process.env.BASE_PATH || ""}/images/education/hero-wellness.webp`} srcSet={`${process.env.BASE_PATH || ""}/images/education/hero-wellness-mobile.webp 768w, ${process.env.BASE_PATH || ""}/images/education/hero-wellness.webp 1536w`} sizes="(max-width: 760px) 100vw, 66vw" alt="" width={1536} height={1024} fetchPriority="high" />
           <div className="container">
             <span className="eyebrow">Video library</span>
             <h1 id="edu-title">Wellness Education</h1>

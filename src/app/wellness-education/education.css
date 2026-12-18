@@ -3,8 +3,8 @@
 .ncw-education main :focus-visible {outline:3px solid #a06117;outline-offset:4px}
 .ncw-education main h2 {font:700 clamp(2rem,3vw,2.7rem)/1.12 var(--serif);color:var(--forest)}
 .edu-hero {position:relative;isolation:isolate;background:#f2ebda}
-.edu-hero img {position:absolute;right:0;top:0;width:61%;height:100%;object-fit:cover;object-position:75% 56%;z-index:-2}
-.edu-hero::before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f2ebda 39%,#f2ebdaeb 46%,transparent 73%);z-index:-1}
+.edu-hero img {position:absolute;right:0;top:0;width:66%;height:100%;object-fit:cover;object-position:82% 26%;z-index:-2}
+.edu-hero::before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f2ebda 34%,#f2ebda 37%,#f2ebdaf2 45%,#f2ebda65 60%,transparent 75%);z-index:-1}
 .edu-hero .container {padding-block:clamp(36px,4vw,64px)}
 .edu-hero h1 {font:700 clamp(3.1rem,5.25vw,4.85rem)/1.05 var(--serif);letter-spacing:-.035em;color:var(--forest);margin:10px 0 15px}
 .edu-hero p {max-width:min(47%,49ch);line-height:1.6;font-size:1.06rem;color:var(--ink-soft);text-wrap:pretty}
@@ -62,9 +62,11 @@
   .edu-search {width:100%}
   .edu-interview {text-align:center}
   .ncw .edu-interview .btn {margin:auto}
-  .edu-hero img {width:100%;height:100%;object-position:right center}
-  .edu-hero::before {background:linear-gradient(90deg,#f2ebdafc 0%,#f2ebdaf0 38%,#f2ebda85 74%,#f2ebda42)}
-  .edu-hero p {max-width:78%;font-size:1rem}
+  .edu-hero {--edu-photo-height:clamp(170px,43vw,260px)}
+  .edu-hero img {width:100%;height:var(--edu-photo-height);object-position:84% 26%}
+  .edu-hero::before {bottom:auto;height:var(--edu-photo-height);background:linear-gradient(180deg,transparent 65%,#f2ebda)}
+  .edu-hero .container {padding-top:calc(var(--edu-photo-height) - 4px);padding-bottom:32px}
+  .edu-hero p {max-width:100%;font-size:1rem}
   .edu-hero h1 {font-size:clamp(2.25rem,9.2vw,3.25rem)}
   .edu-folders {gap:8px;margin:15px 0 20px}
   .ncw .edu-folders button {padding:10px 11px;font-size:.82rem;gap:6px}
@@ -76,6 +78,6 @@
   .ncw .edu-folders button {text-align:left;line-height:1.25;min-height:48px;padding:9px;font-size:.78rem}
   .edu-folders small {margin-left:auto}
   .edu-hero .btn {font-size:.68rem;padding-inline:14px}
-  .edu-hero p {max-width:87%}
+  .edu-hero p {max-width:100%}
   .edu-caption {padding:17px 18px 20px}
 }
