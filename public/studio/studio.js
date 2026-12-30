@@ -79,11 +79,32 @@ function resetBody(){
   stopBehavior?.();
   D.body.innerHTML=original;
 }
+// Exact compatibility migration for the pre-redesign homepage. The discarded
+// test document was immediately removed, and the old therapies subtitle was
+// intentionally removed in the redesign. Never discard other failed edits.
+function retiredHomeEdits(ops, key, baseline){
+  const retired=new Set();
+  if(key!=='home'||typeof baseline!=='string'||!baseline.includes('data-builder-section="therapies"')||
+    baseline.includes('Traditional practices, thoughtfully personalized'))return retired;
+  const cancelled='new-ca720dcb-935f-4000-b9dc-1a6eb5b58298';
+  for(let i=0;i<ops.length;i++){
+    const op=ops[i], next=ops[i+1];
+    if(op.kind==='palette-add'&&op.id===cancelled&&op.target==='therapies-2'&&op.type==='document'&&op.side==='before'&&
+      next?.kind==='remove'&&next.id===cancelled&&
+      !ops.some((other,index)=>index!==i&&index!==i+1&&['id','target','pair','copy'].some(field=>other[field]===cancelled))){
+      retired.add(op);retired.add(next);i++;continue;
+    }
+    if(op.kind==='rich-text'&&op.id==='therapies-2'&&op.value==='<strong>Traditional practices, thoughtfully personalized</strong>')retired.add(op);
+  }
+  return retired;
+}
 function replay(){
   const doc=D, t=doc.defaultView.scrollY;
   resetBody();
   replayFailures=[];
-  for(const op of list.slice(0,cursor)){
+  const ops=list.slice(0,cursor), retired=retiredHomeEdits(ops,page[0],original);
+  for(const op of ops){
+    if(retired.has(op))continue;
     try{if(!apply(op))replayFailures.push(op);}
     catch{replayFailures.push(op);}
   }
@@ -99,8 +120,7 @@ function pendingReplayFailures(){
   const activeOps=new Set(list.slice(0,cursor));
   return replayFailures.filter(op=>activeOps.has(op));
 }
-async function recoverCompatibleDraft(){
-  const failed=new Set(pendingReplayFailures());
+async function recoverCompatibleDraft(failed=new Set(pendingReplayFailures())){
   if(!failed.size)return true;
   const before=draftString(), previous=list.slice(), previousCursor=cursor;
   if(!await recoverLater(before))throw Error('Could not save the original draft. Download it before making any changes.');
@@ -116,6 +136,11 @@ async function recoverCompatibleDraft(){
   }
   StudioWorkflow.schedule();
   return true;
+}
+async function retireObsoleteHomeEdits(){
+  const retired=retiredHomeEdits(list.slice(0,cursor),page[0],original);
+  // Back up the full original before removing just the three known obsolete ops.
+  if(retired.size)await recoverCompatibleDraft(retired);
 }
 function stepHistory(step){
   if(!StudioInline.finish())return;

@@ -295,7 +295,8 @@ const StudioPublish = (() => {
     if(drag||paletteDrag||resizeDrag)throw Error('Finish dragging or resizing before publishing.');
     const {SOURCE,DRAFT}=paths();
     if(!cursor&&!loadedSource)throw Error('Make a page edit first.');
-    const target=selected(), epoch=canvasEpoch, snapshot=draftString();
+    const target=selected(), epoch=canvasEpoch;
+    let snapshot=draftString();
     update('Checking the publishing connection…','checking');
     const current=await status(true);
     if(target[0]!==selected()[0]||epoch!==canvasEpoch||snapshot!==draftString()){
@@ -310,6 +311,8 @@ const StudioPublish = (() => {
       error.code='DRAFT_REPLAY_CONFLICT';
       throw error;
     }
+    await retireObsoleteHomeEdits();
+    snapshot=draftString();
     $('publish-status').textContent='GitHub Pages connected';
     $('publish-status').removeAttribute('title');
     update('Preparing the selected page and its local media…','package');

@@ -48,3 +48,18 @@ test('a backup failure leaves every operation in the original draft',async()=>{
   await assert.rejects(recover(),/Could not save the original draft/);
   assert.equal(ctx.list[0],op);
 });
+
+test('only the cancelled test document and the removed therapies subtitle are retired on the redesigned homepage',()=>{
+  const migrate=vm.runInNewContext(block(studio,'function retiredHomeEdits(','function replay(')+'retiredHomeEdits;',{});
+  const id='new-ca720dcb-935f-4000-b9dc-1a6eb5b58298';
+  const add={kind:'palette-add',id,target:'therapies-2',type:'document',side:'before'};
+  const remove={kind:'remove',id};
+  const subtitle={kind:'rich-text',id:'therapies-2',value:'<strong>Traditional practices, thoughtfully personalized</strong>'};
+  const newEdit={kind:'rich-text',id:'therapies-2',value:'My new content'};
+  const ops=[add,remove,subtitle,newEdit];
+  const baseline='<section data-builder-section="therapies"><h2>Explore Our Therapies</h2></section>';
+  assert.deepEqual(Array.from(migrate(ops,'home',baseline)),[add,remove,subtitle]);
+  assert.equal(migrate(ops,'about-us',baseline).size,0);
+  assert.equal(migrate(ops,'home',baseline+'Traditional practices, thoughtfully personalized').size,0);
+  assert.deepEqual(Array.from(migrate([...ops,{kind:'text',id,value:'Still referenced'}],'home',baseline)),[subtitle]);
+});
