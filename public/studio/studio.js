@@ -89,6 +89,19 @@ function retiredHomeEdits(ops, key, baseline){
   const cancelled='new-ca720dcb-935f-4000-b9dc-1a6eb5b58298';
   for(let i=0;i<ops.length;i++){
     const op=ops[i], next=ops[i+1];
+    // This old drag sequence targeted the second divider. After the redesign
+    // that divider belongs to Conditions, so restore the original heading flow.
+    if(op.id==='therapies-1' && op.kind==='flow-move' && op.target==='native-divider-2' && op.side==='after' &&
+       next?.id===op.id && next.kind==='flow-move' && next.target===op.target && next.side==='before' &&
+       ops[i-1]?.p?.x===-0.0045 && ops[i-2]?.p?.x===16.9537 && ops[i-10]?.p?.x===20.8742 &&
+       ops[i-11]?.value==='<span style="font-size: 72px;">Explore Our Therapies</span>' &&
+       ops[i-3]?.value==='<span style="font-size: 48px;">Explore Our Therapies</span>'){
+      const legacy=ops.slice(i-11,i+2);
+      if(legacy.every(item=>item.id===op.id&&['drag-offset','flow-move','rich-text'].includes(item.kind)) &&
+         legacy.filter(item=>item.kind==='rich-text').every(item=>/^<span style="font-size: (48|72)px;">Explore Our Therapie[sz]<\/span>$/.test(item.value))){
+        legacy.forEach(item=>retired.add(item));
+      }
+    }
     if(op.kind==='palette-add'&&op.id===cancelled&&op.target==='therapies-2'&&op.type==='document'&&op.side==='before'&&
       next?.kind==='remove'&&next.id===cancelled&&
       !ops.some((other,index)=>index!==i&&index!==i+1&&['id','target','pair','copy'].some(field=>other[field]===cancelled))){
@@ -139,7 +152,7 @@ async function recoverCompatibleDraft(failed=new Set(pendingReplayFailures())){
 }
 async function retireObsoleteHomeEdits(){
   const retired=retiredHomeEdits(list.slice(0,cursor),page[0],original);
-  // Back up the full original before removing just the three known obsolete ops.
+  // Back up the full original before removing obsolete layout operations.
   if(retired.size)await recoverCompatibleDraft(retired);
 }
 function stepHistory(step){

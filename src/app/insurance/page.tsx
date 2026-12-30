@@ -53,8 +53,8 @@ export default function InsurancePage() {
           <div className="container">
             <div className="insurance-overview-copy">
 
-              <BuilderAnchor page={"insurance"} section={"overview"} id={"insurance-after-insurance-overview-"}><h2 className="section-title" id="insurance-overview-title"><SiteCopy scope={"insurance"} id={"insurance-insurance-overview-title"}>What we can help you check</SiteCopy></h2></BuilderAnchor>
-              <p data-editor-field="secondary-copy"><FieldText page={"insurance"} id={"secondary-copy"}>{editorValue("insurance", "secondary-copy", "Some plans include out-of-network acupuncture benefits. The details vary by plan, so our office can review your benefits as a courtesy and help you understand what to expect.")}</FieldText></p>
+              <BuilderAnchor page={"insurance"} section={"overview"} id={"insurance-after-insurance-overview-"}><h2 className="section-title" id="insurance-overview-title"><SiteCopy scope={"insurance"} id={"insurance-insurance-overview-title"}>What we check</SiteCopy></h2></BuilderAnchor>
+              <p data-editor-field="secondary-copy"><FieldText page={"insurance"} id={"secondary-copy"}>{editorValue("insurance", "secondary-copy", "We check your out-of-network acupuncture benefits and explain what your plan may cover.")}</FieldText></p>
             </div>
             <ul className="insurance-benefits">
               {benefits.map(([number, label, body]) => (

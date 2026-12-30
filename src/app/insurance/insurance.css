@@ -68,3 +68,17 @@
   .ncw-insurance .insurance-frame iframe { height: 1100px; }
   .ncw-insurance .insurance-frame { margin-inline: -10px; }
 }
+
+.ncw-insurance .insurance-overview,
+.ncw-insurance .insurance-verification {padding-block:clamp(24px,3vw,40px)}
+.ncw-insurance .insurance-overview-copy p,
+.ncw-insurance .insurance-form-header p {margin-top:9px;line-height:1.5}
+.ncw-insurance .insurance-benefits {margin-top:17px}
+.ncw-insurance .insurance-benefits li {padding-block:13px}
+@media(max-width:760px){
+  .ncw-insurance .insurance-overview-copy {text-align:left}
+  .ncw-insurance .insurance-benefits li {padding:10px 0}
+  .ncw-insurance .insurance-benefits li p {margin:3px 0 0}
+  .ncw-insurance .insurance-benefits h3 {font-size:1.27rem}
+  .ncw-insurance .insurance-form-header {gap:12px;margin-bottom:14px}
+}

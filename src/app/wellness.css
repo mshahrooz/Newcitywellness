@@ -2205,3 +2205,40 @@
 .ncw .nav-inner {gap:8px}.ncw .nav-inner .nav-link,.ncw .nav-inner .nav-dropdown-toggle {font-size:.69rem}.ncw .nav-brand .header-logo-image {width:120px}
 }
 @media(max-width:760px){.ncw-home .therapy-body h3{font-size:1.02rem}.ncw-home .therapy-description{font-size:.77rem}.ncw-home .condition-card{min-height:42px}.ncw-home .hero-actions{flex-wrap:wrap}.ncw-home .hero .google-reviews{margin-top:10px}}
+
+/* Keep service links aligned and avoid a short final row of conditions. */
+.ncw-home .therapy-body {padding:16px 13px 18px;gap:8px;justify-content:flex-start}
+.ncw-home .therapy-body h3 {margin:0;text-wrap:balance;line-height:1.12}
+.ncw-home .therapy-description {margin:0 0 6px;text-wrap:pretty;line-height:1.46;color:var(--ink-soft)}
+.ncw-home .condition-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+.ncw-home .condition-card {border:1px solid var(--line);box-shadow:none;min-height:54px}
+.ncw-home .condition-card span {font-size:.91rem;line-height:1.35;text-wrap:balance}
+.ncw-home .condition-card:is(:hover,:focus-visible) {background:var(--forest);border-color:var(--forest);color:white}
+.ncw-home .condition-card:is(:hover,:focus-visible) span {color:white}
+.ncw .hero .google-reviews {gap:5px 10px}
+.ncw .hero .google-score {gap:6px}
+.ncw .hero .google-score span {letter-spacing:1px}
+@media (min-width:761px) and (max-width:990px) {
+  .ncw-home .condition-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ncw-home .hero-actions .btn {padding-inline:10px;letter-spacing:.025em}
+  .ncw-home .hero .google-open {display:none}
+}
+@media (max-width:760px) {
+  .ncw-home .therapy-body {padding:12px 9px 14px;gap:7px}
+  .ncw-home .therapy-body h3 {font-size:clamp(1.06rem,4.5vw,1.25rem)}
+  .ncw-home .therapy-body .text-link {font-size:.71rem;letter-spacing:.055em}
+  .ncw-home .therapy-description {font-size:.83rem;margin-bottom:4px}
+  .ncw-home .condition-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ncw-home .condition-card {min-height:48px;padding:8px 6px}
+  .ncw-home .condition-card span {font-size:.84rem}
+  .ncw-home .hero .google-reviews {margin-top:14px}
+  .ncw-home .hero-content {padding-bottom:22px}
+  .ncw-home .hero .google-open {display:none}
+  .ncw-home .hero .google-reviews > span:nth-child(2) {text-decoration:underline;text-underline-offset:3px}
+}
+@media (max-width:480px) {
+  .ncw-home .hero-actions {display:grid;grid-template-columns:1fr;gap:9px}
+  .ncw-home .hero-actions .btn {width:100%;min-height:46px;font-size:.76rem;letter-spacing:.045em}
+  .ncw-home .hero .google-reviews {justify-content:center;margin-inline:auto;font-size:clamp(.7rem,3.2vw,.81rem);gap:5px 8px}
+  .ncw-home .hero .google-score span {letter-spacing:0}
+}

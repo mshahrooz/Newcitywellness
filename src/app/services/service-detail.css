@@ -79,3 +79,22 @@
   .ncw-service-detail .acu-index nav, .ncw-service-detail .acu-index ul { column-gap: 15px; justify-content: center; }
   .ncw-service-detail .acu-index a { min-height: 43px; font-size: .8rem; }
 }
+
+.ncw.detail-wellness-coaching .learning-grid ul {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;
+  padding:0;margin:14px 0 18px;list-style:none
+}
+.ncw.detail-wellness-coaching .learning-grid li {
+  display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);
+  padding:11px 0;color:var(--forest);font-size:.92rem;line-height:1.4
+}
+.ncw.detail-wellness-coaching .learning-grid li::before {
+  content:"";width:6px;height:6px;flex:none;border-radius:50%;background:#a37a39
+}
+.ncw.detail-wellness-coaching .learning-grid h3 {
+  margin:20px 0 4px;color:var(--forest);font:700 1.36rem/1.2 var(--serif)
+}
+.ncw.detail-wellness-coaching .learning-grid h3 + p {margin-bottom:18px}
+@media (max-width:480px) {
+  .ncw.detail-wellness-coaching .learning-grid li {font-size:.84rem;gap:6px}
+}

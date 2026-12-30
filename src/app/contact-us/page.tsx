@@ -71,7 +71,7 @@ export default function ContactPage() {
 
               <h2 className="section-title" data-editor-field="secondary-heading"><FieldText page={"contact"} id={"secondary-heading"}>{editorValue("contact", "secondary-heading", "Send Us a Message")}</FieldText></h2>
               <BuilderAnchor page={"contact"} section={"details"} id={"contact-us-after-p"}><p><SiteCopy scope={"contact"} id={"contact-us-p"}>For help checking your acupuncture benefits, please use the </SiteCopy><Link href="/insurance/#verify-benefits"><SiteCopy scope={"contact"} id={"contact-us-link-2"}>insurance verification form</SiteCopy></Link><SiteCopy scope={"contact"} id={"contact-us-p-2"}>.</SiteCopy></p></BuilderAnchor>
-              <p>For insurance questions, <Link href="/insurance/#verify-benefits">verify your benefits here</Link>.</p><ContactForm />
+              <ContactForm />
             </div>
           </div>
         </section></NativeSection>
