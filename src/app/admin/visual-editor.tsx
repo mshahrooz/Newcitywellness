@@ -564,6 +564,7 @@ export function VisualEditor() {
       <div className="builder-brand"><LayoutTemplate size={22} aria-hidden="true" /><div><span className="editor-kicker">NEW CITY WELLNESS</span><h1>PageForge Studio</h1></div></div>
       <div className="editor-top-actions">
         <a href={base + "/"} target="_blank" rel="noopener noreferrer">View website ↗</a>
+        <a href={base + "/studio/videos/"} target="_blank" rel="noopener noreferrer">Videos &amp; testimonials ↗</a>
         <button type="button" onClick={toggleFullscreen}>{fullScreen ? "Exit fullscreen" : "Fullscreen"}</button>
         {previewOnly ? <button type="button" disabled={busy} onClick={() => { setPopupError(""); setReconnect(true) }}>Connect GitHub</button> : <button type="button" disabled={busy} onClick={lock}>Disconnect GitHub</button>}
       </div>
