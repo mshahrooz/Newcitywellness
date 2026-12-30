@@ -38,13 +38,13 @@ export function SiteFooter() {
               <summary><SiteCopy scope={"shared"} id={"site-footer-h3-2"}>Our Services</SiteCopy></summary>
             <ul>
               <li><Link href="/services/acupuncture/"><SiteCopy scope={"shared"} id={"site-footer-link-9"}>Acupuncture</SiteCopy></Link></li>
-              <li><Link href="/services/chinese-medical-massage-tui-na/"><SiteCopy scope={"shared"} id={"site-footer-link-10"}>Tui-Na</SiteCopy></Link></li>
               <li><Link href="/services/cupping/"><SiteCopy scope={"shared"} id={"site-footer-link-11"}>Cupping</SiteCopy></Link></li>
-              <li><Link href="/services/moxibustion/"><SiteCopy scope={"shared"} id={"site-footer-link-12"}>Moxibustion</SiteCopy></Link></li>
-              <li><Link href="/services/chinese-herbal-medicine/"><SiteCopy scope={"shared"} id={"site-footer-link-13"}>Chinese Herbal Medicine</SiteCopy></Link></li>
-              <li><Link href="/services/gua-sha/"><SiteCopy scope={"shared"} id={"site-footer-link-14"}>Gua-Sha</SiteCopy></Link></li>
-              <li><Link href="/services/qi-gong/"><SiteCopy scope={"shared"} id={"site-footer-link-15"}>Qi-Gong</SiteCopy></Link></li>
+              <li><Link href="/services/chinese-medical-massage-tui-na/"><SiteCopy scope={"shared"} id={"site-footer-link-10"}>Chinese Medical Massage (Tui Na)</SiteCopy></Link></li>
               <li><Link href="/services/wellness-coaching/"><SiteCopy scope="shared" id="site-footer-coaching">Wellness Coaching</SiteCopy></Link></li>
+              <li><Link href="/services/chinese-herbal-medicine/"><SiteCopy scope={"shared"} id={"site-footer-link-13"}>Chinese Herbal Medicine</SiteCopy></Link></li>
+              <li><Link href="/services/gua-sha/"><SiteCopy scope={"shared"} id={"site-footer-link-14"}>Gua Sha</SiteCopy></Link></li>
+              <li><Link href="/services/moxibustion/"><SiteCopy scope={"shared"} id={"site-footer-link-12"}>Moxibustion</SiteCopy></Link></li>
+              <li><Link href="/services/qi-gong/"><SiteCopy scope={"shared"} id={"site-footer-link-15"}>Qigong</SiteCopy></Link></li>
             </ul>
           </details>
           </nav>

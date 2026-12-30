@@ -16,6 +16,7 @@ export const pages = [
   ["faqs", "/faqs/", "FAQs"],
   ["conditions", "/conditions-treated/", "Conditions Treated"],
   ["testimonials", "/testimonials/", "Testimonials"],
+  ["wellness-education", "/wellness-education/", "Wellness Education"],
   ["insurance", "/insurance/", "Insurance"],
   ["contact", "/contact-us/", "Contact"],
 ] as const

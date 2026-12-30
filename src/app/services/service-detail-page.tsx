@@ -28,7 +28,7 @@ type ServiceDetailProps = {
 }
 
 function BookingLink({ id }: { id: PublishedService }) {
-  return <a className="btn btn-gold" href={bookingUrl} target="_blank" rel="noopener noreferrer"><SiteCopy scope={id} id={"detail-btn"}>Book Appointment </SiteCopy><span className="arrow" aria-hidden="true">→</span></a>
+  return <a className="btn btn-gold" href={bookingUrl} target="_blank" rel="noopener noreferrer"><SiteCopy scope={id} id={"detail-btn"}>{id === "wellness-coaching" ? "Schedule a Coaching Session" : "Book Appointment"} </SiteCopy><span className="arrow" aria-hidden="true">→</span></a>
 }
 
 export function ServiceDetailPage({ id, title, shortTitle, description, intro, heroPhoto, photo, supplement, supplementTitle, practiceHeading, bookingCopy }: ServiceDetailProps) {
@@ -70,26 +70,14 @@ export function ServiceDetailPage({ id, title, shortTitle, description, intro, h
           </div>
         </section></NativeSection>
 
-        <NativeSection id="index" label="On this page"><div className="acu-index">
-          <nav className="container" aria-label="On this page">
-            <ul>
-              <li><a href={`#${aboutId}`}>Overview</a></li>
-              {supplement && <li><a href="#learn-more">{supplementTitle}</a></li>}
-              <li><Link href="/faqs/">FAQs</Link></li>
-              <li><a href="#schedule">Booking</a></li>
-            </ul>
-            <Link className="acu-all-services" href="/services/"><span aria-hidden="true">←</span><SiteCopy scope={id} id={"detail-acu-all-services"}> View All Services</SiteCopy></Link>
-          </nav>
-        </div></NativeSection>
-
         <NativeSection id="practice" label="The practice"><section className="block block--paper acu-section" id={aboutId} aria-labelledby="acu-about-title">
           <div className="container acu-editorial">
             <div className="copy acu-article">
-              <span className="eyebrow"><SiteCopy scope={id} id={"detail-eyebrow"}>The Practice</SiteCopy></span>
+
               <h2 id="acu-about-title" className="section-title" data-editor-field="practice-heading"><FieldText page={id} id={"practice-heading"}>{editorValue(id, "practice-heading", practiceHeading || `What Is ${shortTitle}?`)}</FieldText></h2>
               <div className="gold-rule" aria-hidden="true" />
               {intro}
-              <Link className="first-visit-link" href="/faqs/#first-session">Your first visit <span aria-hidden="true">→</span></Link>
+
             </div>
             <figure className="frame frame--right acu-treatment-photo">
               <img data-editor-image="treatment"
@@ -119,7 +107,7 @@ export function ServiceDetailPage({ id, title, shortTitle, description, intro, h
             <div className="cta-actions"><BookingLink id={id} /><a className="cta-phone" href={clinicPhone}><SiteCopy scope={id} id={"detail-cta-phone"}>845-579-2428</SiteCopy></a></div>
           </div>
         </section></NativeSection>
-        <EditorBlocks page={id} />
+        <div className="container service-back"><Link className="text-link" href="/services/">← Back to All Services</Link></div><EditorBlocks page={id} />
       </BuilderMain>
       <SiteFooter />
     </div>

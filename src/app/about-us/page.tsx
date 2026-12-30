@@ -11,7 +11,7 @@ import "./about.css"
 
 export const metadata: Metadata = {
   title: "About Us | New City Acupuncture & Wellness Center",
-  description: "Meet Mordechai Genut, MS, L.Ac., and learn about New City Acupuncture & Wellness Center, serving New City and Rockland County.",
+  description: "Meet Mordechai Genut, MS, L.Ac., AAPC, and learn about New City Acupuncture & Wellness Center, serving New City and Rockland County.",
 }
 
 export default function AboutPage() {
@@ -69,12 +69,15 @@ export default function AboutPage() {
           </aside>
 
           <div className="bio-copy copy clinic-reveal from-right">
-            <span className="eyebrow"><SiteCopy scope={"about"} id={"about-us-eyebrow"}>Owner</SiteCopy></span>
-            <BuilderAnchor page={"about"} section={"bio"} id={"about-us-after-practitioner-title"}><h2 id="practitioner-title"><SiteCopy scope={"about"} id={"about-us-practitioner-title"}>Mordechai Genut, MS, L.Ac.</SiteCopy></h2></BuilderAnchor>
+
+            <BuilderAnchor page={"about"} section={"bio"} id={"about-us-after-practitioner-title"}><h2>Meet the Practitioner</h2><h3 id="practitioner-title"><SiteCopy scope={"about"} id={"about-us-practitioner-title"}>Mordechai Genut, MS, L.Ac., AAPC</SiteCopy></h3></BuilderAnchor>
             <div className="gold-rule"></div>
+            <h3>Clinical Experience &amp; Professional Background</h3>
             <BuilderAnchor page={"about"} section={"bio"} id={"about-us-after-lead"}><p className="lead"><SiteCopy scope={"about"} id={"about-us-lead"}>Mordechai Genut is a NYS licensed acupuncturist and holistic health practitioner. He is the owner of New City Acupuncture &amp; Wellness Center located in New City, NY. He graduated with a Master’s Degree in Oriental Medicine from Touro College in 2009. He gained valuable hands-on experience at Lutheran Medical Center in Brooklyn, NY where he interned in the Oncology Support and in the Neurological and Orthopedic Rehabilitation units. His focus was helping patients rehabilitate from post stroke and paralysis.</SiteCopy></p></BuilderAnchor>
+            <h3>A Personal Journey into Healing</h3>
             <p data-editor-field="secondary-copy"><FieldText page={"about"} id={"secondary-copy"}>{editorValue("about", "secondary-copy", "Mordechai has successfully treated hundreds of patients over the years. He is very passionate about helping others heal from pain and illness. When Mordechai was younger, he suffered painful digestive issues throughout his childhood and adolescent years. It was recommended that he see an herbalist and acupuncturist to help manage his debilitating condition. Upon successful treatments, Mordechai became very interested in learning more about Traditional Chinese Medicine. Nowadays Mordechai’s goal is to help others maintain a mindful and well-balanced lifestyle to allow for optimal health, inner peace, and an overall good quality of life.")}</FieldText></p>
-            <BuilderAnchor page={"about"} section={"bio"} id={"about-us-after-p"}><p><SiteCopy scope={"about"} id={"about-us-p"}>Mordechai has a passion for health and wellness and is an avid student of life. He is constantly learning and growing which has helped him to become a more centered, calmer, focused person. Mordechai is trained in the internal Chinese systems of Martial Arts including Tai Chi, Ba Gua, and Xing Yi, which focuses on the importance of maintaining a healthy internal environment to develop strength, maintain inner peace, and preserve health. Mordechai holds a Fourth-Degree Black Belt and is a Master Level Instructor with over 25 years of martial arts experience. He has been teaching many karate classes, self-defense seminars, Qi-Gong healing therapy programs, specialized breathing and exercises for the elderly and special needs population, and Tai Chi basic techniques to individuals and groups throughout New York, New Jersey, and surrounding areas.</SiteCopy></p></BuilderAnchor>
+            <h3>An Integrated Approach to Health</h3>
+            <BuilderAnchor page={"about"} section={"bio"} id={"about-us-after-p"}><p><SiteCopy scope={"about"} id={"about-us-p"}>Mordechai has a passion for health and wellness and is an avid student of life. He is constantly learning and growing which has helped him to become a more centered, calmer, focused person. Mordechai is trained in the internal Chinese systems of Martial Arts including Tai Chi, Ba Gua, and Xing Yi, which focuses on the importance of maintaining a healthy internal environment to develop strength, maintain inner peace, and preserve health. Mordechai holds a Fourth-Degree Black Belt and is a Master Level Instructor with over 25 years of martial arts experience. He has been teaching many karate classes, self-defense seminars, Qigong healing therapy programs, specialized breathing and exercises for the elderly and special needs population, and Tai Chi basic techniques to individuals and groups throughout New York, New Jersey, and surrounding areas.</SiteCopy></p></BuilderAnchor>
             <BuilderAnchor page={"about"} section={"bio"} id={"about-us-after-p-2"}><p><SiteCopy scope={"about"} id={"about-us-p-2"}>Mordechai prides himself on his professional, attentive, caring approach to medicine. With the knowledge and experience Mordechai possesses, his treatments are catered to each individual with focus on a treatment plan that is specialized for each person. No two people are looked at the same and there is no cookie cutter solution to solve a problem. A lot of time is spent with a client and researching the needs of the client.</SiteCopy></p></BuilderAnchor>
             <blockquote className="pullquote"><SiteCopy scope={"about"} id={"about-us-pullquote"}>
               “Two patients can both come into the office with headaches, however each person’s root cause will be different thereby making the treatment plan different for each.”
@@ -85,42 +88,16 @@ export default function AboutPage() {
       </section></NativeSection>
 
 
-      <NativeSection id="mission" label="Our mission"><section className="statement" aria-label="Our mission">
-        <div className="container statement-inner clinic-reveal">
-          <div className="ornament" aria-hidden="true">
-            <span className="ornament-line"></span>
-            <svg className="ornament-mark" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.5 6 6.5 10 6.5 13.5C6.5 17 8.8 19.5 12 21.5C15.2 19.5 17.5 17 17.5 13.5C17.5 10 15.5 6 12 2Z" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round" /><path d="M12 5V21" stroke="currentColor" strokeWidth="1" strokeLinecap="round" /></svg>
-            <span className="ornament-line flip"></span>
-          </div>
-          <BuilderAnchor page={"about"} section={"mission"} id={"about-us-after-p-3"}><p><SiteCopy scope={"about"} id={"about-us-p-3"}>New City Acupuncture &amp; Wellness Center utilizes a variety of traditional Chinese medicine modalities to help you achieve your goal of maintaining a mindful and well-balanced lifestyle to allow for optimal health, inner peace, and an overall good quality of life.</SiteCopy></p></BuilderAnchor>
-        </div>
-      </section></NativeSection>
-
-
       <NativeSection id="approach" label="Our approach"><section className="block block--paper" aria-labelledby="approach-title">
         <div className="container split">
           <figure className="frame split-media about-full-photo clinic-reveal from-left">
             <img src={about.photos[1].src} alt="Inside New City Acupuncture &amp; Wellness Center" loading="lazy" width={640} height={640} decoding="async" />
           </figure>
           <div className="split-copy copy clinic-reveal from-right">
-            <span className="eyebrow"><SiteCopy scope={"about"} id={"about-us-eyebrow-2"}>Our Approach</SiteCopy></span>
-            <BuilderAnchor page={"about"} section={"approach"} id={"about-us-after-approach-title"}><h2 className="section-title" id="approach-title"><SiteCopy scope={"about"} id={"about-us-approach-title"}>Holistic Treatment, Tailored to You</SiteCopy></h2></BuilderAnchor>
+
+            <BuilderAnchor page={"about"} section={"approach"} id={"about-us-after-approach-title"}><h2 className="section-title" id="approach-title"><SiteCopy scope={"about"} id={"about-us-approach-title"}>Our Approach to Care</SiteCopy></h2></BuilderAnchor>
             <div className="gold-rule"></div>
             <BuilderAnchor page={"about"} section={"approach"} id={"about-us-after-p-4"}><p><SiteCopy scope={"about"} id={"about-us-p-4"}>Our wellness center offers holistic treatment plans specifically tailored to your needs. We focus on balancing the emotional health, physical well-being, and the lifestyle of each person in order to achieve optimal results. Our treatment rooms are equipped with comfortable massage tables and relaxing background music in a peaceful atmosphere.</SiteCopy></p></BuilderAnchor>
-            <div className="pillars">
-              <div className="pillar">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.6A5.3 5.3 0 0 1 12 6.6a5.3 5.3 0 0 1 9.2 4.3c-1.7 5-9.2 9.6-9.2 9.6Z" /></svg>
-                <span><SiteCopy scope={"about"} id={"about-us-span-5"}>Emotional Health</SiteCopy></span>
-              </div>
-              <div className="pillar">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-7 5 14 2.5-7H21" /></svg>
-                <span><SiteCopy scope={"about"} id={"about-us-span-6"}>Physical Well-Being</SiteCopy></span>
-              </div>
-              <div className="pillar">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 19c0-8.5 5-14 14-14 0 9-5.5 14-14 14Z" /><path d="M5 19c2-4.5 5-7.5 9-9.5" /></svg>
-                <span><SiteCopy scope={"about"} id={"about-us-span-7"}>Lifestyle</SiteCopy></span>
-              </div>
-            </div>
           </div>
         </div>
       </section></NativeSection>
@@ -135,29 +112,10 @@ export default function AboutPage() {
             </picture>
           </figure>
           <div className="split-copy copy clinic-reveal from-left">
-            <span className="eyebrow"><SiteCopy scope={"about"} id={"about-us-eyebrow-3"}>About</SiteCopy></span>
+
             <BuilderAnchor page={"about"} section={"facility"} id={"about-us-after-facility-title"}><h2 className="section-title" id="facility-title"><SiteCopy scope={"about"} id={"about-us-facility-title"}>Our Facility</SiteCopy></h2></BuilderAnchor>
             <div className="gold-rule"></div>
             <BuilderAnchor page={"about"} section={"facility"} id={"about-us-after-p-5"}><p><SiteCopy scope={"about"} id={"about-us-p-5"}>New City Acupuncture &amp; Wellness Center is conveniently located in the heart of New City, NY and services all of Rockland County and the surrounding areas.</SiteCopy></p></BuilderAnchor>
-            <BuilderAnchor page={"about"} section={"facility"} id={"about-us-after-chip-label"}><p className="chip-label"><SiteCopy scope={"about"} id={"about-us-chip-label"}>We specialize in treating</SiteCopy></p></BuilderAnchor>
-            <ul className="chips">
-              <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip"}>Sports injury medicine</SiteCopy></li>
-              <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip-2"}>Pain relief</SiteCopy></li>
-              <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip-3"}>Chronic illnesses</SiteCopy></li>
-              <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip-4"}>Gynecological conditions</SiteCopy></li>
-              <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip-5"}>Stress/anxiety management</SiteCopy></li>
-              <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip-6"}>Nutritional support</SiteCopy></li>
-              <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip-7"}>Weight loss therapy</SiteCopy></li>
-            </ul>
-            <BuilderAnchor page={"about"} section={"facility"} id={"about-us-after-chip-label-2"}><p className="chip-label"><SiteCopy scope={"about"} id={"about-us-chip-label-2"}>Common modalities</SiteCopy></p></BuilderAnchor>
-            <ul className="chips">
-              <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip-8"}>Acupuncture</SiteCopy></li>
-              <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip-9"}>Acupressure</SiteCopy></li>
-              <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip-10"}>Cupping</SiteCopy></li>
-              <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip-11"}>Herbal remedies</SiteCopy></li>
-              <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip-12"}>Chinese medical massage</SiteCopy></li>
-              <li className="chip"><SiteCopy scope={"about"} id={"about-us-chip-13"}>And more</SiteCopy></li>
-            </ul>
           </div>
         </div>
       </section></NativeSection>
@@ -165,7 +123,7 @@ export default function AboutPage() {
 
       <NativeSection id="contact" label="Get in touch"><section className="cta-band" aria-labelledby="cta-title">
         <div className="container cta-inner">
-          <span className="eyebrow"><SiteCopy scope={"about"} id={"about-us-eyebrow-4"}>Get In Touch</SiteCopy></span>
+
           <h2 id="cta-title" data-editor-field="closing-heading"><FieldText page={"about"} id={"closing-heading"}>{editorValue("about", "closing-heading", "Let’s Talk About Your First Visit")}</FieldText></h2>
           <p data-editor-field="closing-copy"><FieldText page={"about"} id={"closing-copy"}>{editorValue("about", "closing-copy", "Have questions about the clinic or what to expect? Call us to talk through your first visit, or book an appointment online.")}</FieldText></p>
           <div className="cta-actions">

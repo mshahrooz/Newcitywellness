@@ -10,8 +10,88 @@ function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
 
   const mobile = win.matchMedia('(max-width: 640px)');
   const footerLayout = () => all('.footer-links').forEach(section => { section.open = !mobile.matches; });
-  if (!preview) footerLayout();
+  if (!preview) {
+    footerLayout();
+    const slots=all('#home-testimonial-cards .testimonial-copy');
+    const library=doc.querySelector('.testimonial-more a');
+    if(slots.length===3&&library) (async()=>{
+      try {
+        const config=await win.fetch('https://wiwujlfmqqirswhbvvyy.supabase.co/rest/v1/wellness_featured_testimonials?select=review_ids&id=eq.home',{headers:{apikey:'sb_publishable_p3fPRgdxoULE3ul161X9kQ_UMC0R_za'},signal:controller.signal});
+        if(!config.ok)return;
+        const ids=(await config.json())[0]?.review_ids;
+        if(!Array.isArray(ids)||ids.length!==3)return;
+        const response=await win.fetch(library.href,{signal:controller.signal});
+        if(!response.ok)return;
+        const source=new win.DOMParser().parseFromString(await response.text(),'text/html');
+        const stories=ids.map(id=>source.getElementById(id)?.closest('.reviews-card'));
+        if(stories.some(story=>!story)||controller.signal.aborted)return;
+        stories.forEach((story,i)=>{
+          const slot=slots[i], heading=story.querySelector('h3'), quote=story.querySelector('.reviews-full p,.reviews-short p'), name=story.querySelector('figcaption strong');
+          if(!heading||!quote||!name)return;
+          const snippet=quote.textContent.trim(), text=snippet.length>260?snippet.slice(0,260).replace(/\s+\S*$/,'')+'…':snippet;
+          slot.querySelector('h3').textContent=heading.textContent;
+          slot.querySelector('p').textContent='“'+text+'”';
+          slot.querySelector('.reviewer').textContent=name.textContent;
+        });
+      }catch{/* retain published homepage testimonials */}
+    })();
+  }
   on(mobile, 'change', footerLayout);
+
+  // Build video cards lazily on both native and visual Studio publications.
+  if (!preview && doc.querySelector('.edu-shelf')) {
+    const shelf=doc.querySelector('.edu-shelf'), grid=shelf.querySelector('.edu-grid'), folders=shelf.querySelector('.edu-folders'), result=shelf.querySelector('.edu-result'), more=shelf.querySelector('.edu-more'), search=shelf.querySelector('input[type=search]');
+    const project='https://wiwujlfmqqirswhbvvyy.supabase.co', token='sb_publishable_p3fPRgdxoULE3ul161X9kQ_UMC0R_za';
+    const base=win.location.pathname.replace(/\/wellness-education\/?(?:index.html)?$/, '');
+    const storage=project+'/storage/v1/object/public/wellness-videos/';
+    let clips=[], topic='', limit=9, dialog;
+    const el=(tag,cls,text)=>{const node=doc.createElement(tag);if(cls)node.className=cls;if(text)node.textContent=text;return node};
+    const button=(text,cls,fn)=>{const b=el('button',cls,text);b.type='button';on(b,'click',fn);return b};
+    const cats=c=>c.categories?.length?c.categories:[c.topic];
+    const close=()=>{if(dialog?.open)dialog.close()};
+    function play(c) {
+      if(dialog?.open)close();
+      dialog=el('dialog','edu-dialog');dialog.setAttribute('aria-label',c.title);
+      const wrap=el('div'), head=el('header'), title=el('h2','',c.title), x=button('×','',close);
+      x.setAttribute('aria-label','Close video');head.append(title,x);wrap.append(head);
+      const extras=el('div','edu-extras');
+      const link=el('a','','Watch on YouTube ↗');
+      if(c.kind==='youtube' && /^[A-Za-z0-9_-]{11}$/.test(c.source)) {
+        const frame=el('iframe');frame.src='https://www.youtube-nocookie.com/embed/'+c.source+'?autoplay=1&rel=0';frame.title=c.title;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';wrap.append(frame);
+        link.href='https://www.youtube.com/watch?v='+c.source;link.target='_blank';link.rel='noopener noreferrer';extras.append(link);
+      } else if(c.kind==='mp4' && /^[a-f0-9-]{36}\.mp4$/.test(c.source)) {
+        const video=el('video');video.src=storage+c.source;video.controls=true;video.autoplay=true;video.playsInline=true;video.setAttribute('aria-label',c.title);wrap.append(video);
+        video.addEventListener('error',()=>{const fallback=el('a','','Open MP4 directly');fallback.href=video.src;extras.append(fallback)},{once:true});
+      } else return;
+      if(c.transcript){const d=el('details');d.append(el('summary','','Read the on-screen text'),el('p','',c.transcript));extras.append(d)}
+      const share=button('Copy video link','',async()=>{const u=new URL(win.location.href);u.searchParams.set('video',c.id);try{await win.navigator.clipboard.writeText(u.href);share.textContent='Link copied'}catch{win.prompt('Copy this video link',u.href)}});
+      extras.append(share);wrap.append(extras);dialog.append(wrap);shelf.append(dialog);
+      const previous=doc.body.style.overflow;doc.body.style.overflow='hidden';
+      dialog.addEventListener('close',()=>{dialog.remove();doc.body.style.overflow=previous;const url=new URL(win.location.href);if(url.searchParams.has('video')){url.searchParams.delete('video');win.history.replaceState(win.history.state,'',url)}},{once:true});
+      on(dialog,'click',e=>{if(e.target===dialog)close()});dialog.showModal();
+    }
+    function render(){
+      const words=(search?.value||'').toLowerCase().trim().split(/\s+/);
+      const matches=clips.filter(c=>(!topic||cats(c).includes(topic))&&words.every(w=>[cats(c).join(' '),c.title,c.description,c.transcript].join(' ').toLowerCase().includes(w)));
+      folders.replaceChildren(...['',...new Set(clips.flatMap(cats))].map(t=>{const b=button(t||'All videos','',()=>{topic=t;limit=9;render()});b.setAttribute('aria-pressed',String(topic===t));b.append(el('small','',String(t?clips.filter(c=>cats(c).includes(t)).length:clips.length)));return b}));
+      result.textContent=clips.length?(matches.length?matches.length+' videos':'No videos match your search.'):'Join our WhatsApp group for new videos and wellness tips.';
+      grid.replaceChildren(...matches.slice(0,limit).map(c=>{
+        const card=el('article'), b=button('','edu-card',()=>play(c)), cover=el('span','edu-cover'), img=el('img'), icon=el('span','edu-play','▶'), caption=el('span','edu-caption');
+        img.src=/^[a-f0-9-]{36}\.(jpg|png|webp)$/.test(c.thumbnail||'')?storage+c.thumbnail:base+'/images/education/'+(['breath','listen','tea','walk','color','evening'].includes(c.cover)?c.cover:'breath')+'.webp';
+        img.alt='';img.loading='lazy';img.width=720;img.height=405;icon.setAttribute('aria-hidden','true');cover.append(img,icon);caption.append(el('span','',cats(c).join(' · ')),el('strong','',c.title),doc.createTextNode(c.description||''));b.setAttribute('aria-label','Play '+c.title);b.append(cover,caption);card.append(b);return card;
+      }));
+      more.replaceChildren();if(matches.length>limit)more.append(button('Load More','btn',()=>{limit+=9;render()}));
+    }
+    async function loadVideos(){
+      result.textContent='Loading videos…';
+      try{
+        const response=await win.fetch(project+'/rest/v1/wellness_videos?select=*&kind=neq.demo&order=created_at.desc',{headers:{apikey:token},signal:controller.signal,cache:'no-store'});
+        if(!response.ok)throw Error();clips=await response.json();if(controller.signal.aborted)return;render();
+        const id=new URL(win.location.href).searchParams.get('video');if(id){const match=clips.find(c=>c.id===id);if(match)play(match);else result.textContent='That video is no longer listed.'}
+      }catch{if(!controller.signal.aborted){result.textContent='The video library could not load. ';result.append(button('Try again','edu-retry',loadVideos))}}
+    }
+    if(grid&&folders&&result&&more){on(search,'input',()=>{limit=9;render()});loadVideos();controller.signal.addEventListener('abort',close,{once:true})}
+  }
 
   const search = doc.querySelector('#condition-query');
   const categories = all('#conditions-list details');
@@ -35,7 +115,7 @@ function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
   }
   on(search, 'input', filterConditions);
   function openAnchor() {
-    const target = [...categories, ...all('.faq-list > details')].find(item => '#' + item.id === win.location.hash);
+    const target = [...categories, ...all('.faq-list details')].find(item => '#' + item.id === (win.location.hash === '#postpartum' ? '#prenatal' : win.location.hash));
     if (!target) return;
     if (search) { search.value = ''; filterConditions(); }
     target.open = true;
@@ -117,6 +197,8 @@ function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
           notify('The clinic needs to activate this form. Please call 845-579-2428 or use the email link above.', 'error');
         } else if (response.ok && String(result.success) === 'true') {
           form.reset();
+          win.dataLayer?.push({event:'contact_form_success'});
+          if (['newcitywellness.com','www.newcitywellness.com'].includes(win.location.hostname))(function(){ win.dataLayer?.push(arguments); })('event','contact_form_success',{send_to:'G-0SWB66EGWM'});
           notify('Thank you. Your message has been submitted. We’ll reply to your email address.', 'success');
         } else { throw new Error('Submission was not confirmed'); }
       } catch {
@@ -145,7 +227,7 @@ function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
     // The clinic's GTM container already sends appointment_click for booking URLs.
     const track = (event, action) => {
       layer.push({ event, action });
-      if (live && event === 'insurance_verification') {
+      if (live && ['insurance_verification','email_click'].includes(event)) {
         gtag('event', event, { action, send_to: 'G-0SWB66EGWM' });
       }
     };
@@ -153,6 +235,8 @@ function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
       const link = event.target.closest?.('a[href]');
       if (!link) return;
       if (link.href.startsWith('https://acusimple.com/bookings/8635')) track('appointment_click', 'open_calendar');
+      else if (link.protocol === 'mailto:') track('email_click','open_email');
+      else if (link.protocol === 'tel:') track('phone_click','call_clinic');
       else if (link.hash === '#verify-benefits') track('insurance_verification', 'jump_to_form');
       else if (link.classList.contains('insurance-direct')) track('insurance_verification', 'open_form');
     });

@@ -14,7 +14,8 @@ export const PAGES = [
   ["contact-us", "Contact Us", "contact-us"],
   ["faqs", "FAQs", "faqs"],
   ["insurance", "Insurance", "insurance"],
-  ["testimonials", "Testimonials", "testimonials"]
+  ["testimonials", "Testimonials", "testimonials"],
+  ["wellness-education", "Wellness Education", "wellness-education"]
 ];
 
 export function pageFiles(key) {

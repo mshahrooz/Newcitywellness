@@ -2186,3 +2186,22 @@
 @media(max-width:760px){
   .ncw .education-invite .container {flex-direction:column;text-align:center}
 }
+
+/* Compact patient navigation and consistent service cards. */
+.ncw-home .condition-card {min-height:52px;padding:10px;justify-content:center;text-align:center}
+.ncw-home .therapy-card>a {display:flex;flex-direction:column;height:100%}
+.ncw-home .therapy-body {display:flex;flex:1;flex-direction:column;align-items:center;text-align:center}
+.ncw-home .therapy-description {font-size:.86rem;line-height:1.4;margin:7px 0 10px}
+.ncw-home .therapy-body .text-link {margin-top:auto}
+.ncw-home .hero .google-reviews {margin:18px 0 0;justify-content:flex-start;font-size:.8rem}
+.ncw-home .hero .google-score strong {font-size:1.15rem}
+.ncw-home .hero .google-score span {font-size:1rem}
+.ncw .service-back {padding-block:16px;text-align:center}
+.ncw .faq-category {margin-block:22px}
+.ncw .faq-category>h3 {font:600 1.65rem/1.2 var(--serif);color:var(--forest);margin:0 0 10px}
+.ncw .faq-category details {margin-bottom:8px}
+.ncw .bio-copy h3 {margin:18px 0 6px;color:var(--forest)}
+@media(min-width:901px) and (max-width:1250px){
+.ncw .nav-inner {gap:8px}.ncw .nav-inner .nav-link,.ncw .nav-inner .nav-dropdown-toggle {font-size:.69rem}.ncw .nav-brand .header-logo-image {width:120px}
+}
+@media(max-width:760px){.ncw-home .therapy-body h3{font-size:1.02rem}.ncw-home .therapy-description{font-size:.77rem}.ncw-home .condition-card{min-height:42px}.ncw-home .hero-actions{flex-wrap:wrap}.ncw-home .hero .google-reviews{margin-top:10px}}

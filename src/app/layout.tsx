@@ -7,6 +7,7 @@ import { FloatingBookingLink } from "./floating-booking-link";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
+  ...(process.env.BASE_PATH ? { robots: { index: false, follow: false } } : {}),
   title: "New City Acupuncture & Wellness Center | Personalized Holistic Care",
   description:
     "New City Acupuncture & Wellness Center offers personalized acupuncture and holistic care for pain, stress, and better health in New City, NY.",

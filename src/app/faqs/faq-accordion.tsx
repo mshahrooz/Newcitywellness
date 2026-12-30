@@ -1,30 +1,4 @@
 import { SiteCopy } from "../builder-page"
-import type { ReactNode } from "react"
-
-type Question = { id: string; title: string; answer: ReactNode }
-
-export function FaqAccordion({ questions }: { questions: readonly Question[] }) {
-  return (
-    <section className="faq-section" id="questions" aria-labelledby="questions-title">
-      <div className="container faq-grid">
-        <div className="faq-main">
-          <div className="faq-head copy">
-            <span className="eyebrow"><SiteCopy scope={"faqs"} id={"accordion-eyebrow"}>Acupuncture</SiteCopy></span>
-            <h2 className="section-title" id="questions-title"><SiteCopy scope={"faqs"} id={"accordion-questions-title"}>Frequently Asked Questions</SiteCopy></h2>
-            <div className="gold-rule" aria-hidden="true" />
-          </div>
-          <div className="faq-list">
-            {questions.map((question) => (
-              <details className="faq-item" key={question.id} id={question.id} name="acupuncture-faq">
-                <summary><span className="faq-q"><SiteCopy scope={"faqs"} id={"accordion-q-" + question.id}>{question.title}</SiteCopy></span><span className="faq-icon" aria-hidden="true" /></summary>
-                <div className="faq-answer copy">
-                  {question.answer}
-                </div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  )
+export function FaqAccordion({groups}:{groups:readonly (readonly [string,readonly (readonly [string,string,string])[]])[]}) {
+ return <section className="faq-section" id="questions"><div className="container"><h2 className="section-title">Frequently Asked Questions</h2><div className="faq-list">{groups.map(([title,items])=><div className="faq-category" key={title}><h3><SiteCopy scope="faqs" id={"category-"+title}>{title}</SiteCopy></h3>{items.map(([id,q,a])=><details className="faq-item" key={id} id={id}><summary><span className="faq-q"><SiteCopy scope="faqs" id={"q-"+id}>{q}</SiteCopy></span><span className="faq-icon" aria-hidden="true"/></summary><div className="faq-answer copy"><p><SiteCopy scope="faqs" id={"a-"+id}>{a}</SiteCopy></p>{id==="insurance"&&<a href={(process.env.BASE_PATH||"")+"/insurance/#verify-benefits"}>Verify your benefits</a>}{id==="booking"&&<a href="https://acusimple.com/bookings/8635">Book Appointment</a>}</div></details>)}</div>)}</div></div></section>
 }

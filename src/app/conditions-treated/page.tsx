@@ -43,17 +43,7 @@ export default function ConditionsPage() {
 
         <NativeSection id="directory" label="Condition directory and search"><ConditionDirectory /></NativeSection>
 
-        <NativeSection id="contact" label="Get in touch"><section className="cta-band" aria-labelledby="conditions-contact-title">
-          <div className="container cta-inner">
-            <span className="eyebrow"><SiteCopy scope={"conditions"} id={"conditions-treated-eyebrow"}>Get In Touch</SiteCopy></span>
-            <h2 id="conditions-contact-title" data-editor-field="closing-heading"><FieldText page={"conditions"} id={"closing-heading"}>{editorValue("conditions", "closing-heading", "Wondering if acupuncture is right for you?")}</FieldText></h2>
-            <p data-editor-field="closing-copy"><FieldText page={"conditions"} id={"closing-copy"}>{editorValue("conditions", "closing-copy", "Call the clinic to talk through your concerns, or book a first visit online.")}</FieldText></p>
-            <div className="cta-actions">
-              <a className="btn btn-gold" href="https://acusimple.com/bookings/8635" target="_blank" rel="noopener noreferrer"><SiteCopy scope={"conditions"} id={"conditions-treated-btn-2"}>Book Appointment </SiteCopy><span className="arrow" aria-hidden="true">→</span></a>
-              <a className="cta-phone" href="tel:+18455792428"><SiteCopy scope={"conditions"} id={"conditions-treated-cta-phone"}>845-579-2428</SiteCopy></a>
-            </div>
-          </div>
-        </section></NativeSection>
+        <NativeSection id="contact" label="Contact"><section className="cta-band"><div className="container cta-inner"><h2>Don't see your particular health concern listed?</h2><p>Every person's health situation is different. Contact us to discuss your concerns and explore whether our approach may be appropriate for you.</p><Link className="btn btn-gold" href="/contact-us/">Contact Us</Link></div></section></NativeSection>
         <EditorBlocks page={"conditions"} />
       </BuilderMain>
       <SiteFooter />

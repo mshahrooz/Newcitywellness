@@ -12,7 +12,7 @@ import "./services.css"
 
 export const metadata: Metadata = {
   title: "Services | New City Acupuncture & Wellness Center",
-  description: "Acupuncture, Chinese herbal medicine, cupping, Gua-Sha, Tui-Na medical massage, moxibustion, Qi-Gong, and wellness coaching in New City, NY.",
+  description: "Acupuncture, Chinese herbal medicine, cupping, Gua Sha, Tui Na medical massage, moxibustion, Qigong, and wellness coaching in New City, NY.",
 }
 
 const basePath = process.env.BASE_PATH || ""
@@ -37,17 +37,17 @@ function Therapy({ therapy, reverse }: { therapy: (typeof therapies)[number]; re
           />
         </figure>
         <div className={`split-copy copy service-reveal ${reverse ? "from-left" : "from-right"}`}>
-          <span className="eyebrow"><SiteCopy scope={"services"} id={"services-eyebrow" + "-" + therapy.id}>{therapy.eyebrow}</SiteCopy></span>
+
           <BuilderAnchor page={"services"} section={therapy.id} id={"services-after-section-title" + "-" + therapy.id}><h2 className="section-title" id={titleId}><SiteCopy scope={"services"} id={"services-section-title" + "-" + therapy.id}>{therapy.title}</SiteCopy></h2></BuilderAnchor>
           <div className="gold-rule" aria-hidden="true" />
           <BuilderAnchor page={"services"} section={therapy.id} id={"services-after-p" + "-" + therapy.id}><p><SiteCopy scope={"services"} id={"services-p" + "-" + therapy.id}>{therapy.description}</SiteCopy></p></BuilderAnchor>
           {href.startsWith("/") ? (
             <Link className="btn service-btn" href={href} aria-label={`Read more about ${therapy.title}`}><SiteCopy scope={"services"} id={"services-btn" + "-" + therapy.id}>
-              Read More </SiteCopy><span className="arrow" aria-hidden="true">→</span>
+              Learn More </SiteCopy><span className="arrow" aria-hidden="true">→</span>
             </Link>
           ) : (
             <a className="btn service-btn" href={href} aria-label={`Read more about ${therapy.title}`}><SiteCopy scope={"services"} id={"services-btn-2" + "-" + therapy.id}>
-              Read More </SiteCopy><span className="arrow" aria-hidden="true">→</span>
+              Learn More </SiteCopy><span className="arrow" aria-hidden="true">→</span>
             </a>
           )}
         </div>
@@ -102,7 +102,7 @@ export default function ServicesPage() {
 
         <NativeSection id="contact" label="Get in touch"><section className="cta-band" aria-labelledby="cta-title">
           <div className="container cta-inner service-reveal">
-            <span className="eyebrow"><SiteCopy scope={"services"} id={"services-eyebrow-2"}>Get In Touch</SiteCopy></span>
+
             <h2 id="cta-title" data-editor-field="closing-heading"><FieldText page={"services"} id={"closing-heading"}>{editorValue("services", "closing-heading", "Let’s Talk About Your First Visit")}</FieldText></h2>
             <p data-editor-field="closing-copy"><FieldText page={"services"} id={"closing-copy"}>{editorValue("services", "closing-copy", "Have questions about a service or what to expect? Call the center or book a visit online.")}</FieldText></p>
             <div className="cta-actions">

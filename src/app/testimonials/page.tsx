@@ -56,7 +56,7 @@ export default function TestimonialsPage() {
               <div className="gold-rule" aria-hidden="true" />
               <figure className="reviews-feature-quote">
                 <blockquote><p><SiteCopy scope={"testimonials"} id={"testimonials-p"}>{featured.quote}</SiteCopy></p></blockquote>
-                <figcaption><span className="reviews-initials" aria-hidden="true">MG</span><span><strong><SiteCopy scope={"testimonials"} id={"testimonials-strong"}>{featured.initials}</SiteCopy></strong><small><SiteCopy scope={"testimonials"} id={"testimonials-small"}>New City Wellness patient</SiteCopy></small></span></figcaption>
+                <figcaption><span><strong><SiteCopy scope={"testimonials"} id={"testimonials-strong"}>{featured.initials}</SiteCopy></strong><small><SiteCopy scope={"testimonials"} id={"testimonials-small"}>New City Wellness patient</SiteCopy></small></span></figcaption>
               </figure>
             </div>
             <GoogleReviews />

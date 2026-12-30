@@ -48,7 +48,7 @@ function ReviewCard({ story, index }: { story: Story; index: number }) {
         ) : (
           <blockquote className="reviews-short"><p><SiteCopy scope={"testimonials"} id={quoteId}>{quote}</SiteCopy></p></blockquote>
         )}
-        <figcaption><span className="reviews-initials" aria-hidden="true">{story.initials.replace(/[^A-Z]/g, "")}</span><strong><SiteCopy scope={"testimonials"} id={"reviews-strong" + "-" + story.initials.toLowerCase().replace(/[^a-z]/g, "")}>{story.initials}</SiteCopy></strong>{story.excerpt && <small><SiteCopy scope={"testimonials"} id={"reviews-small" + "-" + story.initials.toLowerCase().replace(/[^a-z]/g, "")}>Excerpt</SiteCopy></small>}</figcaption>
+        <figcaption><strong><SiteCopy scope={"testimonials"} id={"reviews-strong" + "-" + story.initials.toLowerCase().replace(/[^a-z]/g, "")}>{story.initials}</SiteCopy></strong>{story.excerpt && <small><SiteCopy scope={"testimonials"} id={"reviews-small" + "-" + story.initials.toLowerCase().replace(/[^a-z]/g, "")}>Excerpt</SiteCopy></small>}</figcaption>
       </figure>
     </article>
   )

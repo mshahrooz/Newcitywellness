@@ -46,8 +46,8 @@ export default function ContactPage() {
               </nav>
               <h1 id="contact-title" data-editor-field="hero-title">{editorValue("contact", "hero-title", "Contact Us")}</h1>
               <div className="gold-rule" aria-hidden="true" />
-              <p data-editor-field="hero-description"><FieldText page={"contact"} id={"hero-description"}>{editorValue("contact", "hero-description", "Get in touch with New City Acupuncture & Wellness Center to ask a question, plan your visit, or book an appointment.")}</FieldText></p>
-              <a className="btn btn-gold contact-hero-link" href="#contact-details"><SiteCopy scope={"contact"} id={"contact-us-btn"}>Get in Touch </SiteCopy><span className="arrow" aria-hidden="true">↓</span></a>
+              <p data-editor-field="hero-description"><FieldText page={"contact"} id={"hero-description"}>{editorValue("contact", "hero-description", "Have a question or need assistance scheduling your appointment? We're here to help.")}</FieldText></p>
+
             </div>
           </div>
         </section></NativeSection>
@@ -55,8 +55,8 @@ export default function ContactPage() {
         <NativeSection id="details" label="Contact details"><section className="contact-details-block" id="contact-details" aria-labelledby="contact-details-title">
           <div className="container contact-page-grid">
             <div className="contact-page-details">
-              <span className="eyebrow"><SiteCopy scope={"contact"} id={"contact-us-eyebrow"}>New City, New York</SiteCopy></span>
-              <BuilderAnchor page={"contact"} section={"details"} id={"contact-us-after-contact-details-tit"}><h2 id="contact-details-title" className="section-title"><SiteCopy scope={"contact"} id={"contact-us-contact-details-title"}>Reach the clinic</SiteCopy></h2></BuilderAnchor>
+
+              <BuilderAnchor page={"contact"} section={"details"} id={"contact-us-after-contact-details-tit"}><h2 id="contact-details-title" className="section-title"><SiteCopy scope={"contact"} id={"contact-us-contact-details-title"}>Contact Information</SiteCopy></h2></BuilderAnchor>
               <dl className="contact-page-list">
                 <div><dt><SiteCopy scope={"contact"} id={"contact-us-dt"}>Phone</SiteCopy></dt><dd><a href={phone}><SiteCopy scope={"contact"} id={"contact-us-a"}>845-579-2428</SiteCopy></a></dd></div>
                 <div><dt><SiteCopy scope={"contact"} id={"contact-us-dt-2"}>Email</SiteCopy></dt><dd><a href={`mailto:${email}`}><SiteCopy scope={"contact"} id={"contact-us-a-2"}>{email}</SiteCopy></a></dd></div>
@@ -68,10 +68,10 @@ export default function ContactPage() {
               </dl>
             </div>
             <div className="contact-page-panel">
-              <span className="eyebrow"><SiteCopy scope={"contact"} id={"contact-us-eyebrow-2"}>General Inquiries</SiteCopy></span>
-              <h2 className="section-title" data-editor-field="secondary-heading"><FieldText page={"contact"} id={"secondary-heading"}>{editorValue("contact", "secondary-heading", "Send us a message")}</FieldText></h2>
+
+              <h2 className="section-title" data-editor-field="secondary-heading"><FieldText page={"contact"} id={"secondary-heading"}>{editorValue("contact", "secondary-heading", "Send Us a Message")}</FieldText></h2>
               <BuilderAnchor page={"contact"} section={"details"} id={"contact-us-after-p"}><p><SiteCopy scope={"contact"} id={"contact-us-p"}>For help checking your acupuncture benefits, please use the </SiteCopy><Link href="/insurance/#verify-benefits"><SiteCopy scope={"contact"} id={"contact-us-link-2"}>insurance verification form</SiteCopy></Link><SiteCopy scope={"contact"} id={"contact-us-p-2"}>.</SiteCopy></p></BuilderAnchor>
-              <ContactForm />
+              <p>For insurance questions, <Link href="/insurance/#verify-benefits">verify your benefits here</Link>.</p><ContactForm />
             </div>
           </div>
         </section></NativeSection>
@@ -80,8 +80,8 @@ export default function ContactPage() {
           <div className="container">
             <div className="contact-map-header">
               <div>
-                <span className="eyebrow"><SiteCopy scope={"contact"} id={"contact-us-eyebrow-3"}>Find Us</SiteCopy></span>
-                <BuilderAnchor page={"contact"} section={"map"} id={"contact-us-after-contact-map-title"}><h2 className="section-title" id="contact-map-title"><SiteCopy scope={"contact"} id={"contact-us-contact-map-title"}>Visit our New City clinic</SiteCopy></h2></BuilderAnchor>
+
+                <BuilderAnchor page={"contact"} section={"map"} id={"contact-us-after-contact-map-title"}><h2 className="section-title" id="contact-map-title"><SiteCopy scope={"contact"} id={"contact-us-contact-map-title"}>Visit Our Clinic</SiteCopy></h2></BuilderAnchor>
                 <BuilderAnchor page={"contact"} section={"map"} id={"contact-us-after-p-2"}><p><SiteCopy scope={"contact"} id={"contact-us-p-3"}>125 South Main Street, New City, NY 10956</SiteCopy></p></BuilderAnchor>
               </div>
               <a className="btn btn-outline" href={directions} target="_blank" rel="noopener noreferrer"><SiteCopy scope={"contact"} id={"contact-us-btn-2"}>Get Directions </SiteCopy><span className="arrow" aria-hidden="true">↗</span></a>
@@ -94,7 +94,7 @@ export default function ContactPage() {
 
         <NativeSection id="contact" label="Get in touch"><section className="cta-band" aria-labelledby="contact-book-title">
           <div className="container cta-inner">
-            <span className="eyebrow"><SiteCopy scope={"contact"} id={"contact-us-eyebrow-4"}>Book a Visit</SiteCopy></span>
+
             <h2 id="contact-book-title" data-editor-field="closing-heading"><FieldText page={"contact"} id={"closing-heading"}>{editorValue("contact", "closing-heading", "Ready to schedule your appointment?")}</FieldText></h2>
             <p data-editor-field="closing-copy"><FieldText page={"contact"} id={"closing-copy"}>{editorValue("contact", "closing-copy", "Book online through AcuSimple or call the clinic if you’d prefer to schedule by phone.")}</FieldText></p>
             <div className="cta-actions">

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Video Studio · New City Wellness</title>
 <script defer src="../publisher-config.js"></script>
-<script defer src="manager.js"></script>
+<script defer src="manager.js?v=3"></script>
 <style>
 *{box-sizing:border-box}
 body{background:#faf7ef;color:#173b2a;margin:0;font:16px/1.55 system-ui,sans-serif}
@@ -41,7 +41,7 @@ small{display:block;color:#506453}
 <body>
 <main>
 <nav><a href="../">← Page Studio</a><a href="../../wellness-education/" target="_blank" rel="noopener">View video library ↗</a><button class="secondary" id="logout" hidden>Sign out</button></nav>
-<h1>Wellness Education</h1>
+<h1>Wellness Videos &amp; Featured Testimonials</h1>
 <p role="status" id="status"></p>
 <section id="login">
 <h2>Video Studio</h2>
@@ -57,7 +57,7 @@ small{display:block;color:#506453}
 <h2 id="heading">Add a video</h2>
 <form id="editor">
 <label>Video title<input name="title" required maxlength="95"></label>
-<label>Folder · choose one or type a new name<input required name="topic" list="topics" maxlength="40" placeholder="e.g. Qi-Gong"></label>
+<label>Categories · separate multiple names with commas<input required name="topic" list="topics" maxlength="320" placeholder="Qigong & Movement, Breathing Exercises"></label>
 <datalist id="topics"></datalist>
 <label>Short description (optional)<input name="description" maxlength="220"></label>
 <div id="media">
@@ -65,7 +65,7 @@ small{display:block;color:#506453}
 <label id="upload">Choose a saved video · MP4 up to 25 MB<input type="file" name="file" accept="video/mp4,.mp4" required></label>
 <label id="youtube" hidden>YouTube video or Short<input type="url" name="link" placeholder="https://youtu.be/…"></label>
 </div>
-<fieldset><legend>Cover image</legend><div id="covers"></div></fieldset>
+<fieldset><legend>Cover image</legend><label><input type="checkbox" name="autoThumbnail" checked> Use YouTube thumbnail when available</label><label>Upload optional thumbnail (JPG, PNG or WebP; max 2 MB)<input name="thumbnailFile" type="file" accept="image/jpeg,image/png,image/webp"></label><div id="covers"></div></fieldset>
 <p id="notice">Publishing makes the video public. Only share recordings you have permission to publish. For larger videos, use a YouTube link.</p>
 <div class="row"><button id="save">Publish video</button><button type="button" id="cancel" class="secondary" hidden>Cancel edit</button></div>
 </form>
@@ -73,6 +73,10 @@ small{display:block;color:#506453}
 <section><div class="row"><h2>Library</h2><button class="secondary" id="refresh">Refresh</button></div>
 <p>Hide a video to remove its listing. Direct file links remain public. Folders with no visible videos disappear automatically.</p>
 <div id="list"></div></section>
+<section><h2>Homepage featured testimonials</h2>
+<p>Choose three published stories. Edit the actual testimonial text in Page Studio.</p>
+<div id="review-options"></div><button id="save-featured" type="button" disabled>Save featured testimonials</button>
+</section>
 </div>
 </main>
 </body>

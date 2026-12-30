@@ -31,15 +31,35 @@ Deno.serve(async req => {
     const body = await req.json()
     const videos = () => db.from("wellness_videos")
     const files = db.storage.from(bucket)
+    if (body.action === "featured") {
+      const {data,error}=await db.from("wellness_featured_testimonials").select("review_ids").eq("id","home").maybeSingle()
+      if(error)throw error
+      return reply({ids:data?.review_ids||[]})
+    }
+    if (body.action === "save-featured") {
+      const ids: string[]=Array.isArray(body.ids)?(body.ids as unknown[]).map(clean):[]
+      if(ids.length!==3||new Set(ids).size!==3||ids.some(id=>!/^story-[a-z]{1,12}$/.test(id)))return reply({error:"Choose three different testimonials."},400)
+      const {error}=await db.from("wellness_featured_testimonials").upsert({id:"home",review_ids:ids})
+      if(error)throw error
+      return reply({ids})
+    }
     if (body.action === "list") {
       const {data,error} = await videos().select("*").order("created_at",{ascending:false})
       if (error) throw error
       return reply({videos:data})
     }
+    if (body.action === "upload-thumbnail") {
+      const types: Record<string,string> = {"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}
+      const ext=types[body.type]; if(!ext) return reply({error:"Invalid image type."},400)
+      const path=crypto.randomUUID()+"."+ext
+      const {data,error}=await files.createSignedUploadUrl(path)
+      if(error)throw error
+      return reply({url:data.signedUrl,path})
+    }
     if (body.action === "upload") {
       const check = await db.storage.getBucket(bucket)
       if (!check.data) {
-        const result = await db.storage.createBucket(bucket,{public:true,fileSizeLimit: 25*1024*1024,allowedMimeTypes:["video/mp4"]})
+        const result = await db.storage.createBucket(bucket,{public:true,fileSizeLimit: 25*1024*1024,allowedMimeTypes:["video/mp4","image/jpeg","image/png","image/webp"]})
         if (result.error && !(await db.storage.getBucket(bucket)).data) throw result.error
       }
       const path = crypto.randomUUID()+".mp4"
@@ -56,7 +76,23 @@ Deno.serve(async req => {
     const title=clean(body.title),topic=clean(body.topic),description=clean(body.description),cover=clean(body.cover)
     if (!title || !topic || title.length>95 || topic.length>40 || description.length>220 || !covers.includes(cover))
       return reply({error:"Check the title, folder, description and cover."},400)
-    const fields = {title, topic, description, cover}
+    const categories: string[] = Array.isArray(body.categories) ? [...new Set((body.categories as unknown[]).map(clean).filter(Boolean))] : [topic]
+    if(!categories.length || categories.length>8 || categories.some(t=>t.length>40))return reply({error:"Choose up to eight categories of 40 characters each."},400)
+    const fields: Record<string,unknown> = {title, topic, description, cover, categories}
+    const thumbnail=clean(body.thumbnail)
+    if(thumbnail){
+      if(!/^[a-f0-9-]{36}\.(jpg|png|webp)$/.test(thumbnail))return reply({error:"Invalid thumbnail."},400)
+      const {data,error}=await files.list("",{search:thumbnail})
+      if(error||!data?.some(x=>x.name===thumbnail && Number(x.metadata?.size)<=2*1024*1024))return reply({error:"Thumbnail not found or too large."},400)
+      fields.thumbnail=thumbnail
+    }
+    if(!thumbnail&&body.autoThumbnail){
+      let youtube=body.kind==="youtube"?clean(body.source):""
+      if(body.id){const existing=await videos().select("kind,source,thumbnail").eq("id",clean(body.id)).single();if(existing.data?.kind==="youtube"&&!existing.data?.thumbnail)youtube=existing.data.source}
+      if(/^[A-Za-z0-9_-]{11}$/.test(youtube)){
+        try{const img=await fetch("https://i.ytimg.com/vi/"+youtube+"/hqdefault.jpg",{signal:AbortSignal.timeout(7000)});if(img.ok&&img.headers.get("content-type")?.startsWith("image/jpeg")){const bytes=await img.arrayBuffer();if(bytes.byteLength<=2*1024*1024){const path=crypto.randomUUID()+".jpg";const result=await files.upload(path,bytes,{contentType:"image/jpeg"});if(!result.error)fields.thumbnail=path}}}catch{/* use selected local cover */}
+      }
+    }
     if (body.id) {
       const {data,error} = await videos().update(fields).eq("id",clean(body.id)).select("id").single()
       if (error) throw error

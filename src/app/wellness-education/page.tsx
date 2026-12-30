@@ -1,3 +1,4 @@
+import { BuilderMain, NativeSection } from "../builder-page"
 import { SiteHeader } from "../site-header"
 import { SiteFooter } from "../site-footer"
 import { VideoLibrary } from "./library"
@@ -12,8 +13,8 @@ export default function EducationPage() {
   return (
     <div className="ncw ncw-services ncw-education">
       <SiteHeader current="education" />
-      <main id="main-content">
-        <section className="edu-hero" aria-labelledby="edu-title">
+      <BuilderMain page="wellness-education" id="main-content">
+        <NativeSection id="hero" label="Hero"><section className="edu-hero" aria-labelledby="edu-title">
           <img src={`${process.env.BASE_PATH || ""}/images/education/hero-wellness.webp`} srcSet={`${process.env.BASE_PATH || ""}/images/education/hero-wellness-mobile.webp 768w, ${process.env.BASE_PATH || ""}/images/education/hero-wellness.webp 1536w`} sizes="(max-width: 760px) 100vw, 66vw" alt="" width={1536} height={1024} fetchPriority="high" />
           <div className="container">
             <span className="eyebrow">Video library</span>
@@ -26,19 +27,19 @@ export default function EducationPage() {
               Join our WhatsApp group <span aria-hidden="true">↗</span>
             </a>
           </div>
-        </section>
-        <VideoLibrary />
-        <section className="edu-interview container">
+        </section></NativeSection>
+        <NativeSection id="videos" label="Video library"><VideoLibrary /></NativeSection>
+        <NativeSection id="interview" label="Clinic interview"><section className="edu-interview container">
           <img src={`${process.env.BASE_PATH || ""}/images/home/practitioner-portrait.webp`} width={411} height={410} loading="lazy" alt="Mordechai Genut" />
           <div>
             <span className="eyebrow">Clinic interview</span>
-            <h2>Meet Mordechai Genut, MS, L.Ac.</h2>
+            <h2>Meet Mordechai Genut, MS, L.Ac., AAPC</h2>
             <p>Hear Mordechai describe his approach to acupuncture and holistic care.</p>
           </div>
           <a className="btn" href="https://www.youtube.com/watch?v=S9VzSPUnXMs" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
-        </section>
-        <p className="edu-note container">These videos are for general education. For advice about your own care, speak with a qualified health professional.</p>
-      </main>
+        </section></NativeSection>
+        <NativeSection id="note" label="Education note"><p className="edu-note container">These videos are for general education. For advice about your own care, speak with a qualified health professional.</p></NativeSection>
+      </BuilderMain>
       <SiteFooter />
     </div>
   )

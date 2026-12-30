@@ -6,7 +6,7 @@ export function GoogleReviews() {
   return (
     <a className="google-reviews" href={reviewsUrl} target="_blank" rel="noopener noreferrer">
       <span className="google-score"><strong>5.0</strong><span aria-hidden="true">★★★★★</span></span>
-      <span>80 Google reviews</span>
+      <span>80 Google reviews (Dec 2026)</span>
       <span className="google-open">Read on Google <span aria-hidden="true">↗</span></span>
     </a>
   )

@@ -8,7 +8,7 @@
   const show = signed => {
     byId("workspace").hidden = byId("logout").hidden = !signed
     byId("login").hidden = signed
-    if (!signed) {session = ""; rows = []; byId("list").replaceChildren(); reset()}
+    if (!signed) {session = ""; rows = []; byId("list").replaceChildren(); byId("review-options").replaceChildren(); reset()}
   }
   async function run(operation) {
     if (busy) return
@@ -54,6 +54,7 @@
     reset()
     editing = row.id
     for (const name of ["title","topic","description","cover"]) fields.namedItem(name).value=row[name]
+    fields.topic.value=(row.categories?.length?row.categories:[row.topic]).join(", ")
     byId("heading").textContent="Edit video details"
     byId("save").textContent="Save changes"
     byId("notice").hidden = true
@@ -70,7 +71,7 @@
   }
   async function refresh(message="") {
     rows=(await call("list")).videos
-    byId("topics").replaceChildren(...Array.from(new Set(rows.map(r=>r.topic)),t=>new Option(t,t)))
+    byId("topics").replaceChildren(...Array.from(new Set(["Qigong & Movement","Breathing Exercises","Acupressure & Self-Care","Chinese Medicine Education","Nutrition & Lifestyle","Mindfulness & Personal Growth",...rows.flatMap(r=>r.categories?.length?r.categories:[r.topic])]),t=>new Option(t,t)))
     byId("list").replaceChildren(...rows.map(row=>{
       const item=document.createElement("article"), name=document.createElement("div"), meta=document.createElement("small")
       name.textContent=row.title
@@ -84,6 +85,26 @@
     }))
     show(true)
     tell(message)
+    try {
+      const [selection, response] = await Promise.all([call("featured"),fetch("../../testimonials/")])
+      if(!response.ok)throw Error()
+      const doc=new DOMParser().parseFromString(await response.text(),"text/html")
+      const options=[...doc.querySelectorAll(".reviews-card h3[id]")]
+      const choices=Array.from({length:3},(_,i)=>{
+        const label=document.createElement("label"), select=document.createElement("select")
+        label.textContent="Featured story "+(i+1)
+        select.append(new Option("Choose a testimonial",""),...options.map(h=>new Option(h.textContent+" · "+(h.closest("article").querySelector("figcaption strong")?.textContent||""),h.id)))
+        select.value=selection.ids[i]||["story-ab","story-sb","story-dg"][i]
+        label.append(select);return label
+      })
+      byId("review-options").replaceChildren(...choices)
+      byId("save-featured").onclick=()=>run(async()=>{
+        const ids=[...byId("review-options").querySelectorAll("select")].map(s=>s.value)
+        if(ids.some(id=>!id)||new Set(ids).size!==3)throw Error("Choose three different testimonials.")
+        await call("save-featured",{ids});tell("Homepage testimonials updated.")
+      })
+    }catch{byId("review-options").textContent="Featured selection unavailable. Refresh to retry."}
+
   }
   function youtubeId(value) {
     const link=new URL(value), host=link.hostname.replace(/^(www|m|music)\./,"")
@@ -125,9 +146,11 @@
     const values = Object.fromEntries(new FormData(editor))
     const file=values.file
     delete values.file
+    const thumbnail=values.thumbnailFile; delete values.thumbnailFile
     run(async()=>{
       if(!values.topic.trim() || !values.title.trim())throw Error("Enter a title and a folder.")
-      values.topic=rows.find(r=>r.topic.toLowerCase()===values.topic.trim().toLowerCase())?.topic || values.topic.trim()
+      values.categories=[...new Set(values.topic.split(",").map(t=>t.trim()).filter(Boolean))];values.topic=values.categories[0]
+      if(thumbnail?.size){if(thumbnail.size>2*1024*1024||!["image/jpeg","image/png","image/webp"].includes(thumbnail.type))throw Error("Choose a JPG, PNG or WebP under 2 MB.");const upload=await call("upload-thumbnail",{type:thumbnail.type});const uploaded=await fetch(upload.url,{method:"PUT",headers:{"Content-Type":thumbnail.type,"x-upsert":"false"},body:thumbnail});if(!uploaded.ok)throw Error("Thumbnail upload failed.");values.thumbnail=upload.path}
       if(editing) values.id=editing
       else if(values.kind==="youtube") values.source=youtubeId(values.link)
       else {
