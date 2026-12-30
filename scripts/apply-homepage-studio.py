@@ -308,6 +308,11 @@ def emit_studio(root, output, prefix):
             (output / "studio/studio-revision.js").write_text("const STUDIO_SOURCE_REVISION = " + json.dumps(assets[key]["guard"]) + ";\n")
         published = apply(root, output, prefix, key, route, embeds.get(key))
         html = html_file.read_text()
+        if key == "home":
+            # Scope the first-paint styles to the public document. Keep the
+            # editor canvas and its saved HTML/guard independent of the fade.
+            entrance = Path(__file__).with_name("home-entrance.css").read_text()
+            html = HEAD_END.sub(lambda m: '<style id="ncw-home-entrance">' + entrance + '</style>' + m[0], html, count=1)
         revision = hashlib.sha256(html.encode() + asset_hash.encode()).hexdigest()[:24]
         publication = re.search(r'<meta name="homepage-studio-publication" content="([a-f0-9-]{36})">', html) if published else None
         manifest = "homepage-studio/live-revision.json" if not route else f"homepage-studio/pages/{key}/live-revision.json"

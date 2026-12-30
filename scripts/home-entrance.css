@@ -1,0 +1,26 @@
+/* Inline before the first paint, including pages published from Studio. */
+html, body { background-color: #fbf8f1; }
+:where(.ncw-home svg:not([width])) { width: 1.25rem; height: 1.25rem; }
+:where(.ncw-home img) { max-width: 100%; height: auto; }
+.ncw-home .site-header svg { max-width: 28px; max-height: 28px; }
+.ncw-home main .hero-media {
+  background: linear-gradient(105deg, #153a2b 0%, #91a99e 42%, #e8e5da 100%);
+}
+@media (max-width: 760px) {
+  .ncw-home main .hero-media {
+    background: linear-gradient(#e8e5da, #c4d0c6 52%, #153a2b);
+  }
+}
+/* Replace the older staggered text and photo animations with a single fade. */
+.ncw-home main .hero .hero-media,
+.ncw-home main .hero .hero-media::before,
+.ncw-home main .hero .hero-copy > :is(h1, p, .hero-actions) {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body > .ncw-home,
+  body > .floating-booking-link {
+    animation: ncw-home-arrive 480ms cubic-bezier(.22,.65,.35,1) backwards;
+  }
+  @keyframes ncw-home-arrive { from { opacity: 0; } to { opacity: 1; } }
+}
