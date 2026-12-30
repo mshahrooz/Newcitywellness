@@ -42,7 +42,7 @@ const richKinds=['subheading','quote','callout','accordion','divider','spacer','
 let liveOps=[], liveRevision=null, liveSource=null, liveSync=null;
 const submittedDrafts=new Map();
 const rememberSubmitted=(key,id,raw)=>submittedDrafts.set(key,{id,raw});
-let D, original, list=[], savedOps=[], cursor=0, active=null, mode='edit', view='desktop', drag, guide, stopBehavior, toastTimer, gesture, viewportTick, baselineReady=false;
+let D, original, list=[], savedOps=[], replayFailures=[], cursor=0, active=null, mode='edit', view='desktop', drag, guide, stopBehavior, toastTimer, gesture, viewportTick, baselineReady=false;
 const labels={hero:'Home hero',therapies:'Explore Our Therapies','first-visit':'Your First Visit',practitioner:'Meet the Practitioner',conditions:'Areas We Support',experiences:'Patient Experiences',contact:'Contact and hours'};
 const idOf=n=>n?.getAttribute('data-bs-id');
 const byId=id=>[...D.querySelectorAll('[data-bs-id]')].find(n=>idOf(n)===id);
@@ -82,14 +82,40 @@ function resetBody(){
 function replay(){
   const doc=D, t=doc.defaultView.scrollY;
   resetBody();
-  let complete=true;
-  for(const op of list.slice(0,cursor))if(!apply(op))complete=false;
+  replayFailures=[];
+  for(const op of list.slice(0,cursor)){
+    try{if(!apply(op))replayFailures.push(op);}
+    catch{replayFailures.push(op);}
+  }
   refreshFreeSizes();
   stopBehavior=wireBehavior();
   requestAnimationFrame(()=>{if(D===doc){doc.defaultView.scrollTo(0,t);paint();}});
   if(active&&!byId(active)) active=null;
   showState();paint();
-  return complete;
+  return replayFailures.length===0;
+}
+// Ignore undone or replaced operations, but never publish a partially restored draft.
+function pendingReplayFailures(){
+  const activeOps=new Set(list.slice(0,cursor));
+  return replayFailures.filter(op=>activeOps.has(op));
+}
+async function recoverCompatibleDraft(){
+  const failed=new Set(pendingReplayFailures());
+  if(!failed.size)return true;
+  const before=draftString(), previous=list.slice(), previousCursor=cursor;
+  if(!await recoverLater(before))throw Error('Could not save the original draft. Download it before making any changes.');
+  if(before!==draftString())throw Error('Your draft changed while saving its backup. Try again.');
+  list=list.slice(0,cursor).filter(op=>!failed.has(op));cursor=list.length;gesture=null;
+  if(!replay()){
+    list=previous;cursor=previousCursor;replay();
+    throw Error('Some additional edits depend on the incompatible edits. The original draft is still in Studio.');
+  }
+  if(!await save()){
+    list=previous;cursor=previousCursor;replay();
+    throw Error('Could not save the recovered draft. The original draft is still in Studio.');
+  }
+  StudioWorkflow.schedule();
+  return true;
 }
 function stepHistory(step){
   if(!StudioInline.finish())return;
@@ -1919,7 +1945,7 @@ async function openPage(next) {
   }
   canvasEpoch++;stopBehavior?.();stopSize?.();
   stopBehavior=null;stopSize=null;baselineReady=false;active=null;D=null;
-  list=[];savedOps=[];cursor=0;liveOps=[];liveRevision=null;liveSource=null;liveSync=null;
+  list=[];savedOps=[];replayFailures=[];cursor=0;liveOps=[];liveRevision=null;liveSource=null;liveSync=null;
   if(typeof StudioPublish!=='undefined')StudioPublish.bindSource(null);
   page=next;
   const url=new URL(location.href);

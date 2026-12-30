@@ -335,11 +335,15 @@ export function createPublisher({ request = fetch, env, now = Date.now } = {}) {
         const sourceSha = tree.get(source) || null;
         if (sourceSha) {
           const [rawSource, rawDraft] = await Promise.all([read(source), read(draft)]);
-          const {state: savedState} = readPublication(new Map([[source, rawSource], [draft, rawDraft]]),key,guardPaths);
+          const {pub: savedPublication, state: savedState} = readPublication(new Map([[source, rawSource], [draft, rawDraft]]),key,guardPaths);
           validateStoredDraft(savedState, new Map(), tree);
-          publication = { draft: savedState };
+          // Match the Pages build: a publication for a replaced native baseline is
+          // stored in GitHub history but is not the active page.
+          const active = Object.keys(savedPublication.guard).length === Object.keys(guard).length &&
+            Object.keys(guard).every(name => savedPublication.guard[name] === guard[name]);
+          publication = { draft: savedState, active };
         }
-        return json({ ok: true, parent: head, source: sourceSha, guard, publication,
+        return json({ ok: true, parent: head, source: sourceSha, activeSource: publication?.active ? sourceSha : null, guard, publication,
           assets: [...tree.keys()].filter(path => path.startsWith('public/images/') || path.startsWith('public/media/homepage-studio/')) });
       }
       let publicationId=pub?.id, direct=[];

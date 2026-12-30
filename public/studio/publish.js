@@ -95,8 +95,11 @@ const StudioPublish = (() => {
       ||!Array.isArray(snapshot.assets)||!required.every(name=>/^[a-f0-9]{64}$/.test(snapshot.guard?.[name]))){
       throw Error('GitHub did not return a valid page revision. Your draft is unchanged.');
     }
-    return {parent:snapshot.parent,source:snapshot.source,guard:snapshot.guard,
-      tree:new Set(snapshot.assets),publicDraft:snapshot.publication?.draft};
+    // GitHub may retain a prior publication which Pages correctly ignores.
+    const effectiveSource=Object.hasOwn(snapshot,'activeSource')?snapshot.activeSource:snapshot.source;
+    if(effectiveSource!==null&&effectiveSource!==snapshot.source)throw Error('GitHub returned an invalid active page revision.');
+    return {parent:snapshot.parent,source:effectiveSource,guard:snapshot.guard,
+      tree:new Set(snapshot.assets),publicDraft:snapshot.publication?.active===false?null:snapshot.publication?.draft};
   }
   function canonicalAsset(path){
     const p=decodeURIComponent(path).replace(/^\/+|\/+$/g,'');
@@ -301,8 +304,11 @@ const StudioPublish = (() => {
     checkCanvas(current);
     // The active draft is authoritative. The new package still uses GitHub’s
     // current branch head, and the server rejects it if that head moves.
-    if(current.source!==loadedSource&&!replay()){
-      throw Error('Studio could not apply every edit in this draft. Your draft is still in the editor.');
+    if(current.source!==loadedSource&&!pendingReplayFailures().length)replay();
+    if(pendingReplayFailures().length){
+      const error=Error('Some edits refer to an older layout. Your complete draft is still saved. Review the incompatible edits below before publishing.');
+      error.code='DRAFT_REPLAY_CONFLICT';
+      throw error;
     }
     $('publish-status').textContent='GitHub Pages connected';
     $('publish-status').removeAttribute('title');
@@ -475,6 +481,8 @@ const StudioPublish = (() => {
     if(!activeDraft)para(mode==='edit'?'Make a page edit before publishing.':'Use Back to editing before publishing.');
     const feedback=create('div',{role:'status',class:'publish-feedback'});
     body.append(feedback);
+    const recovery=group('draft-recovery');
+    recovery.hidden=true;
     const controls=group(reverting?'revert-actions':'publish-actions');
     const progress=message=>{feedback.textContent=message;};
     const running=value=>{
@@ -486,6 +494,30 @@ const StudioPublish = (() => {
       authArea.querySelectorAll('button,input').forEach(el=>{el.disabled=value;});
     };
     const direct=button(controls,reverting?'Revert Live Page':'Publish Website',()=>void submit(),{class:reverting?'revert-live-button':'publish-website-button'});
+    function showRecovery(){
+      const failed=pendingReplayFailures();
+      recovery.replaceChildren();recovery.hidden=!failed.length;
+      if(!failed.length)return;
+      recovery.append(create('p',{class:'muted'},failed.length+' edit(s) could not be restored on the updated layout. Your other edits are visible in the canvas. Review them before publishing.'));
+      const items=create('ul');
+      failed.slice(0,12).forEach(op=>items.append(create('li',{},op.kind+' · '+op.id)));
+      if(failed.length>12)items.append(create('li',{},'…and '+(failed.length-12)+' more'));
+      recovery.append(items);
+      const original=draftString();
+      button(recovery,'Download original draft',()=>exportFile(original,'new-city-wellness-'+key+'-recovery.json','application/json'));
+      button(recovery,'Keep compatible edits',async()=>{
+        if(busy)return;
+        running(true);
+        try{
+          if(original!==draftString())throw Error('Your draft has changed. Close and reopen Publish to review the updated edits.');
+          await recoverCompatibleDraft();
+          recovery.hidden=true;
+          StudioRelease.clearFinished(key);
+          progress('Original draft backed up. Review the recovered page, then click Publish Website again.');
+        }catch(error){progress(error.message);}
+        finally{running(false);pos();}
+      });
+    }
     const follow=(id,previousRevision,sha)=>void waitForLivePublication(target,id,previousRevision,sha).finally(()=>{
       if(direct.isConnected)running(busy);
     });
@@ -535,6 +567,7 @@ const StudioPublish = (() => {
         }
       }catch(e){
         StudioRelease.set(key,'error',e.message);
+        if(e.code==='DRAFT_REPLAY_CONFLICT')showRecovery();
       }
       finally{running(false);if(!signedIn())showAuth();pos();}
     }
@@ -572,6 +605,7 @@ const StudioPublish = (() => {
       running(busy);pos();
     }
     showAuth();
+    if(!reverting&&pendingReplayFailures().length)showRecovery();
     const pending=StudioWorkflow.pendingRelease(target);
     if(pending){
       const token=key+':'+pending.id+':'+(pending.previousRevision||'');
