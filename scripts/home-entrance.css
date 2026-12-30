@@ -24,3 +24,13 @@ html, body { background-color: #fbf8f1; }
   }
   @keyframes ncw-home-arrive { from { opacity: 0; } to { opacity: 1; } }
 }
+
+/* Keep the label legible throughout the cream hover transition. */
+.ncw-home .condition-grid .condition-card:is(:hover,:focus-visible) {
+  background: #f3eedd;
+  border-color: #b8924f;
+  color: #153a2b;
+}
+.ncw-home .condition-grid .condition-card:is(:hover,:focus-visible) span {
+  color: inherit;
+}
