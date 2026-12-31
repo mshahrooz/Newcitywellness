@@ -22,10 +22,12 @@ test('Draft tools is gone and Revert only appears for a verified published page'
   assert.match(html,/<button[^>]*id="revert"[^>]* hidden/);
   const make=()=>({dataset:{},removeAttribute:key=>{}});
   const els={'publish-status':make(),revert:make(),'draft-conflict':make()};
-  const localStorage=new Map();
+  const localStorage=new Map(), releases=[];
+  const LIVE='https://mshahrooz.github.io/Newcitywellness/';
   const context={
-    page,liveRevision:null,liveSource:null,mode:'edit',switching:false,
-    StudioPublish:{baseOfDraft:()=>null,isBusy:()=>false},
+    URL,page,liveRevision:null,liveSource:null,mode:'edit',switching:false,
+    StudioPublish:{details:{LIVE},baseOfDraft:()=>null,isBusy:()=>false},
+    StudioRelease:{set:(key,status,message,url)=>releases.push({key,status,url})},
     showState(){},$:id=>els[id],localStorage:{getItem:k=>localStorage.get(k),setItem:(k,v)=>localStorage.set(k,v),removeItem:k=>localStorage.delete(k)},
   };
   const app=vm.runInNewContext(code+'\nStudioWorkflow',context);
@@ -37,7 +39,9 @@ test('Draft tools is gone and Revert only appears for a verified published page'
   context.mode='preview';visible(false);context.mode='edit';visible(true);
   app.submitted(page,null,liveRev);visible(false);
   app.verified(page,{revision:liveRev,publication:null});visible(false);
+  assert.equal(releases.length,0);
   app.verified(page,{revision:nextRev,publication:null});
+  assert.deepEqual(releases,[{key:'home',status:'live',url:LIVE+'?ncw_rev='+nextRev}]);
   context.liveSource=null;visible(false);
 });
 

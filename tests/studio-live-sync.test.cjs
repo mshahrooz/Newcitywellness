@@ -18,10 +18,11 @@ const source = 'c'.repeat(40);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const draft = {version: 1, page: 'new-city-wellness-about-us', operations: [{kind: 'text', id: 'heading', value: 'New live heading'}]};
 const portable = Buffer.from(JSON.stringify({encoding: 'gzip-base64', data: gzipSync(JSON.stringify(draft)).toString('base64')}));
-function fixture({pageRevision=revision, bytes=portable, state, pagesOrigin=origin}={}) {
-  const calls = [];
+function fixture({pageRevision=revision, bytes=portable, state, pagesOrigin=origin, page=home}={}) {
+  const calls = [], events = [];
   const manifest = state || {revision, source, publication, draftSha256: digest(portable)};
   const ctx = {
+    page, StudioRelease:{set:(_,stage)=>events.push(stage)}, syncLiveCanvas:live=>events.push(live.revision),
     TextEncoder, TextDecoder, URL, AbortSignal, Uint8Array, Response, Blob, DecompressionStream, crypto: webcrypto,
     atob, btoa, $: () => null, location: {origin: pagesOrigin}, fetch: async (addr, options) => {
       const url = new URL(addr);
@@ -32,8 +33,10 @@ function fixture({pageRevision=revision, bytes=portable, state, pagesOrigin=orig
       return new Response('<meta name="ncw-home-revision" content="'+pageRevision+'">');
     }
   };
-  const api=vm.runInNewContext(publisher+'\nStudioPublish;', ctx);
-  return {api, calls};
+  // Expose the private watcher in this VM only, without adding a public Studio method.
+  const script=publisher.replace('return {start,details,','return {waitForLivePublication,start,details,');
+  const api=vm.runInNewContext(script+'\nStudioPublish;', ctx);
+  return {api, calls, events};
 }
 test('Studio validates the actual page and portable draft before opening a Pages publication', async () => {
   const {api,calls}=fixture();
@@ -60,8 +63,15 @@ test('the initial baseline is verified without a draft, with no production looku
   assert.equal(await local.api.liveManifest(about),null);
   assert.equal(local.calls.length,0);
 });
-test('Studio does not offer a manual published-page load in the Publish panel', () => {
+test('Studio automatically syncs the verified release only on the selected page', async () => {
   assert.doesNotMatch(publisher,/Load published page into editor/i);
-  assert.match(publisher,/await verifyLivePage\(target,live\)/);
-  assert.match(publisher,/void syncLiveCanvas\(\)/);
+  for(const page of [about,home]){
+    const {api,calls,events}=fixture({page});
+    await api.waitForLivePublication(about,publication,null,source);
+    assert.deepEqual(calls.map(({url})=>url.pathname),[
+      prefix+'homepage-studio/pages/about-us/live-revision.json',prefix+'about-us/'
+    ]);
+    assert.equal(calls[1].url.searchParams.get('ncw_rev'),revision);
+    assert.deepEqual(events,page===about?['verify','live',revision]:['verify','live']);
+  }
 });

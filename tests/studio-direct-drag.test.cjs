@@ -12,12 +12,14 @@ test('first-press dragging lifts ordinary blocks, cards and dividers without con
   const el=(name,attrs=[])=>({name,dataset:{bsMove:'yes'},closest:()=>null,hasAttribute:k=>attrs.includes(k),
     contains:n=>n===hit});
   const selected=el('selected'),block=el('ordinary'),card=el('card'),divider=el('divider'),section=el('section',['data-bs-row']);
-  const hit=el('hit');let picked=block,selection=null,whole=null,line=null;
-  const env={now:()=>selection,StudioFlow:{cardOf:()=>whole},dividerFrom:()=>line,targetFrom:()=>picked,
+  const hit=el('hit'),inline=el('inline');let picked=block,selection=null,whole=null,line=null;
+  const env={now:()=>selection,StudioInline:{contains:n=>n===inline},StudioFlow:{cardOf:()=>whole},dividerFrom:()=>line,targetFrom:()=>picked,
     canDragCanvas:n=>!!n,beginItemDrag:(...args)=>calls.push(args),itemPointerMove:()=>{},itemPointerUp:()=>{},itemPointerCancel:()=>{},
     gridPick:null,mode:'edit',canvasDragTarget:selected};
   vm.runInNewContext(studio.slice(studio.indexOf('function directDragTarget('),studio.indexOf("$('drag').addEventListener('click'"))+'\nbindCanvasDragging(doc);',{...env,doc});
   const down={target:hit,isPrimary:true};
+  listeners.pointerdown({...down,target:inline});
+  assert.equal(calls.length,0,'editing text must not start a drag');
   listeners.pointerdown(down);
   assert.deepEqual(calls[0].slice(0,4),[down,block,capture,true]);
   let suppressed=0;

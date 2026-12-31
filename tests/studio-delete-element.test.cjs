@@ -62,7 +62,7 @@ test('native and added divider settings both expose Delete divider and record on
     const get=id=>ids[id]??=({textContent:'',setAttribute(){},focus(){calls.push('focus '+id);}});
     const history=[];
     Object.assign(env,{
-      $:get, body:{replaceChildren(){}}, popup:{hidden:true}, active:'item',
+      $:get, body:{replaceChildren(){}}, popup:{hidden:true,dataset:{}}, active:'item',
       flash:copy=>calls.push(copy), close(){env.popup.hidden=true;},
       paint(){}, adjustPopup(){}, para(){}, dragResetControl(){}, group(){},
       record(op){
@@ -73,6 +73,7 @@ test('native and added divider settings both expose Delete divider and record on
     node.dataset.bsKind='divider';
     node.hasAttribute=name=>native&&name==='data-bs-divider';
     vm.runInContext(openSource+settingsSource+'}\n'+(native?'openSettings(subject);':"open('Divider','ELEMENT SETTINGS',subject);"),Object.assign(env,{subject:node}));
+    assert.equal(env.popup.dataset.panel,'settings');
     assert.equal(ids['popup-footer'].hidden,false);
     assert.equal(ids['delete-element'].textContent,'Delete divider');
     ids['delete-element'].onclick();

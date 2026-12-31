@@ -181,6 +181,7 @@ export async function readLimited(req, maximum) {
   }
 }
 
+/** @param {{ request?: typeof fetch, env: (name: string) => string | undefined, now?: () => number }} options */
 export function createPublisher({ request = fetch, env, now = Date.now } = {}) {
   return async function handle(req) {
     const origin = req.headers.get('origin');

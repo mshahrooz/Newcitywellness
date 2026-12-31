@@ -156,7 +156,8 @@ class StudioPage(HTMLParser):
             if key in {"href", "xlink:href"}:
                 if re.search(r"[\x00-\x20\\]", v) or v.startswith("//") or urlsplit(v).scheme not in ("", "http", "https", "tel", "mailto"):
                     raise ValueError("Unsafe page link")
-                if v.startswith(self.base + "media/homepage-studio/") and (urlsplit(v).path.endswith(".bin") or named_document(unquote(urlsplit(v).path[len(self.base):]))):
+                # Match the publisher. Validate the raw Studio path before decoding a filename.
+                if v.startswith((self.base + "media/homepage-studio/", self.base + "images/homepage-studio/")):
                     self.asset(v, tag == "a" and key == "href" and "download" in a)
             if key == "id":
                 if v in self.ids:
