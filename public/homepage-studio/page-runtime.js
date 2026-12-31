@@ -117,10 +117,14 @@ function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
       if(c.kind==='youtube' && /^[A-Za-z0-9_-]{11}$/.test(c.source)) {
         const frame=el('iframe');frame.src='https://www.youtube-nocookie.com/embed/'+c.source+'?autoplay=1&rel=0';frame.title=c.title;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';wrap.append(frame);
         link.href='https://www.youtube.com/watch?v='+c.source;link.target='_blank';link.rel='noopener noreferrer';extras.append(link);
-      } else if(c.kind==='mp4' && /^[a-f0-9-]{36}\.mp4$/.test(c.source)) {
-        const video=el('video');video.src=storage+c.source;video.controls=true;video.autoplay=true;video.playsInline=true;video.setAttribute('aria-label',c.title);wrap.append(video);
+      } else {
+        // Studio demos are bundled with Pages. Publisher uploads live in Storage.
+        const demo=c.kind==='demo' && ['breath','listen','tea','walk','color','evening'].includes(c.source);
+        const upload=c.kind==='mp4' && /^[a-f0-9-]{36}\.mp4$/.test(c.source);
+        if(!demo && !upload)return;
+        const video=el('video');video.src=demo?base+'/videos/'+c.source+'.mp4':storage+c.source;video.controls=true;video.autoplay=true;video.playsInline=true;video.setAttribute('aria-label',c.title);wrap.append(video);
         video.addEventListener('error',()=>{const fallback=el('a','','Open MP4 directly');fallback.href=video.src;extras.append(fallback)},{once:true});
-      } else return;
+      }
       if(c.transcript){const d=el('details');d.append(el('summary','','Read the on-screen text'),el('p','',c.transcript));extras.append(d)}
       const share=button('Copy video link','',async()=>{const u=new URL(win.location.href);u.searchParams.set('video',c.id);try{await win.navigator.clipboard.writeText(u.href);share.textContent='Link copied'}catch{win.prompt('Copy this video link',u.href)}});
       extras.append(share);wrap.append(extras);dialog.append(wrap);shelf.append(dialog);
@@ -144,7 +148,7 @@ function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
     async function loadVideos(){
       result.textContent='Loading videos…';
       try{
-        const response=await win.fetch(project+'/rest/v1/wellness_videos?select=*&kind=neq.demo&order=created_at.desc',{headers:{apikey:token},signal:controller.signal,cache:'no-store'});
+        const response=await win.fetch(project+'/rest/v1/wellness_videos?select=*&visible=eq.true&order=created_at.desc',{headers:{apikey:token},signal:controller.signal,cache:'no-store'});
         if(!response.ok)throw Error();clips=await response.json();if(controller.signal.aborted)return;
         // Keep each series together where its newest addition appears.
         const groups=new Map();
