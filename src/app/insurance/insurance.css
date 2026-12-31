@@ -40,13 +40,23 @@
 .ncw-insurance .insurance-form-header p { max-width: 62ch; }
 .ncw-insurance .insurance-direct { flex-shrink: 0; }
 .ncw-insurance .insurance-frame {
+  container: benefits / inline-size;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
   box-shadow: var(--shadow-sm);
 }
-.ncw-insurance .insurance-frame iframe { display: block; width: 100%; height: 2920px; border: 0; }
+.ncw-insurance .insurance-frame iframe { display: block; width: 100%; height: 2700px; border: 0; }
+/* AcuSimple changes columns and wraps labels based on the frame's own width. */
+@container benefits (max-width: 1100px) { .ncw-insurance .insurance-frame iframe { height: 2840px; } }
+@container benefits (max-width: 799px) { .ncw-insurance .insurance-frame iframe { height: 2860px; } }
+@container benefits (max-width: 600px) { .ncw-insurance .insurance-frame iframe { height: 2900px; } }
+@container benefits (max-width: 455px) { .ncw-insurance .insurance-frame iframe { height: 2924px; } }
+@container benefits (max-width: 374px) { .ncw-insurance .insurance-frame iframe { height: 2948px; } }
+@container benefits (max-width: 360px) { .ncw-insurance .insurance-frame iframe { height: 2990px; } }
+@container benefits (max-width: 340px) { .ncw-insurance .insurance-frame iframe { height: 3010px; } }
+@container benefits (max-width: 328px) { .ncw-insurance .insurance-frame iframe { height: 3050px; } }
 @media (max-width: 760px) {
   .ncw-insurance .insurance-hero .page-hero-photo::after {
     background: linear-gradient(115deg, rgba(13,42,30,.96) 10%, rgba(21,58,43,.91) 55%, rgba(35,76,56,.69));
@@ -55,7 +65,6 @@
   .ncw-insurance .insurance-benefits { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
   .ncw-insurance .insurance-benefits li { padding: 16px 8px; }
   .ncw-insurance .insurance-benefits li + li { border-left: none; border-top: 1px solid var(--line); }
-  .ncw-insurance .insurance-frame iframe { height: 3060px; }
 }
 
 .ncw-insurance .insurance-overview,
@@ -63,8 +72,6 @@
 .ncw-insurance .insurance-benefits { margin-top: 22px; }
 .ncw-insurance .insurance-benefits li { padding-block: 16px; }
 .ncw-insurance .insurance-form-header { margin-bottom: 20px; }
-/* AcuSimple is cross-origin. Allow room for labels wrapping at narrow widths. */
-@media (max-width: 374px) { .ncw-insurance .insurance-frame iframe { height: 3160px; } }
 @media (max-width: 760px) {
   .ncw-insurance .insurance-direct { display: inline-flex; align-items: center; min-height: 44px; }
   .ncw-insurance .insurance-frame { margin-inline: -10px; }
