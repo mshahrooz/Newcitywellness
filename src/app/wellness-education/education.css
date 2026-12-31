@@ -82,3 +82,9 @@
   .edu-hero p {max-width:100%}
   .edu-caption {padding:17px 18px 20px}
 }
+
+.edu-shelf .edu-series {
+  max-width: 100%; padding: 10px 16px; margin-top: 16px; font: inherit;
+  color: var(--forest); background: #fff; border: 1px solid #95a89c; border-radius: 12px;
+}
+.edu-shelf .edu-caption .edu-lesson { color: var(--forest); font-size: .92rem; text-transform: none; letter-spacing: normal; }

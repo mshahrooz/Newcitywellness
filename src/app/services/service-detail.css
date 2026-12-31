@@ -98,3 +98,16 @@
 @media (max-width:480px) {
   .ncw.detail-wellness-coaching .learning-grid li {font-size:.84rem;gap:6px}
 }
+
+/* Keep both hands in frame through the full standing exercise. */
+.ncw.detail-qi-gong .acu-treatment-photo { width: min(100%, 300px); justify-self: center; }
+.ncw.detail-qi-gong .acu-treatment-photo img { height: auto; }
+.ncw.detail-qi-gong .page-hero--photo { background: #143b2c; }
+.ncw.detail-qi-gong .page-hero-photo { left: 42%; }
+.ncw.detail-qi-gong .page-hero-photo img { object-position: center 35%; }
+.ncw.detail-qi-gong .page-hero-photo::after { background: linear-gradient(90deg,#143b2c,rgba(20,59,44,.1) 61%); }
+@media(max-width:760px) {
+  .ncw.detail-qi-gong .page-hero-photo { left: 0; }
+  .ncw.detail-qi-gong .page-hero-photo::after { background: rgba(9,42,31,.69); }
+  .ncw.detail-qi-gong .acu-treatment-photo { width: min(65vw,236px); }
+}

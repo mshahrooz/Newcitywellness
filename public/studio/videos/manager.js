@@ -49,12 +49,16 @@
     byId("heading").textContent="Add a video"
     byId("save").textContent="Publish video"
     updateSource()
+    seriesFields()
   }
   function edit(row) {
     reset()
     editing = row.id
     for (const name of ["title","topic","description","cover"]) fields.namedItem(name).value=row[name]
     fields.topic.value=(row.categories?.length?row.categories:[row.topic]).join(", ")
+    fields.series.value=row.series||""
+    fields.series_order.value=row.series_order||""
+    seriesFields()
     byId("heading").textContent="Edit video details"
     byId("save").textContent="Save changes"
     byId("notice").hidden = true
@@ -66,18 +70,47 @@
   }
   function button(label, fn) {
     const el=document.createElement("button")
-    el.textContent=label;el.className="secondary";el.onclick=fn
+    el.type="button";el.textContent=label;el.className="secondary";el.onclick=fn
     return el
   }
-  async function refresh(message="") {
+  function moveButton(step, title, fn) {
+    const b=button(step<0?"↑":"↓",fn)
+    b.classList.add("move")
+    b.setAttribute("aria-label","Move "+title+(step<0?" up":" down"))
+    return b
+  }
+  function seriesFields() {
+    const series=fields.series.value.trim()
+    fields.series_order.required=!!series
+    if (!series) fields.series_order.value=""
+    else if (!fields.series_order.value || !editing) {
+      const used=rows.filter(r=>r.series===series&&r.id!==editing).map(r=>r.series_order)
+      fields.series_order.value=1+Math.max(0,...used)
+    }
+  }
+  fields.series.oninput=seriesFields
+  fields.series_order.onfocus=()=>fields.series_order.select()
+  async function refresh(message="", refreshStories=false) {
     rows=(await call("list")).videos
     byId("topics").replaceChildren(...Array.from(new Set(["Qigong & Movement","Breathing Exercises","Acupressure & Self-Care","Chinese Medicine Education","Nutrition & Lifestyle","Mindfulness & Personal Growth",...rows.flatMap(r=>r.categories?.length?r.categories:[r.topic])]),t=>new Option(t,t)))
-    byId("list").replaceChildren(...rows.map(row=>{
+    byId("series-names").replaceChildren(...Array.from(new Set(["Ba Duan Jin",...rows.map(r=>r.series).filter(Boolean)]),s=>new Option(s,s)))
+    rows.sort((a,b)=>(a.series||"").localeCompare(b.series||"") || a.series_order-b.series_order)
+    byId("list").replaceChildren(...rows.map((row,i)=>{
       const item=document.createElement("article"), name=document.createElement("div"), meta=document.createElement("small")
-      name.textContent=row.title
+      name.textContent=(row.series?row.series+" · "+row.series_order+". ":"")+row.title
       meta.textContent=row.topic+" · "+(row.kind==="demo"?"Demo":row.kind==="mp4"?"MP4":"YouTube")+" · "+(row.visible?"Published":"Hidden")
       name.append(meta)
-      item.append(name,button("Edit",()=>edit(row)),button(row.visible?"Hide":"Show",()=>run(async()=>{
+      item.append(name)
+      if(row.series) for(const step of [-1,1]){
+        const other=rows[i+step]
+        if(other?.series!==row.series)continue
+        item.append(moveButton(step,row.title,()=>run(async()=>{
+          if(editing)throw Error("Save or cancel your video edit before reordering.")
+          await call("swap",{id:row.id,other:other.id,series:row.series,position:row.series_order,otherPosition:other.series_order})
+          await refresh("Series order updated.")
+        })))
+      }
+      item.append(button("Edit",()=>edit(row)),button(row.visible?"Hide":"Show",()=>run(async()=>{
         await call("visibility",{id:row.id,visible:!row.visible})
         await refresh(row.visible?"Video hidden from the library.":"Video is now public.")
       })))
@@ -85,25 +118,38 @@
     }))
     show(true)
     tell(message)
+    if(!refreshStories && byId("review-options").querySelector("select"))return
     try {
       const [selection, response] = await Promise.all([call("featured"),fetch("../../testimonials/")])
       if(!response.ok)throw Error()
       const doc=new DOMParser().parseFromString(await response.text(),"text/html")
       const options=[...doc.querySelectorAll(".reviews-card h3[id]")]
-      const choices=Array.from({length:3},(_,i)=>{
+      const ids=[...new Set([...selection.ids,"story-ab","story-sb","story-dg","story-pp","story-ch"])].slice(0,5)
+      const choices=ids.map((id,i)=>{
         const label=document.createElement("label"), select=document.createElement("select")
         label.textContent="Featured story "+(i+1)
         select.append(new Option("Choose a testimonial",""),...options.map(h=>new Option(h.textContent+" · "+(h.closest("article").querySelector("figcaption strong")?.textContent||""),h.id)))
-        select.value=selection.ids[i]||["story-ab","story-sb","story-dg"][i]
-        label.append(select);return label
+        select.value=id
+        label.append(select)
+        const row=document.createElement("div")
+        row.className="story";row.append(label)
+        for(const step of [-1,1]) {
+          if(i+step<0||i+step>=ids.length)continue
+          row.append(moveButton(step,"story "+(i+1),()=>{
+            const other=choices[i+step].querySelector("select")
+            const value=other.value;other.value=select.value;select.value=value
+            other.focus()
+          }))
+        }
+        return row
       })
       byId("review-options").replaceChildren(...choices)
       byId("save-featured").onclick=()=>run(async()=>{
         const ids=[...byId("review-options").querySelectorAll("select")].map(s=>s.value)
-        if(ids.some(id=>!id)||new Set(ids).size!==3)throw Error("Choose three different testimonials.")
+        if(ids.some(id=>!id)||new Set(ids).size!==5)throw Error("Choose five different testimonials.")
         await call("save-featured",{ids});tell("Homepage testimonials updated.")
       })
-    }catch{byId("review-options").textContent="Featured selection unavailable. Refresh to retry."}
+    }catch{byId("save-featured").onclick=null;byId("review-options").textContent="Featured selection unavailable. Refresh to retry."}
 
   }
   function youtubeId(value) {
@@ -140,7 +186,7 @@
   })
   fields.kind.onchange=updateSource
   byId("cancel").onclick=reset
-  byId("refresh").onclick=()=>run(()=>refresh("Library refreshed."))
+  byId("refresh").onclick=()=>run(()=>refresh("Library refreshed.",true))
   editor.onsubmit=e=>{
     e.preventDefault()
     const values = Object.fromEntries(new FormData(editor))
@@ -149,6 +195,7 @@
     const thumbnail=values.thumbnailFile; delete values.thumbnailFile
     run(async()=>{
       if(!values.topic.trim() || !values.title.trim())throw Error("Enter a title and a folder.")
+      if(values.series.trim()&&!values.series_order)throw Error("Choose a position in the series.")
       values.categories=[...new Set(values.topic.split(",").map(t=>t.trim()).filter(Boolean))];values.topic=values.categories[0]
       if(thumbnail?.size){if(thumbnail.size>2*1024*1024||!["image/jpeg","image/png","image/webp"].includes(thumbnail.type))throw Error("Choose a JPG, PNG or WebP under 2 MB.");const upload=await call("upload-thumbnail",{type:thumbnail.type});const uploaded=await fetch(upload.url,{method:"PUT",headers:{"Content-Type":thumbnail.type,"x-upsert":"false"},body:thumbnail});if(!uploaded.ok)throw Error("Thumbnail upload failed.");values.thumbnail=upload.path}
       if(editing) values.id=editing

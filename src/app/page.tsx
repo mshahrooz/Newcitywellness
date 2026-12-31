@@ -6,6 +6,7 @@ import Link from "next/link"
 import { SiteHeader } from "./site-header"
 import { SiteFooter } from "./site-footer"
 import { BranchWatermark, Ornament } from "./wellness-art"
+import { testimonials } from "./testimonials/testimonials-data"
 import { TestimonialSlider } from "./testimonial-slider"
 import "./wellness.css"
 
@@ -18,7 +19,7 @@ const homeTherapies = [
   { id: "chinese-herbal-medicine", key: "herbal", title: "Chinese Herbal Medicine", photo: "chinese-herbal-medicine/treatment", height: 1000, alt: "Dried herbs on a table", summary: "Individualized traditional Chinese herbal formulas." },
   { id: "gua-sha", key: "gua-sha", title: "Gua Sha", photo: "gua-sha/treatment", height: 650, alt: "A Gua Sha treatment with a smooth instrument", summary: "Gentle tool-assisted strokes across the skin." },
   { id: "moxibustion", key: "moxibustion", title: "Moxibustion", photo: "moxibustion/treatment", height: 667, alt: "A moxa stick held above a wrist", summary: "Traditional warming therapy using moxa." },
-  { id: "qi-gong", key: "qi-gong", title: "Qigong", photo: "qi-gong/practice", height: 667, alt: "Practicing slow, coordinated movements in a studio", summary: "Mindful movement, breathing and body awareness." },
+  { id: "qi-gong", key: "qi-gong", title: "Qigong", photo: "qi-gong/garden", height: 667, alt: "Mordechai Genut practicing a gentle Qigong stretch outdoors", summary: "Mindful movement, breathing and body awareness." },
 ] as const
 
 function LeafArt({ className }: { className?: string }) {
@@ -223,6 +224,16 @@ export default function Home() {
                   <div className="reviewer"><SiteCopy scope={"home"} id={"home-reviewer-3"}>D. G.</SiteCopy></div>
                 </div>
               </article>
+              {["P. P.", "C. H."].map(initials => {
+                const story = testimonials.find(item => item.initials === initials)!
+                return <article className="testimonial-card" key={initials}>
+                  <div className="testimonial-copy">
+                    <h3>{story.topic}</h3>
+                    <p>“{story.quote}”</p>
+                    <div className="reviewer">{initials}</div>
+                  </div>
+                </article>
+              })}
             </TestimonialSlider>
             <div className="testimonial-more"><Link href="/testimonials/"><SiteCopy scope={"home"} id={"home-link"}>Read More Patient Testimonials </SiteCopy><span className="arrow" aria-hidden="true">→</span></Link></div>
           </div>

@@ -13,8 +13,8 @@ export default function QiGongPage() {
       title="Qigong"
       shortTitle="Qigong"
       description="Gentle movement, mindful breathing, and quiet focus. Learn the practice at your own pace in New City, NY."
-      heroPhoto={{ path: "qi-gong/hero-outdoor-practice.webp", width: 1000, height: 668 }}
-      photo={{ path: "qi-gong/practice", height: 667, alt: "A group practicing slow, coordinated movements in a bright studio" }}
+      heroPhoto={{ path: "qi-gong/lakeside.webp", width: 1200, height: 900 }}
+      photo={{ path: "qi-gong/standing", height: 1757, alt: "Mordechai Genut demonstrating a standing Qigong exercise with both arms lifted" }}
       bookingCopy="Call to arrange private Qigong instruction in New City or a virtual session."
       supplementTitle="Videos & group"
       intro={

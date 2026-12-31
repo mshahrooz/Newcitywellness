@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Video Studio · New City Wellness</title>
 <script defer src="../publisher-config.js"></script>
-<script defer src="manager.js?v=3"></script>
+<script defer src="manager.js?v=4"></script>
 <style>
 *{box-sizing:border-box}
 body{background:#faf7ef;color:#173b2a;margin:0;font:16px/1.55 system-ui,sans-serif}
@@ -17,6 +17,14 @@ a{color:inherit}
 nav,article,.row{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
 section{background:white;padding:clamp(18px,4vw,35px);border:1px solid #d9ded3;border-radius:18px;margin:14px 0}
 #login{max-width:490px}
+#workspace nav{justify-content:flex-start;gap:12px 22px;font-weight:600}
+.series-field,.story label{flex:1;min-width:0}
+.series-field{min-width:min(245px,100%)}
+#editor small{margin-bottom:14px}
+input[type="checkbox"]{width:auto;display:inline;margin:12px 4px}
+.story{display:flex;align-items:center;gap:6px}
+button.move{min-width:44px;padding:10px;font-size:18px}
+#featured,#library,#editor{scroll-margin-top:78px}
 label,legend{display:block;font-weight:600;font-size:.92rem}
 input,button,select{font:inherit;color:inherit}
 input,select{display:block;width:100%;margin:6px 0 16px;padding:11px;border:1px solid #a2b3a8;background:#fffefa;border-radius:9px;font-size:16px}
@@ -53,6 +61,7 @@ small{display:block;color:#506453}
 </form>
 </section>
 <div id="workspace" hidden>
+<nav><a href="#editor">Add video</a><a href="#library">Library</a><a href="#featured">Homepage testimonials</a></nav>
 <section>
 <h2 id="heading">Add a video</h2>
 <form id="editor">
@@ -60,8 +69,14 @@ small{display:block;color:#506453}
 <label>Categories · separate multiple names with commas<input required name="topic" list="topics" maxlength="320" placeholder="Qigong & Movement, Breathing Exercises"></label>
 <datalist id="topics"></datalist>
 <label>Short description (optional)<input name="description" maxlength="220"></label>
+<div class="row">
+<label class="series-field">Series (optional)<input name="series" list="series-names" maxlength="80" placeholder="Select or create a series"></label>
+<datalist id="series-names"></datalist>
+<label>Position in series<input name="series_order" type="number" min="1" max="999" step="1" placeholder="1"></label>
+</div>
+<small>For Ba Duan Jin, use the same series name and positions 1 through 8. Use the arrows in the library to change the order.</small>
 <div id="media">
-<label>Video source<select name="kind"><option value="mp4">Upload an MP4</option><option value="youtube">YouTube link</option></select></label>
+<label>Video source<select name="kind"><option value="youtube">YouTube link</option><option value="mp4">Upload an MP4</option></select></label>
 <label id="upload">Choose a saved video · MP4 up to 25 MB<input type="file" name="file" accept="video/mp4,.mp4" required></label>
 <label id="youtube" hidden>YouTube video or Short<input type="url" name="link" placeholder="https://youtu.be/…"></label>
 </div>
@@ -70,11 +85,11 @@ small{display:block;color:#506453}
 <div class="row"><button id="save">Publish video</button><button type="button" id="cancel" class="secondary" hidden>Cancel edit</button></div>
 </form>
 </section>
-<section><div class="row"><h2>Library</h2><button class="secondary" id="refresh">Refresh</button></div>
+<section><div class="row"><h2 id="library">Library</h2><button class="secondary" id="refresh">Refresh</button></div>
 <p>Hide a video to remove its listing. Direct file links remain public. Folders with no visible videos disappear automatically.</p>
 <div id="list"></div></section>
-<section><h2>Homepage featured testimonials</h2>
-<p>Choose three published stories. Edit the actual testimonial text in Page Studio.</p>
+<section id="featured"><h2>Homepage featured testimonials</h2>
+<p>Choose five different patient stories, then use the arrows to change their order. Edit the stories on the Testimonials page in Page Studio.</p>
 <div id="review-options"></div><button id="save-featured" type="button" disabled>Save featured testimonials</button>
 </section>
 </div>

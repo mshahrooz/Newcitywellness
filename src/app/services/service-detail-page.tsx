@@ -21,6 +21,7 @@ type ServiceDetailProps = {
   intro: ReactNode
   heroPhoto?: { path: string; width: number; height: number }
   photo: { path: string; height: number; alt: string }
+  extraSections?: ReactNode
   supplement?: ReactNode
   supplementTitle?: string
   practiceHeading?: string
@@ -31,7 +32,7 @@ function BookingLink({ id }: { id: PublishedService }) {
   return <a className="btn btn-gold" href={bookingUrl} target="_blank" rel="noopener noreferrer"><SiteCopy scope={id} id={"detail-btn"}>{id === "wellness-coaching" ? "Schedule a Coaching Session" : "Book Appointment"} </SiteCopy><span className="arrow" aria-hidden="true">→</span></a>
 }
 
-export function ServiceDetailPage({ id, title, shortTitle, description, intro, heroPhoto, photo, supplement, supplementTitle, practiceHeading, bookingCopy }: ServiceDetailProps) {
+export function ServiceDetailPage({ id, title, shortTitle, description, intro, heroPhoto, photo, extraSections, supplement, supplementTitle, practiceHeading, bookingCopy }: ServiceDetailProps) {
   const aboutId = `about-${id}`
   const treatmentImage = `${process.env.BASE_PATH || ""}/images/services/${photo.path}`
   const heroImage = editorImage(id, "hero", {
@@ -94,6 +95,7 @@ export function ServiceDetailPage({ id, title, shortTitle, description, intro, h
           </div>
         </section></NativeSection>
 
+        {extraSections}
         {supplement && <NativeSection id="learn-more" label={supplementTitle || "More information"}>
           <section className="service-supplement" id="learn-more" aria-label={supplementTitle}>
             <div className="container">{supplement}</div>
@@ -102,7 +104,7 @@ export function ServiceDetailPage({ id, title, shortTitle, description, intro, h
 
         <NativeSection id="contact" label="Get in touch"><section className="cta-band" id="schedule" aria-labelledby="acu-cta-title">
           <div className="container cta-inner">
-            <h2 id="acu-cta-title" data-editor-field="closing-heading"><FieldText page={id} id={"closing-heading"}>{editorValue(id, "closing-heading", "Schedule a Visit")}</FieldText></h2>
+            <h2 id="acu-cta-title" data-editor-field="closing-heading"><FieldText page={id} id={"closing-heading"}>{editorValue(id, "closing-heading", id === "wellness-coaching" ? "Schedule a Coaching Session" : "Schedule a Visit")}</FieldText></h2>
             <p data-editor-field="closing-copy"><FieldText page={id} id={"closing-copy"}>{editorValue(id, "closing-copy", bookingCopy)}</FieldText></p>
             <div className="cta-actions"><BookingLink id={id} /><a className="cta-phone" href={clinicPhone}><SiteCopy scope={id} id={"detail-cta-phone"}>845-579-2428</SiteCopy></a></div>
           </div>

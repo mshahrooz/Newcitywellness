@@ -143,3 +143,15 @@
   .ncw-testimonials .reviews-filters { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
   .ncw-testimonials .reviews-filters button { padding-inline: 6px; }
 }
+
+.ncw-testimonials .google-summary { order: -1; text-align: center; }
+.google-summary details { font-size: .78rem; color: var(--muted); }
+.google-summary summary { cursor: pointer; }
+.google-summary details p { margin-top: 10px; line-height: 1.6; }
+.google-summary details a { text-decoration: underline; }
+.ncw-testimonials .google-feed[hidden], .google-feed button[hidden] { display: none; }
+.google-feed .reviews-intro { margin-bottom: 22px; }
+.google-feed .reviews-card { overflow-wrap: anywhere; scroll-margin-top: 100px; }
+.google-feed .reviews-card-header span { color: #896221; white-space: nowrap; }
+.google-feed blockquote p { white-space: pre-wrap; }
+.ncw-testimonials .google-feed .reviews-intro .eyebrow { display: block; margin-bottom: 8px; }

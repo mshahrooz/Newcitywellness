@@ -81,7 +81,7 @@ export default function InsurancePage() {
                 loading="lazy"
                 referrerPolicy="strict-origin-when-cross-origin"
                 width="1024"
-                height="990"
+                height="2920"
               />
             </div>
           </div>

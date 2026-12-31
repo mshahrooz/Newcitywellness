@@ -81,10 +81,10 @@ export const therapies = [
     title: "Qigong",
     label: "Qigong",
     eyebrow: "Movement, breath & meditation",
-    image: "qi-gong/practice",
+    image: "qi-gong/garden",
     width: 1000,
     height: 667,
-    alt: "A group practicing coordinated movement and breathing",
+    alt: "Mordechai Genut practicing a gentle Qigong stretch outdoors",
     description: "Qigong combines gentle movement, breathing, and meditation. The exercises require no special equipment and can be practiced in many settings. Sessions focus on relaxation, flexibility, and awareness of movement and breath.",
   },
 ] as const

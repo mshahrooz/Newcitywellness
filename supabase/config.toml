@@ -2,3 +2,10 @@ project_id = "newcitywellness"
 
 [functions.publish-homepage]
 verify_jwt = true
+
+[functions.wellness-videos]
+verify_jwt = true
+
+# Anonymous read-only endpoint with a project publishable key and fixed Google location.
+[functions.clinic-reviews]
+verify_jwt = false

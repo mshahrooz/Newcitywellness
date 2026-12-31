@@ -376,3 +376,13 @@
   .ncw-about .cred-icon { height: 34px; width: 34px; }
   .ncw-about .split-media.frame { max-width: 330px; }
 }
+
+.ncw .bio-coaching {
+  margin-block: 24px;
+  padding: 20px 24px;
+  border-left: 3px solid var(--gold);
+  background: #f2f4e9;
+  border-radius: 0 14px 14px 0;
+}
+.ncw .bio .bio-coaching h3 { margin-top: 0; }
+.ncw .bio-coaching .text-link { margin-top: 12px; }

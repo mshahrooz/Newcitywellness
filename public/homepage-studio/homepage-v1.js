@@ -39,32 +39,6 @@
   window.addEventListener('resize', sync);
   sync();
 
-  document.querySelectorAll('.testimonial-slider-controls').forEach(controls => {
-    const rail=controls.parentElement.querySelector('.testimonial-grid');
-    const prev=controls.querySelector('[aria-label="Previous patient experience"]');
-    const next=controls.querySelector('[aria-label="Next patient experience"]');
-    const count=controls.querySelector('.testimonial-slider-count');
-    if (!rail) return;
-    let active=0;
-    function update() {
-      const cards=[...rail.children];
-      if (!cards.length) return;
-      const first=cards[0].offsetLeft;
-      active=cards.reduce((best,c,i)=>Math.abs(c.offsetLeft-first-rail.scrollLeft)<Math.abs(cards[best].offsetLeft-first-rail.scrollLeft)?i:best,0);
-      if (count?.firstChild?.nodeType===3) count.firstChild.textContent=String(active+1);
-      prev?.setAttribute('aria-disabled',String(active===0));
-      next?.setAttribute('aria-disabled',String(active===cards.length-1));
-    }
-    function move(step) {
-      const first=rail.children[0], card=rail.children[active+step];
-      if (card && first) rail.scrollTo({left:card.offsetLeft-first.offsetLeft});
-    }
-    prev?.addEventListener('click',()=>move(-1));
-    next?.addEventListener('click',()=>move(1));
-    rail.addEventListener('scroll',update,{passive:true});
-    update();
-  });
-
   document.querySelectorAll('.bs-bg-layer video').forEach(video => {
     video.muted = true;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

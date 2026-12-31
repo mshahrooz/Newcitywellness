@@ -1,4 +1,4 @@
-import { GoogleReviews } from "../google-reviews"
+import { GoogleReviews, reviewsUrl } from "../google-reviews"
 import type { Metadata } from "next"
 import { editorImage, editorValue, hasEditorImage } from "../../content/editor-model"
 import { EditorBlocks } from "../editor-blocks"
@@ -48,6 +48,23 @@ export default function TestimonialsPage() {
           </div>
         </section></NativeSection>
 
+        <NativeSection id="google-reviews" label="Google reviews">
+          <section className="google-feed reviews-directory" aria-labelledby="google-feed-title" hidden>
+            <div className="container">
+              <header className="reviews-intro">
+                <span className="eyebrow">Newest first</span>
+                <h2 className="section-title" id="google-feed-title">Google Reviews</h2>
+                <a className="text-link" href={reviewsUrl} target="_blank" rel="noopener noreferrer">Read on Google Maps ↗</a>
+              </header>
+              <div className="reviews-grid" id="google-results" />
+              <div className="reviews-more">
+                <button className="btn" type="button" aria-controls="google-results">Load More</button>
+                <p className="reviews-count" role="status" />
+              </div>
+            </div>
+          </section>
+        </NativeSection>
+
         <NativeSection id="feature" label="Featured patient story"><section className="reviews-feature" aria-labelledby="featured-story-title">
           <div className="container reviews-feature-inner">
             <div className="reviews-feature-copy">
@@ -59,7 +76,13 @@ export default function TestimonialsPage() {
                 <figcaption><span><strong><SiteCopy scope={"testimonials"} id={"testimonials-strong"}>{featured.initials}</SiteCopy></strong><small><SiteCopy scope={"testimonials"} id={"testimonials-small"}>New City Wellness patient</SiteCopy></small></span></figcaption>
               </figure>
             </div>
-            <GoogleReviews />
+            <div className="google-summary">
+              <GoogleReviews />
+              <details>
+                <summary>Google Maps terms and privacy</summary>
+                <p>Google Maps ratings and reviews are provided under the <a href="https://maps.google.com/help/terms_maps/" rel="noopener noreferrer" target="_blank">Google Maps Terms of Service</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Google Terms of Service</a>. The clinic requests public listing information through its server. Opening Google Maps takes you to Google, where the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> applies.</p>
+              </details>
+            </div>
           </div>
         </section></NativeSection>
 
@@ -68,7 +91,7 @@ export default function TestimonialsPage() {
             <header className="reviews-intro">
               <Ornament />
               <span className="eyebrow"><SiteCopy scope={"testimonials"} id={"testimonials-eyebrow-2"}>Patient Experiences</SiteCopy></span>
-              <BuilderAnchor page={"testimonials"} section={"directory"} id={"testimonials-after-stories-title"}><h2 id="stories-title" className="section-title"><SiteCopy scope={"testimonials"} id={"testimonials-stories-title"}>Patient stories</SiteCopy></h2></BuilderAnchor>
+              <BuilderAnchor page={"testimonials"} section={"directory"} id={"testimonials-after-stories-title"}><h2 id="stories-title" className="section-title"><SiteCopy scope={"testimonials"} id={"testimonials-stories-title"}>Patient Stories Shared With Our Clinic</SiteCopy></h2></BuilderAnchor>
               <BuilderAnchor page={"testimonials"} section={"directory"} id={"testimonials-after-p"}><p><SiteCopy scope={"testimonials"} id={"testimonials-p-2"}>These testimonials describe individual experiences. They do not predict what another patient will experience or replace medical advice.</SiteCopy></p></BuilderAnchor>
             </header>
             <ReviewCollection stories={collection} />

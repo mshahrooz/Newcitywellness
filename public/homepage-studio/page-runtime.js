@@ -10,16 +10,68 @@ function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
 
   const mobile = win.matchMedia('(max-width: 640px)');
   const footerLayout = () => all('.footer-links').forEach(section => { section.open = !mobile.matches; });
+  const rail=doc.getElementById('home-testimonial-cards');
+  const controls=doc.querySelector('.testimonial-slider-controls');
+  if(rail && controls) {
+    const cards=Array.from(rail.children);
+    const counter=controls.querySelector('.testimonial-slider-count');
+    const [prev,next,toggle]=controls.querySelectorAll('button');
+    const reduce=win.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused=reduce.matches || preview, visible=false, timer, touching=false;
+    const first=()=>cards.reduce((best,c,i)=>Math.abs(c.offsetLeft-cards[0].offsetLeft-rail.scrollLeft) <
+      Math.abs(cards[best].offsetLeft-cards[0].offsetLeft-rail.scrollLeft)?i:best,0);
+    const perView=()=>Math.max(1,Math.round(rail.clientWidth/cards[0].offsetWidth));
+    function update() {
+      const start=first()+1, end=Math.min(cards.length,start+perView()-1);
+      counter.textContent=(start===end?start:start+'–'+end)+' / '+cards.length;
+      for(const button of [prev,next])button.removeAttribute('aria-disabled');
+    }
+    function schedule() {
+      win.clearTimeout(timer);
+      if(toggle)toggle.textContent=paused?'Play':'Pause';
+      if(paused || !visible || doc.hidden || touching || rail.matches(':hover,:focus-within') ||
+        controls.matches(':hover') || editing() || controller.signal.aborted)return;
+      timer=win.setTimeout(()=>move(1),8000);
+    }
+    function move(step) {
+      const last=Math.max(0,cards.length-perView());
+      const index=(first()+step+last+1)%(last+1);
+      rail.scrollTo({left:cards[index].offsetLeft-cards[0].offsetLeft,behavior:reduce.matches?'instant':'smooth'});
+      schedule();
+    }
+    on(prev,'click',()=>move(-1));
+    on(next,'click',()=>move(1));
+    on(toggle,'click',()=>{paused=!paused;schedule()});
+    on(rail,'keydown',e=>{
+      if(['ArrowRight','ArrowLeft'].includes(e.key)){
+        e.preventDefault();move(e.key==='ArrowRight'?1:-1);
+      }
+    });
+    on(rail,'scroll',()=>{update();schedule()});
+    on(win,'resize',update);
+    on(rail,'pointerdown',()=>{touching=true;schedule()});
+    for(const event of ['pointerup','pointercancel'])on(win,event,()=>{if(touching){touching=false;schedule()}});
+    for(const node of [controls,rail]) {
+      on(node,'mouseenter',schedule);on(node,'mouseleave',schedule);
+      on(node,'focusin',()=>{if(doc.activeElement!==toggle){paused=true;schedule()}});
+    }
+    on(reduce,'change',()=>{paused=reduce.matches;schedule()});
+    on(doc,'visibilitychange',schedule);
+    const observer=new win.IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()});
+    observer.observe(rail);
+    controller.signal.addEventListener('abort',()=>{observer.disconnect();win.clearTimeout(timer)});
+    update();schedule();
+  }
   if (!preview) {
     footerLayout();
     const slots=all('#home-testimonial-cards .testimonial-copy');
     const library=doc.querySelector('.testimonial-more a');
-    if(slots.length===3&&library) (async()=>{
+    if(slots.length===5&&library) (async()=>{
       try {
         const config=await win.fetch('https://wiwujlfmqqirswhbvvyy.supabase.co/rest/v1/wellness_featured_testimonials?select=review_ids&id=eq.home',{headers:{apikey:'sb_publishable_p3fPRgdxoULE3ul161X9kQ_UMC0R_za'},signal:controller.signal});
         if(!config.ok)return;
         const ids=(await config.json())[0]?.review_ids;
-        if(!Array.isArray(ids)||ids.length!==3)return;
+        if(!Array.isArray(ids)||ids.length!==slots.length)return;
         const response=await win.fetch(library.href,{signal:controller.signal});
         if(!response.ok)return;
         const source=new win.DOMParser().parseFromString(await response.text(),'text/html');
@@ -44,7 +96,13 @@ function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
     const project='https://wiwujlfmqqirswhbvvyy.supabase.co', token='sb_publishable_p3fPRgdxoULE3ul161X9kQ_UMC0R_za';
     const base=win.location.pathname.replace(/\/wellness-education\/?(?:index.html)?$/, '');
     const storage=project+'/storage/v1/object/public/wellness-videos/';
-    let clips=[], topic='', limit=9, dialog;
+    let clips=[], topic='', series='', limit=9, dialog;
+    const seriesMenu=doc.createElement('select');
+    seriesMenu.className='edu-series';
+    seriesMenu.setAttribute('aria-label','Filter by video series');
+    seriesMenu.hidden=true;
+    folders.after(seriesMenu);
+    on(seriesMenu,'change',()=>{series=seriesMenu.value;topic='';limit=9;render()});
     const el=(tag,cls,text)=>{const node=doc.createElement(tag);if(cls)node.className=cls;if(text)node.textContent=text;return node};
     const button=(text,cls,fn)=>{const b=el('button',cls,text);b.type='button';on(b,'click',fn);return b};
     const cats=c=>c.categories?.length?c.categories:[c.topic];
@@ -72,13 +130,14 @@ function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
     }
     function render(){
       const words=(search?.value||'').toLowerCase().trim().split(/\s+/);
-      const matches=clips.filter(c=>(!topic||cats(c).includes(topic))&&words.every(w=>[cats(c).join(' '),c.title,c.description,c.transcript].join(' ').toLowerCase().includes(w)));
-      folders.replaceChildren(...['',...new Set(clips.flatMap(cats))].map(t=>{const b=button(t||'All videos','',()=>{topic=t;limit=9;render()});b.setAttribute('aria-pressed',String(topic===t));b.append(el('small','',String(t?clips.filter(c=>cats(c).includes(t)).length:clips.length)));return b}));
-      result.textContent=clips.length?(matches.length?matches.length+' videos':'No videos match your search.'):'Join our WhatsApp group for new videos and wellness tips.';
+      const matches=clips.filter(c=>(!series||c.series===series)&&(!topic||cats(c).includes(topic))&&words.every(w=>[cats(c).join(' '),c.series,c.series_order,c.title,c.description,c.transcript].join(' ').toLowerCase().includes(w)));
+      folders.replaceChildren(...['',...new Set(clips.flatMap(cats))].map(t=>{const b=button(t||'All videos','',()=>{topic=t;series=seriesMenu.value='';limit=9;render()});b.setAttribute('aria-pressed',String(topic===t));b.append(el('small','',String(t?clips.filter(c=>cats(c).includes(t)).length:clips.length)));return b}));
+      result.textContent=clips.length?(matches.length?matches.length+(matches.length===1?' video':' videos'):'No videos match your search.'):'Join our WhatsApp group for new videos and wellness tips.';
       grid.replaceChildren(...matches.slice(0,limit).map(c=>{
         const card=el('article'), b=button('','edu-card',()=>play(c)), cover=el('span','edu-cover'), img=el('img'), icon=el('span','edu-play','▶'), caption=el('span','edu-caption');
         img.src=/^[a-f0-9-]{36}\.(jpg|png|webp)$/.test(c.thumbnail||'')?storage+c.thumbnail:base+'/images/education/'+(['breath','listen','tea','walk','color','evening'].includes(c.cover)?c.cover:'breath')+'.webp';
-        img.alt='';img.loading='lazy';img.width=720;img.height=405;icon.setAttribute('aria-hidden','true');cover.append(img,icon);caption.append(el('span','',cats(c).join(' · ')),el('strong','',c.title),doc.createTextNode(c.description||''));b.setAttribute('aria-label','Play '+c.title);b.append(cover,caption);card.append(b);return card;
+        img.alt='';img.loading='lazy';img.width=720;img.height=405;icon.setAttribute('aria-hidden','true');cover.append(img,icon);if(c.series)caption.append(el('span','edu-lesson',c.series+' · '+c.series_order));
+        caption.append(el('span','',cats(c).join(' · ')),el('strong','',c.title),doc.createTextNode(c.description||''));b.setAttribute('aria-label','Play '+c.title);b.append(cover,caption);card.append(b);return card;
       }));
       more.replaceChildren();if(matches.length>limit)more.append(button('Load More','btn',()=>{limit+=9;render()}));
     }
@@ -86,7 +145,19 @@ function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
       result.textContent='Loading videos…';
       try{
         const response=await win.fetch(project+'/rest/v1/wellness_videos?select=*&kind=neq.demo&order=created_at.desc',{headers:{apikey:token},signal:controller.signal,cache:'no-store'});
-        if(!response.ok)throw Error();clips=await response.json();if(controller.signal.aborted)return;render();
+        if(!response.ok)throw Error();clips=await response.json();if(controller.signal.aborted)return;
+        // Keep each series together where its newest addition appears.
+        const groups=new Map();
+        for(const c of clips){
+          const key=c.series||c;
+          if(!groups.has(key))groups.set(key,[]);
+          groups.get(key).push(c);
+        }
+        clips=[...groups.values()].flatMap(group=>group.sort((a,b)=>a.series_order-b.series_order));
+        const names=[...new Set(clips.map(c=>c.series).filter(Boolean))];
+        seriesMenu.hidden=!names.length;
+        seriesMenu.replaceChildren(new win.Option('All series',''),...names.map(name=>new win.Option(name,name)));
+        render();
         const id=new URL(win.location.href).searchParams.get('video');if(id){const match=clips.find(c=>c.id===id);if(match)play(match);else result.textContent='That video is no longer listed.'}
       }catch{if(!controller.signal.aborted){result.textContent='The video library could not load. ';result.append(button('Try again','edu-retry',loadVideos))}}
     }
@@ -123,10 +194,62 @@ function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
   }
   if (!preview) { on(win, 'hashchange', openAnchor); openAnchor(); }
 
+  // One request per page visit, shared by every rating badge. Only the reviews page asks for comments.
+  const badges=all('.google-reviews'), feed=doc.querySelector('.google-feed');
+  if(!preview && badges.length) (async()=>{
+    try{
+      const response=await win.fetch('https://wiwujlfmqqirswhbvvyy.supabase.co/functions/v1/clinic-reviews'+(feed?'?feed=1':''),{
+        headers:{apikey:'sb_publishable_p3fPRgdxoULE3ul161X9kQ_UMC0R_za'},cache:'no-store',signal:controller.signal
+      });
+      if(!response.ok || response.status===204)return;
+      const {summary,reviews}=await response.json();
+      if(controller.signal.aborted || !Number.isFinite(summary?.rating) || !Number.isInteger(summary.count))return;
+      badges.forEach(badge=>{
+        const score=badge.querySelector('.google-score');
+        if(!score?.nextElementSibling)return;
+        score.querySelector('strong').textContent=summary.rating.toFixed(1);
+        score.querySelector('[aria-hidden]').textContent='★'.repeat(Math.round(summary.rating))+'☆'.repeat(5-Math.round(summary.rating));
+        score.nextElementSibling.textContent=summary.count.toLocaleString('en-US')+' Google reviews';
+        const open=badge.querySelector('.google-open');
+        if(open)open.textContent='Google Maps ↗';
+      });
+      if(!feed || !reviews?.length)return;
+      const grid=feed.querySelector('.reviews-grid'), load=feed.querySelector('button'), status=feed.querySelector('[role=status]');
+      if(!grid || !load || !status)return;
+      const make=(tag,text)=>{const el=doc.createElement(tag);if(text)el.textContent=text;return el};
+      let displayed=0;
+      function append(){
+        for(const r of reviews.slice(displayed,displayed+3)){
+          const card=make('article'), title=make('div'), stars=make('span','★'.repeat(r.rating)+'☆'.repeat(5-r.rating));
+          card.className='reviews-card';title.className='reviews-card-header';
+          stars.setAttribute('aria-label',r.rating+' out of 5 stars');
+          title.append(make('h3',r.name),stars);
+          const body=make('figure'), caption=make('figcaption');
+          if(r.comment){
+            const quote=make('blockquote');quote.setAttribute('dir','auto');quote.append(make('p',r.comment));body.append(quote);
+          }
+          const date=make('time',new Date(r.created).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/New_York'}));
+          date.dateTime=r.created;caption.append(date,make('small','Google Maps'));
+          body.append(caption);card.append(title,body);grid.append(card);
+          displayed++;
+        }
+        status.textContent='Showing '+displayed+' of '+reviews.length+' reviews';
+        load.hidden=displayed>=reviews.length;
+      }
+      on(load,'click',()=>{
+        const first=displayed;
+        append();
+        const item=grid.children[first];item.tabIndex=-1;item.focus({preventScroll:true});
+        item.scrollIntoView({block:'nearest'});
+      });
+      append();feed.hidden=false;
+    }catch{/* The clinic's summary and direct Maps link remain available offline. */}
+  })();
+
   const filters = all('.reviews-filters button');
   const reviews = all('#review-results > .reviews-card');
-  const count = doc.querySelector('.reviews-count');
-  const more = doc.querySelector('.reviews-more button');
+  const count = doc.querySelector('#patient-stories .reviews-count');
+  const more = doc.querySelector('#patient-stories .reviews-more button');
   if (reviews.length && more) {
     const compact = win.matchMedia('(max-width: 700px)');
     const pageSize = () => compact.matches ? 3 : win.matchMedia('(max-width: 1000px)').matches ? 4 : 6;

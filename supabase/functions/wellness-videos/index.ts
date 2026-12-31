@@ -38,10 +38,19 @@ Deno.serve(async req => {
     }
     if (body.action === "save-featured") {
       const ids: string[]=Array.isArray(body.ids)?(body.ids as unknown[]).map(clean):[]
-      if(ids.length!==3||new Set(ids).size!==3||ids.some(id=>!/^story-[a-z]{1,12}$/.test(id)))return reply({error:"Choose three different testimonials."},400)
+      if(ids.length!==5||new Set(ids).size!==5||ids.some(id=>!/^story-[a-z]{1,12}$/.test(id)))return reply({error:"Choose five different testimonials."},400)
       const {error}=await db.from("wellness_featured_testimonials").upsert({id:"home",review_ids:ids})
       if(error)throw error
       return reply({ids})
+    }
+    if (body.action === "swap") {
+      const {data,error}=await db.rpc("swap_wellness_videos", {
+        first_id: clean(body.id), second_id: clean(body.other), series_name: clean(body.series),
+        first_pos: Number(body.position), second_pos: Number(body.otherPosition)
+      })
+      if (error) throw error
+      if (!data) return reply({error:"The series changed. Refresh the library before reordering."},409)
+      return reply({ok:true})
     }
     if (body.action === "list") {
       const {data,error} = await videos().select("*").order("created_at",{ascending:false})
@@ -79,6 +88,14 @@ Deno.serve(async req => {
     const categories: string[] = Array.isArray(body.categories) ? [...new Set((body.categories as unknown[]).map(clean).filter(Boolean))] : [topic]
     if(!categories.length || categories.length>8 || categories.some(t=>t.length>40))return reply({error:"Choose up to eight categories of 40 characters each."},400)
     const fields: Record<string,unknown> = {title, topic, description, cover, categories}
+    const series=clean(body.series), position=Number(body.series_order)
+    if (series && (series.length>80 || !Number.isInteger(position) || position<1 || position>999))
+      return reply({error:"Choose a series name and an exercise number from 1 to 999."},400)
+    if ("series" in body) {
+      fields.series=series||null
+      fields.series_order=series?position:null
+    }
+    const conflict = () => reply({error:"That series position is taken. Use a free number, then use the arrows to reorder."},409)
     const thumbnail=clean(body.thumbnail)
     if(thumbnail){
       if(!/^[a-f0-9-]{36}\.(jpg|png|webp)$/.test(thumbnail))return reply({error:"Invalid thumbnail."},400)
@@ -95,6 +112,7 @@ Deno.serve(async req => {
     }
     if (body.id) {
       const {data,error} = await videos().update(fields).eq("id",clean(body.id)).select("id").single()
+      if (error?.code==="23505") return conflict()
       if (error) throw error
       return reply(data)
     }
@@ -106,6 +124,7 @@ Deno.serve(async req => {
     } else if (kind !== "youtube" || !/^[A-Za-z0-9_-]{11}$/.test(source))
       return reply({error:"Choose an MP4 or a YouTube video."},400)
     const {data,error:saveError} = await videos().insert({...fields,source,kind}).select("id").single()
+    if (saveError?.code==="23505" && saveError.message.includes("wellness_series_slot")) return conflict()
     if (saveError?.code==="23505") return reply({error:"That video is already in the library. Check hidden videos too."},409)
     if (saveError) throw saveError
     return reply(data)

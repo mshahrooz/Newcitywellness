@@ -1,0 +1,26 @@
+.detail-wellness-coaching .coach-band { padding-block: clamp(32px,4vw,60px); }
+.coach-band .container { max-width: 1140px; }
+.coach-band h2 { color: var(--forest); font: 700 clamp(2rem,3.3vw,2.85rem)/1.1 var(--serif); text-wrap: balance; }
+.coach-band h3 { font: 700 clamp(1.35rem,1.85vw,1.65rem)/1.14 var(--serif); color: var(--forest); margin: 12px 0 9px; }
+.coach-band p { line-height: 1.65; max-width: 64ch; }
+.coach-band p + p, .coach-profile .text-link { margin-top: 14px; }
+.coach-note { font-size: .9rem; color: #516355; }
+.coach-areas { background: #eef2e8; }
+.coach-columns, .coach-pair, .coach-profile .container { display: grid; gap: clamp(18px,3.3vw,48px); }
+.coach-pair { grid-template-columns: 2fr 3fr; }
+.coach-band .coach-columns { margin: 26px 0 0; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 0; list-style: none; }
+.coach-columns article { border-top: 1px solid #b0955d; padding-top: 20px; }
+.coach-band.coach-steps { background: var(--forest); color: #fffaf0; }
+.coach-steps :is(h2,h3,p) { color: inherit; }
+.coach-steps li { counter-increment: step; }
+.coach-steps li::before { content: counter(step, decimal-leading-zero); font: 600 1.4rem var(--serif); color: var(--gold-pale); }
+.coach-profile { background: var(--cream); }
+.coach-profile .container { max-width: 930px; grid-template-columns: 24% 1fr; align-items: center; }
+.coach-profile img { display: block; width: 100%; height: auto; border-radius: 50%; }
+@media(max-width:760px) {
+  .coach-band .coach-columns, .coach-pair, .coach-profile .container { grid-template-columns: 1fr; }
+  .coach-profile img { width: 135px; }
+  .coach-steps li { position: relative; padding-left: 42px; }
+  .coach-steps li::before { position: absolute; left: 0; }
+  .coach-steps h3 { margin-top: 0; }
+}
