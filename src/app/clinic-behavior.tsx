@@ -20,7 +20,7 @@ export function ClinicBehavior() {
   }, [pathname, ready])
 
   return <Script
-    src={`${process.env.BASE_PATH || ""}/homepage-studio/page-runtime.js?v=clinic8`}
+    src={`${process.env.BASE_PATH || ""}/homepage-studio/page-runtime.js?v=clinic9`}
     strategy="afterInteractive"
     data-next-runtime="true"
     onReady={() => setReady(true)}

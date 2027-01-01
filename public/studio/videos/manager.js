@@ -66,6 +66,27 @@
   }
   byId("add-topic").onclick=addTopic
   custom.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addTopic()}}
+  const preview=byId("preview")
+  let localImage=""
+  function thumbnailUrl(row){
+    if(row?.thumbnail)return url+"/storage/v1/object/public/wellness-videos/"+encodeURIComponent(row.thumbnail)
+    if(row?.kind==="youtube")return "https://i.ytimg.com/vi/"+row.source+"/hqdefault.jpg"
+    return ""
+  }
+  function previewImage(){
+    if(localImage)URL.revokeObjectURL(localImage)
+    const file=fields.thumbnailFile.files[0]
+    localImage=file?URL.createObjectURL(file):""
+    let src=localImage||thumbnailUrl(rows.find(r=>r.id===editing))
+    if(!src&&!editing&&fields.kind.value==="youtube"){
+      try{src=thumbnailUrl({kind:"youtube",source:youtubeId(fields.link.value)})}catch{}
+    }
+    preview.hidden=!src
+    if(src)preview.src=src
+    else preview.removeAttribute("src")
+  }
+  preview.onerror=()=>{preview.hidden=true}
+  fields.thumbnailFile.onchange=previewImage
   let lookupTimer,lookupVersion=0,loadingDetails=false
   const imported=new Map()
   const lookup=byId("lookup")
@@ -75,6 +96,7 @@
     imported.clear();lookup.textContent=""
   }
   fields.link.oninput=()=>{
+    previewImage()
     clearLookup()
     const version=lookupVersion
     if(!fields.link.value)return
@@ -111,6 +133,7 @@
     fields.link.required = !editing && !mp4
     if (mp4) fields.link.value=""
     else fields.file.value=""
+    previewImage()
   }
   function reset() {
     byId("new-video").textContent="+ Add video"
@@ -123,17 +146,13 @@
     byId("heading").textContent="Add a video"
     byId("save").textContent="Publish video"
     updateSource()
-    seriesFields()
   }
   function edit(row) {
     reset()
     editing = row.id
     pane("compose");byId("new-video").textContent="Edit video"
-    for (const name of ["title","description","cover"]) fields.namedItem(name).value=row[name]
+    for (const name of ["title","description"]) fields.namedItem(name).value=row[name]
     renderTopics(rowTopics(row))
-    fields.series.value=row.series||""
-    fields.series_order.value=row.series_order||""
-    seriesFields()
     byId("heading").textContent="Edit video details"
     byId("save").textContent="Save changes"
     byId("notice").hidden = true
@@ -154,17 +173,6 @@
     b.setAttribute("aria-label","Move "+title+(step<0?" up":" down"))
     return b
   }
-  function seriesFields() {
-    const series=fields.series.value.trim()
-    fields.series_order.required=!!series
-    if (!series) fields.series_order.value=""
-    else if (!fields.series_order.value || !editing) {
-      const used=rows.filter(r=>r.series===series&&r.id!==editing).map(r=>r.series_order)
-      fields.series_order.value=1+Math.max(0,...used)
-    }
-  }
-  fields.series.oninput=seriesFields
-  fields.series_order.onfocus=()=>fields.series_order.select()
   const list=byId("list"), stories=byId("review-options"), scope=byId("scope")
   const order=box=>Array.from(box.children,n=>n.dataset.id)
   let original=[], featured=[], dragging=false
@@ -264,12 +272,12 @@
     const current=series?rows.filter(r=>r.series===series).sort((a,b)=>a.series_order-b.series_order):rows
     original=current.map(r=>r.id)
     byId("counts").textContent=current.length+" videos · "+current.filter(r=>r.visible).length+" published · "+current.filter(r=>!r.visible).length+" hidden"
-    byId("instructions").textContent=series?"Arrange lessons in "+series+". This changes their series positions only.":"Arrange the public library. New videos appear first. Choose a series above to change its lesson order."
+    byId("instructions").textContent=series?"Arrange lessons in "+series+". This changes their series positions only.":"Arrange the public library. New videos appear first."
     list.replaceChildren(...current.map(row=>{
       const item=document.createElement("article"), info=document.createElement("div"), meta=document.createElement("small")
       item.dataset.id=row.id;info.className="info"
       const img=document.createElement("img");img.alt="";img.loading="lazy"
-      img.src=row.thumbnail?url+"/storage/v1/object/public/wellness-videos/"+encodeURIComponent(row.thumbnail):"../../images/education/"+row.cover+".webp"
+      img.src=thumbnailUrl(row)||"../../images/education/"+row.cover+".webp"
       const name=document.createElement("strong");name.textContent=row.title
       meta.textContent=[row.series&&row.series+" · "+row.series_order,row.topic,row.kind==="demo"?"Demo":row.kind==="mp4"?"MP4":"YouTube"].filter(Boolean).join(" · ")
       const badge=document.createElement("span");badge.className=row.visible?"badge":"badge off"
@@ -318,8 +326,8 @@
   async function refresh(message="", refreshStories=false) {
     rows=(await call("list")).videos
     renderTopics(selectedTopics())
-    byId("series-names").replaceChildren(...Array.from(new Set(["Ba Duan Jin",...rows.map(r=>r.series).filter(Boolean)]),s=>new Option(s,s)))
     scope.replaceChildren(new Option("All videos",""),...Array.from(new Set(rows.map(r=>r.series).filter(Boolean)),s=>new Option(s,s)))
+    scope.parentElement.hidden=scope.options.length<2
     scope.value=activeScope
     if(scope.selectedIndex<0)scope.selectedIndex=0
     activeScope=scope.value
@@ -351,13 +359,6 @@
     if(!/^https?:$/.test(link.protocol) || !/^[\w-]{11}$/.test(id||""))throw Error("Paste the link to an individual YouTube video or Short.")
     return id
   }
-  for(const [i,name] of ["breath","listen","tea","walk","color","evening"].entries()){
-    const label=document.createElement("label"), radio=document.createElement("input"), img=document.createElement("img")
-    radio.type="radio";radio.name="cover";radio.value=name;radio.defaultChecked=i===0
-    img.alt=["Peach hills","Green lake","Golden sunset","Green forest","Pink sky","Blue evening"][i]
-    img.src="../../images/education/"+name+".webp"
-    label.append(radio,img);byId("covers").append(label)
-  }
   login.onsubmit=e=>{
     e.preventDefault()
     const email=login.elements.email.value.trim(),password=login.elements.password.value
@@ -384,6 +385,8 @@
     if(loadingDetails){lookup.textContent="Please wait for the video details before publishing.";lookup.scrollIntoView({block:"center"});return}
     if(custom.value.trim()){addTopic();if(custom.value.trim())return}
     const values = Object.fromEntries(new FormData(editor))
+    values.cover=rows.find(r=>r.id===editing)?.cover||"breath"
+    values.autoThumbnail=true
     values.categories=selectedTopics()
     values.topic=values.categories[0]
     if(!values.topic){topicStatus("Select at least one category.");topics.querySelector("input").focus();return}
@@ -392,7 +395,6 @@
     const thumbnail=values.thumbnailFile; delete values.thumbnailFile
     run(async()=>{
       if(!values.title.trim())throw Error("Enter a video title.")
-      if(values.series.trim()&&!values.series_order)throw Error("Choose a position in the series.")
       if(thumbnail?.size){if(thumbnail.size>2*1024*1024||!["image/jpeg","image/png","image/webp"].includes(thumbnail.type))throw Error("Choose a JPG, PNG or WebP under 2 MB.");const upload=await call("upload-thumbnail",{type:thumbnail.type});const uploaded=await fetch(upload.url,{method:"PUT",headers:{"Content-Type":thumbnail.type,"x-upsert":"false"},body:thumbnail});if(!uploaded.ok)throw Error("Thumbnail upload failed.");values.thumbnail=upload.path}
       if(editing) values.id=editing
       else if(values.kind==="youtube") values.source=youtubeId(values.link)

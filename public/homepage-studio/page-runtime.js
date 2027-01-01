@@ -140,7 +140,8 @@ function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
       result.textContent=clips.length?(matches.length?matches.length+(matches.length===1?' video':' videos'):'No videos match your search.'):'Join our WhatsApp group for new videos and wellness tips.';
       grid.replaceChildren(...matches.slice(0,limit).map(c=>{
         const card=el('article'), b=button('','edu-card',()=>play(c)), cover=el('span','edu-cover'), img=el('img'), icon=el('span','edu-play','▶'), caption=el('span','edu-caption');
-        img.src=/^[a-f0-9-]{36}\.(jpg|png|webp)$/.test(c.thumbnail||'')?storage+c.thumbnail:base+'/images/education/'+(['breath','listen','tea','walk','color','evening'].includes(c.cover)?c.cover:'breath')+'.webp';
+        img.src=/^[a-f0-9-]{36}\.(jpg|png|webp)$/.test(c.thumbnail||'')?storage+c.thumbnail:
+          c.kind==='youtube' && /^[A-Za-z0-9_-]{11}$/.test(c.source)?'https://i.ytimg.com/vi/'+c.source+'/hqdefault.jpg':base+'/images/education/'+(['breath','listen','tea','walk','color','evening'].includes(c.cover)?c.cover:'breath')+'.webp';
         img.alt='';img.loading='lazy';img.width=720;img.height=405;icon.setAttribute('aria-hidden','true');cover.append(img,icon);if(c.series)caption.append(el('span','edu-lesson',c.series+' · '+c.series_order));
         caption.append(el('span','',cats(c).join(' · ')),el('strong','',c.title),doc.createTextNode(c.description||''));b.setAttribute('aria-label','Play '+c.title);b.append(cover,caption);card.append(b);return card;
       }));

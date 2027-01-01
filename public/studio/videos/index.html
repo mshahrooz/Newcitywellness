@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Video Studio · New City Wellness</title>
 <script defer src="../publisher-config.js"></script>
-<script defer src="manager.js?v=6"></script>
+<script defer src="manager.js?v=7"></script>
 <style>
 *{box-sizing:border-box}
 body{background:#faf7ef;color:#173b2a;margin:0;font:16px/1.55 system-ui,sans-serif}
@@ -18,8 +18,7 @@ nav,article,.row{display:flex;align-items:center;gap:12px;justify-content:space-
 section{background:white;padding:clamp(18px,4vw,35px);border:1px solid #d9ded3;border-radius:18px;margin:14px 0}
 #login{max-width:490px}
 #workspace nav{justify-content:flex-start;gap:12px 22px;font-weight:600}
-.series-field,.story label{flex:1;min-width:0}
-.series-field{min-width:min(245px,100%)}
+.story label{flex:1;min-width:0}
 #editor small{margin-bottom:14px}
 input[type="checkbox"]{width:auto;display:inline;margin:12px 4px}
 .story{display:flex;align-items:center;gap:6px}
@@ -33,17 +32,12 @@ button:disabled{opacity:.6;cursor:wait}
 button.secondary{color:#153a2b;background:#e9efe6;padding:10px 17px}
 :focus-visible{outline:3px solid #bb8647;outline-offset:3px}
 fieldset{border:0;margin:0;padding:0}
-#covers{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:12px 0 20px}
-#covers input{position:absolute;opacity:0;width:1px;height:1px}
-#covers img{width:100%;border-radius:9px;display:block;cursor:pointer}
-#covers input:checked+img{outline:3px solid #17432c;outline-offset:3px}
-#covers input:focus-visible+img{box-shadow:0 0 0 7px #dab76c}
 article{padding:15px 0;border-top:1px solid #e2e6de}
 article div{flex:1;min-width:160px;overflow-wrap:anywhere}
 small{display:block;color:#506453}
 #status:not(:empty){background:#fff3cd;padding:14px;border-radius:10px;position:sticky;top:8px;z-index:2}
 [hidden]{display:none!important}
-@media(max-width:560px){#covers{grid-template-columns:repeat(3,1fr)}article div{flex-basis:100%}h1{font-size:2rem}}
+@media(max-width:560px){article div{flex-basis:100%}h1{font-size:2rem}}
 .tabs{padding:5px;background:#e6ecdf;border-radius:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px!important}
 .tabs button{color:#244534;background:transparent;border-radius:12px;padding:12px 4px}
 .tabs [aria-pressed=true]{background:#173d30;color:white}
@@ -84,6 +78,7 @@ textarea{resize:vertical}
 #custom-topic{flex:1;min-width:110px;margin:0}
 #topic-status{margin-top:6px}
 #lookup:empty{display:none}
+#preview{display:block;width:min(100%,320px);aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:8px 0 14px}
 </style>
 </head>
 <body>
@@ -123,13 +118,9 @@ textarea{resize:vertical}
 <div class="row"><input id="custom-topic" aria-label="New category" maxlength="40" placeholder="New category"><button class="secondary" id="add-topic" type="button">+ Add</button></div>
 <small id="topic-status" role="status"></small>
 </fieldset>
-<div class="row">
-<label class="series-field">Series (optional)<input name="series" list="series-names" maxlength="80" placeholder="Select or create a series"></label>
-<datalist id="series-names"></datalist>
-<label>Position in series<input name="series_order" type="number" min="1" max="999" step="1" placeholder="1"></label>
-</div>
-<small>For Ba Duan Jin, use the same series name and positions 1 through 8. Select the series in Videos to reorder lessons.</small>
-<fieldset><legend>Cover image</legend><label><input type="checkbox" name="autoThumbnail" checked> Use YouTube thumbnail when available</label><label>Upload optional thumbnail (JPG, PNG or WebP; max 2 MB)<input name="thumbnailFile" type="file" accept="image/jpeg,image/png,image/webp"></label><div id="covers"></div></fieldset>
+<fieldset><legend>Thumbnail</legend>
+<img id="preview" hidden alt="Video thumbnail preview">
+<label>Upload optional thumbnail (JPG, PNG or WebP; max 2 MB)<input name="thumbnailFile" type="file" accept="image/jpeg,image/png,image/webp"></label></fieldset>
 <p id="notice">Publishing makes the video public. Only share recordings you have permission to publish. For larger videos, use a YouTube link.</p>
 <div class="row"><button id="save">Publish video</button><button type="button" id="cancel" class="secondary" hidden>Cancel edit</button></div>
 </form>
