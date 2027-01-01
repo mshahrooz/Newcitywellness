@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Video Studio · New City Wellness</title>
 <script defer src="../publisher-config.js"></script>
-<script defer src="manager.js?v=5"></script>
+<script defer src="manager.js?v=6"></script>
 <style>
 *{box-sizing:border-box}
 body{background:#faf7ef;color:#173b2a;margin:0;font:16px/1.55 system-ui,sans-serif}
@@ -26,8 +26,8 @@ input[type="checkbox"]{width:auto;display:inline;margin:12px 4px}
 button.move{min-width:44px;padding:10px;font-size:18px}
 #featured,#library,#editor{scroll-margin-top:78px}
 label,legend{display:block;font-weight:600;font-size:.92rem}
-input,button,select{font:inherit;color:inherit}
-input,select{display:block;width:100%;margin:6px 0 16px;padding:11px;border:1px solid #a2b3a8;background:#fffefa;border-radius:9px;font-size:16px}
+textarea,input,button,select{font:inherit;color:inherit}
+textarea,input,select{display:block;width:100%;margin:6px 0 16px;padding:11px;border:1px solid #a2b3a8;background:#fffefa;border-radius:9px;font-size:16px}
 button{background:#153a2b;color:white;border:0;padding:12px 21px;border-radius:30px;font-size:.94rem;cursor:pointer;font-weight:600}
 button:disabled{opacity:.6;cursor:wait}
 button.secondary{color:#153a2b;background:#e9efe6;padding:10px 17px}
@@ -75,6 +75,15 @@ small{display:block;color:#506453}
  .entry button.secondary,.savebar button{padding:8px;font-size:14px}
  .tabs button{font-size:13px}.savebar strong{flex-basis:100%}
 }
+textarea{resize:vertical}
+#categories{min-width:0;margin-bottom:8px}
+#topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:8px;margin:8px 0}
+#topics label{display:flex;align-items:center;gap:8px;cursor:pointer;padding:9px 12px;border-radius:10px;border:1px solid #d9ded3;overflow-wrap:anywhere;font-weight:500}
+#topics label:has(:checked){background:#eaf3ea;border-color:#507860}
+#topics input{margin:0;width:18px;height:18px;accent-color:#153a2b;flex:none}
+#custom-topic{flex:1;min-width:110px;margin:0}
+#topic-status{margin-top:6px}
+#lookup:empty{display:none}
 </style>
 </head>
 <body>
@@ -100,21 +109,26 @@ small{display:block;color:#506453}
 <section id="compose" hidden>
 <h2 id="heading">Add a video</h2>
 <form id="editor">
+<div id="media">
+<label>Video source<select name="kind"><option value="youtube">YouTube link</option><option value="mp4">Upload an MP4</option></select></label>
+<label id="upload">Choose a saved video · MP4 up to 25 MB<input type="file" name="file" accept="video/mp4,.mp4" required></label>
+<label id="youtube" hidden>YouTube video or Short<input type="url" name="link" placeholder="https://youtu.be/…"></label>
+<small role="status" id="lookup"></small>
+</div>
 <label>Video title<input name="title" required maxlength="95"></label>
-<label>Categories · separate multiple names with commas<input required name="topic" list="topics" maxlength="320" placeholder="Qigong & Movement, Breathing Exercises"></label>
-<datalist id="topics"></datalist>
-<label>Short description (optional)<input name="description" maxlength="220"></label>
+<label>Short description (optional)<textarea name="description" rows="3" maxlength="220"></textarea></label>
+<fieldset id="categories">
+<legend>Categories · select up to 8</legend>
+<div id="topics"></div>
+<div class="row"><input id="custom-topic" aria-label="New category" maxlength="40" placeholder="New category"><button class="secondary" id="add-topic" type="button">+ Add</button></div>
+<small id="topic-status" role="status"></small>
+</fieldset>
 <div class="row">
 <label class="series-field">Series (optional)<input name="series" list="series-names" maxlength="80" placeholder="Select or create a series"></label>
 <datalist id="series-names"></datalist>
 <label>Position in series<input name="series_order" type="number" min="1" max="999" step="1" placeholder="1"></label>
 </div>
 <small>For Ba Duan Jin, use the same series name and positions 1 through 8. Select the series in Videos to reorder lessons.</small>
-<div id="media">
-<label>Video source<select name="kind"><option value="youtube">YouTube link</option><option value="mp4">Upload an MP4</option></select></label>
-<label id="upload">Choose a saved video · MP4 up to 25 MB<input type="file" name="file" accept="video/mp4,.mp4" required></label>
-<label id="youtube" hidden>YouTube video or Short<input type="url" name="link" placeholder="https://youtu.be/…"></label>
-</div>
 <fieldset><legend>Cover image</legend><label><input type="checkbox" name="autoThumbnail" checked> Use YouTube thumbnail when available</label><label>Upload optional thumbnail (JPG, PNG or WebP; max 2 MB)<input name="thumbnailFile" type="file" accept="image/jpeg,image/png,image/webp"></label><div id="covers"></div></fieldset>
 <p id="notice">Publishing makes the video public. Only share recordings you have permission to publish. For larger videos, use a YouTube link.</p>
 <div class="row"><button id="save">Publish video</button><button type="button" id="cancel" class="secondary" hidden>Cancel edit</button></div>

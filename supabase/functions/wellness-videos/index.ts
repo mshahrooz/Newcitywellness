@@ -13,6 +13,39 @@ const bucket = "wellness-videos"
 const covers = ["breath", "listen", "tea", "walk", "color", "evening"]
 const clean = (value: unknown) => typeof value === "string" ? value.trim().replace(/\s+/g, " ") : ""
 
+// Read only public preview fields from a fixed YouTube URL, never a supplied host.
+async function youtubeDetails(id: string) {
+  const watch="https://www.youtube.com/watch?v="+id
+  const signal=AbortSignal.timeout(9000)
+  const fallback=fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent(watch),{signal})
+    .then(async res=>res.ok?clean((await res.json()).title):"").catch(()=>"")
+  let title="",description=""
+  try {
+    const res=await fetch(watch,{signal:AbortSignal.timeout(6500),headers:{"Accept-Language":"en"}})
+    if(res.ok && res.body){
+      const reader=res.body.pipeThrough(new TextDecoderStream()).getReader()
+      let html=""
+      try{
+        while(html.length<1500000){
+          const {done,value}=await reader.read()
+          if(done)break
+          html+=value
+          if(html.includes("</head>") || /<meta property="og:description"[^>]*>/.test(html))break
+        }
+      }finally{reader.cancel().catch(()=>{})}
+      const entities:Record<string,string>={amp:"&",quot:'"',lt:"<",gt:">",apos:"'",nbsp:" "}
+      const decode=(s:string)=>clean(s.replace(/&(amp|quot|lt|gt|apos|nbsp|#\d+|#x[\da-f]+);/gi,(_,code:string)=>{
+        if(code[0]!=="#")return entities[code.toLowerCase()]
+        const n=code[1].toLowerCase()==="x"?parseInt(code.slice(2),16):Number(code.slice(1))
+        return n<=0x10ffff?String.fromCodePoint(n):""
+      }))
+      title=decode(html.match(/<meta property="og:title" content="([^"]*)"/i)?.[1]||"")
+      description=decode(html.match(/<meta property="og:description" content="([^"]*)"/i)?.[1]||"")
+    }
+  }catch{/* oEmbed can still supply a title. */}
+  return {title:title||await fallback,description}
+}
+
 Deno.serve(async req => {
   if (req.headers.has("origin") && req.headers.get("origin") !== origin) return new Response(null,{status:403})
   if (req.method === "OPTIONS") return new Response(null,{headers})
@@ -29,6 +62,11 @@ Deno.serve(async req => {
       return reply({error:"A Studio publisher account is required."},403)
 
     const body = await req.json()
+    if(body.action==="youtube-details"){
+      const source=clean(body.source)
+      if(!/^[A-Za-z0-9_-]{11}$/.test(source))return reply({error:"Invalid YouTube video ID."},400)
+      return reply(await youtubeDetails(source))
+    }
     const videos = () => db.from("wellness_videos")
     const files = db.storage.from(bucket)
     if (body.action === "featured") {

@@ -13,12 +13,12 @@
   async function run(operation) {
     if (busy || dragging) return
     busy = true
-    document.querySelectorAll("button, input, select").forEach(el=>el.disabled=true)
+    document.querySelectorAll("button, input, select, textarea").forEach(el=>el.disabled=true)
     try { await operation() }
     catch(error) {tell(error.message || "Please try again.")}
     finally {
       busy = false
-      document.querySelectorAll("button, input, select").forEach(el=>el.disabled=false)
+      document.querySelectorAll("button, input, select, textarea").forEach(el=>el.disabled=false)
     }
   }
   async function call(action, values={}) {
@@ -31,7 +31,78 @@
     if (!res.ok) throw Error(result.error || "Unable to complete the request. Refresh the library.")
     return result
   }
+  const topics=byId("topics"), custom=byId("custom-topic")
+  const defaults=["Qigong & Movement","Breathing Exercises","Acupressure & Self-Care","Chinese Medicine Education","Nutrition & Lifestyle","Mindfulness & Personal Growth"]
+  const rowTopics=row=>row.categories?.length?row.categories:[row.topic]
+  const selectedTopics=()=>Array.from(topics.querySelectorAll(":checked"),c=>c.value)
+  function topicStatus(message=""){
+    byId("topic-status").textContent=message || selectedTopics().length+" of 8 selected"
+  }
+  function renderTopics(selected=[]){
+    const names=new Set([...selected,...defaults,...rows.flatMap(rowTopics)])
+    topics.replaceChildren()
+    for(const name of names){
+      if(!name)continue
+      const label=document.createElement("label"),input=document.createElement("input")
+      input.type="checkbox";input.value=name;input.checked=selected.includes(name)
+      label.append(input,name);topics.append(label)
+    }
+    topicStatus()
+  }
+  topics.onchange=e=>{
+    if(selectedTopics().length>8){e.target.checked=false;topicStatus("Uncheck a category before selecting another.")}
+    else topicStatus()
+  }
+  function addTopic(){
+    const name=custom.value.trim().replace(/\s+/g," ")
+    if(!name || name.includes(",")){custom.focus();topicStatus("Enter one category name at a time.");return}
+    const match=Array.from(topics.querySelectorAll("input")).find(c=>c.value.toLowerCase()===name.toLowerCase())
+    if(match?.checked || selectedTopics().length<8){
+      if(match){match.checked=true;topicStatus()}
+      else renderTopics([...selectedTopics(),name])
+      custom.value=""
+      custom.focus()
+    }else topicStatus("Uncheck a category before adding another.")
+  }
+  byId("add-topic").onclick=addTopic
+  custom.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addTopic()}}
+  let lookupTimer,lookupVersion=0,loadingDetails=false
+  const imported=new Map()
+  const lookup=byId("lookup")
+  function clearLookup(){
+    clearTimeout(lookupTimer);lookupVersion++;loadingDetails=false
+    for(const [field,value] of imported)if(field.value===value)field.value=""
+    imported.clear();lookup.textContent=""
+  }
+  fields.link.oninput=()=>{
+    clearLookup()
+    const version=lookupVersion
+    if(!fields.link.value)return
+    let source
+    try{source=youtubeId(fields.link.value)}catch{lookup.textContent="Paste a full YouTube video or Shorts link.";return}
+    loadingDetails=true
+    lookup.textContent="Getting video details…"
+    lookupTimer=setTimeout(async()=>{
+      let data
+      try{data=await call("youtube-details",{source})}catch{data={}}
+      if(version!==lookupVersion)return
+      loadingDetails=false
+      const notes=[]
+      for(const name of ["title","description"]){
+        const field=fields.namedItem(name)
+        if(field.value)continue
+        const text=data[name]?.trim()
+        if(!text){notes.push("No "+name+" available. Enter it manually.");continue}
+        const short=text.length>field.maxLength
+        field.value=short?text.slice(0,field.maxLength-1).replace(/[\uD800-\uDBFF]$/,"").trimEnd()+"…":text
+        imported.set(field,field.value)
+        if(short || /(?:\.\.\.|…)$/.test(text))notes.push("Review the shortened "+name+".")
+      }
+      lookup.textContent=notes.join(" ")||"Review the video details below before publishing."
+    },300)
+  }
   function updateSource() {
+    clearLookup()
     const mp4 = fields.kind.value==="mp4"
     byId("media").hidden = Boolean(editing)
     byId("youtube").hidden = mp4
@@ -44,7 +115,9 @@
   function reset() {
     byId("new-video").textContent="+ Add video"
     editing = null
+    clearLookup()
     editor.reset()
+    renderTopics()
     byId("notice").hidden = false
     byId("cancel").hidden = true
     byId("heading").textContent="Add a video"
@@ -56,8 +129,8 @@
     reset()
     editing = row.id
     pane("compose");byId("new-video").textContent="Edit video"
-    for (const name of ["title","topic","description","cover"]) fields.namedItem(name).value=row[name]
-    fields.topic.value=(row.categories?.length?row.categories:[row.topic]).join(", ")
+    for (const name of ["title","description","cover"]) fields.namedItem(name).value=row[name]
+    renderTopics(rowTopics(row))
     fields.series.value=row.series||""
     fields.series_order.value=row.series_order||""
     seriesFields()
@@ -244,7 +317,7 @@
   }
   async function refresh(message="", refreshStories=false) {
     rows=(await call("list")).videos
-    byId("topics").replaceChildren(...Array.from(new Set(["Qigong & Movement","Breathing Exercises","Acupressure & Self-Care","Chinese Medicine Education","Nutrition & Lifestyle","Mindfulness & Personal Growth",...rows.flatMap(r=>r.categories?.length?r.categories:[r.topic])]),t=>new Option(t,t)))
+    renderTopics(selectedTopics())
     byId("series-names").replaceChildren(...Array.from(new Set(["Ba Duan Jin",...rows.map(r=>r.series).filter(Boolean)]),s=>new Option(s,s)))
     scope.replaceChildren(new Option("All videos",""),...Array.from(new Set(rows.map(r=>r.series).filter(Boolean)),s=>new Option(s,s)))
     scope.value=activeScope
@@ -308,14 +381,18 @@
   editor.onsubmit=e=>{
     e.preventDefault()
     if(changed()){tell("Save or reset the video order first.");return}
+    if(loadingDetails){lookup.textContent="Please wait for the video details before publishing.";lookup.scrollIntoView({block:"center"});return}
+    if(custom.value.trim()){addTopic();if(custom.value.trim())return}
     const values = Object.fromEntries(new FormData(editor))
+    values.categories=selectedTopics()
+    values.topic=values.categories[0]
+    if(!values.topic){topicStatus("Select at least one category.");topics.querySelector("input").focus();return}
     const file=values.file
     delete values.file
     const thumbnail=values.thumbnailFile; delete values.thumbnailFile
     run(async()=>{
-      if(!values.topic.trim() || !values.title.trim())throw Error("Enter a title and a folder.")
+      if(!values.title.trim())throw Error("Enter a video title.")
       if(values.series.trim()&&!values.series_order)throw Error("Choose a position in the series.")
-      values.categories=[...new Set(values.topic.split(",").map(t=>t.trim()).filter(Boolean))];values.topic=values.categories[0]
       if(thumbnail?.size){if(thumbnail.size>2*1024*1024||!["image/jpeg","image/png","image/webp"].includes(thumbnail.type))throw Error("Choose a JPG, PNG or WebP under 2 MB.");const upload=await call("upload-thumbnail",{type:thumbnail.type});const uploaded=await fetch(upload.url,{method:"PUT",headers:{"Content-Type":thumbnail.type,"x-upsert":"false"},body:thumbnail});if(!uploaded.ok)throw Error("Thumbnail upload failed.");values.thumbnail=upload.path}
       if(editing) values.id=editing
       else if(values.kind==="youtube") values.source=youtubeId(values.link)
