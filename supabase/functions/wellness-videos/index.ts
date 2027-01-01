@@ -43,6 +43,18 @@ Deno.serve(async req => {
       if(error)throw error
       return reply({ids})
     }
+    if (body.action === "reorder") {
+      const valid = (ids: unknown) => Array.isArray(ids) && ids.length>0 &&
+        ids.every(id=>typeof id==="string" && id.length<=128) && new Set(ids).size===ids.length
+      if (!valid(body.ids) || !valid(body.previous) || typeof body.series!=="string")
+        return reply({error:"Invalid video order."},400)
+      const {data,error}=await db.rpc("order_wellness_videos",{
+        scope_name:clean(body.series)||null, previous_ids:body.previous, ordered_ids:body.ids
+      })
+      if(error)throw error
+      if(!data)return reply({error:"The library changed. Reset your order and refresh before trying again."},409)
+      return reply({ok:true})
+    }
     if (body.action === "swap") {
       const {data,error}=await db.rpc("swap_wellness_videos", {
         first_id: clean(body.id), second_id: clean(body.other), series_name: clean(body.series),
@@ -53,7 +65,7 @@ Deno.serve(async req => {
       return reply({ok:true})
     }
     if (body.action === "list") {
-      const {data,error} = await videos().select("*").order("created_at",{ascending:false})
+      const {data,error} = await videos().select("*").order("display_order",{ascending:true,nullsFirst:true}).order("created_at",{ascending:false}).order("id")
       if (error) throw error
       return reply({videos:data})
     }

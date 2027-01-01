@@ -135,6 +135,7 @@ function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
     function render(){
       const words=(search?.value||'').toLowerCase().trim().split(/\s+/);
       const matches=clips.filter(c=>(!series||c.series===series)&&(!topic||cats(c).includes(topic))&&words.every(w=>[cats(c).join(' '),c.series,c.series_order,c.title,c.description,c.transcript].join(' ').toLowerCase().includes(w)));
+      if(series)matches.sort((a,b)=>a.series_order-b.series_order);
       folders.replaceChildren(...['',...new Set(clips.flatMap(cats))].map(t=>{const b=button(t||'All videos','',()=>{topic=t;series=seriesMenu.value='';limit=9;render()});b.setAttribute('aria-pressed',String(topic===t));b.append(el('small','',String(t?clips.filter(c=>cats(c).includes(t)).length:clips.length)));return b}));
       result.textContent=clips.length?(matches.length?matches.length+(matches.length===1?' video':' videos'):'No videos match your search.'):'Join our WhatsApp group for new videos and wellness tips.';
       grid.replaceChildren(...matches.slice(0,limit).map(c=>{
@@ -148,16 +149,8 @@ function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
     async function loadVideos(){
       result.textContent='Loading videos…';
       try{
-        const response=await win.fetch(project+'/rest/v1/wellness_videos?select=*&visible=eq.true&order=created_at.desc',{headers:{apikey:token},signal:controller.signal,cache:'no-store'});
+        const response=await win.fetch(project+'/rest/v1/wellness_videos?select=*&visible=eq.true&order=display_order.asc.nullsfirst,created_at.desc,id.asc',{headers:{apikey:token},signal:controller.signal,cache:'no-store'});
         if(!response.ok)throw Error();clips=await response.json();if(controller.signal.aborted)return;
-        // Keep each series together where its newest addition appears.
-        const groups=new Map();
-        for(const c of clips){
-          const key=c.series||c;
-          if(!groups.has(key))groups.set(key,[]);
-          groups.get(key).push(c);
-        }
-        clips=[...groups.values()].flatMap(group=>group.sort((a,b)=>a.series_order-b.series_order));
         const names=[...new Set(clips.map(c=>c.series).filter(Boolean))];
         seriesMenu.hidden=!names.length;
         seriesMenu.replaceChildren(new win.Option('All series',''),...names.map(name=>new win.Option(name,name)));

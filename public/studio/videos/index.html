@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Video Studio · New City Wellness</title>
 <script defer src="../publisher-config.js"></script>
-<script defer src="manager.js?v=4"></script>
+<script defer src="manager.js?v=5"></script>
 <style>
 *{box-sizing:border-box}
 body{background:#faf7ef;color:#173b2a;margin:0;font:16px/1.55 system-ui,sans-serif}
@@ -44,16 +44,47 @@ small{display:block;color:#506453}
 #status:not(:empty){background:#fff3cd;padding:14px;border-radius:10px;position:sticky;top:8px;z-index:2}
 [hidden]{display:none!important}
 @media(max-width:560px){#covers{grid-template-columns:repeat(3,1fr)}article div{flex-basis:100%}h1{font-size:2rem}}
+.tabs{padding:5px;background:#e6ecdf;border-radius:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px!important}
+.tabs button{color:#244534;background:transparent;border-radius:12px;padding:12px 4px}
+.tabs [aria-pressed=true]{background:#173d30;color:white}
+#workspace section{box-shadow:0 6px 28px #143b2c08}
+#library{margin:0}
+#counts{font-weight:600;color:#537161}
+#status:not(:empty){top:0;z-index:5;margin:8px 0}
+#list,#review-options{margin-top:18px}
+.entry{display:flex;gap:12px;align-items:center;flex-wrap:nowrap;border:1px solid #dce4d9;border-radius:14px;padding:14px 10px;margin:9px 0;background:white}
+.entry .info{min-width:0;flex:1;overflow-wrap:anywhere}
+.entry img{width:88px;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.entry .grip{cursor:grab;touch-action:none;user-select:none;font:700 21px system-ui;color:#466352;background:#eff4ed;border-radius:10px;min-width:38px;height:56px;padding:0}
+.grip span{display:block;font:600 12px system-ui}
+.entry .actions{display:flex;flex:none;gap:4px;min-width:0}
+.entry button.secondary{padding:9px 12px;min-width:40px;min-height:42px}
+.entry select{margin:3px 0 6px;max-width:100%;padding:8px}
+.entry .badge{display:inline-block;padding:2px 8px;border-radius:8px;font:600 12px/1.5 system-ui;background:#dff1e6;color:#165538}
+.entry .off{background:#f4eddf;color:#735129}
+.entry.target{border-color:#ae8340;box-shadow:0 0 0 2px #cfad6e}
+.entry.lifted{opacity:.45}
+.ghost{position:fixed;pointer-events:none;z-index:100;background:#153a2b;color:white;border-radius:12px;padding:12px 18px;box-shadow:0 8px 25px #102a2444;max-width:76vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.savebar{position:sticky;bottom:6px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;background:#f9f7ee;gap:8px;padding:12px;border-radius:14px;border:1px solid #ded9c4}
+.savebar strong{margin-right:auto}
+#editor #media{margin-top:18px}
+@media(max-width:680px){
+ main{padding:14px 10px 50px}section{padding:14px 10px}
+ .entry{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px}
+ .entry img{display:none}.entry .actions{grid-column:2;flex-wrap:wrap}
+ .entry button.secondary,.savebar button{padding:8px;font-size:14px}
+ .tabs button{font-size:13px}.savebar strong{flex-basis:100%}
+}
 </style>
 </head>
 <body>
 <main>
 <nav><a href="../">← Page Studio</a><a href="../../wellness-education/" target="_blank" rel="noopener">View video library ↗</a><button class="secondary" id="logout" hidden>Sign out</button></nav>
-<h1>Wellness Videos &amp; Featured Testimonials</h1>
+<h1>Wellness Studio</h1>
 <p role="status" id="status"></p>
 <section id="login">
-<h2>Video Studio</h2>
-<p>Use your Page Studio publisher account to manage videos and folders.</p>
+<h2>Publisher sign in</h2>
+<p>Use your Page Studio publisher account to manage videos and featured testimonials.</p>
 <form id="signin">
 <label>Email<input name="email" required type="email" autocomplete="username"></label>
 <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
@@ -61,8 +92,12 @@ small{display:block;color:#506453}
 </form>
 </section>
 <div id="workspace" hidden>
-<nav><a href="#editor">Add video</a><a href="#library">Library</a><a href="#featured">Homepage testimonials</a></nav>
-<section>
+<nav class="tabs" aria-label="Manage content">
+<button data-pane="videos" aria-pressed="true">Videos</button>
+<button data-pane="featured" aria-pressed="false">Testimonials</button>
+<button data-pane="compose" aria-pressed="false" id="new-video">+ Add video</button>
+</nav>
+<section id="compose" hidden>
 <h2 id="heading">Add a video</h2>
 <form id="editor">
 <label>Video title<input name="title" required maxlength="95"></label>
@@ -74,7 +109,7 @@ small{display:block;color:#506453}
 <datalist id="series-names"></datalist>
 <label>Position in series<input name="series_order" type="number" min="1" max="999" step="1" placeholder="1"></label>
 </div>
-<small>For Ba Duan Jin, use the same series name and positions 1 through 8. Use the arrows in the library to change the order.</small>
+<small>For Ba Duan Jin, use the same series name and positions 1 through 8. Select the series in Videos to reorder lessons.</small>
 <div id="media">
 <label>Video source<select name="kind"><option value="youtube">YouTube link</option><option value="mp4">Upload an MP4</option></select></label>
 <label id="upload">Choose a saved video · MP4 up to 25 MB<input type="file" name="file" accept="video/mp4,.mp4" required></label>
@@ -85,12 +120,16 @@ small{display:block;color:#506453}
 <div class="row"><button id="save">Publish video</button><button type="button" id="cancel" class="secondary" hidden>Cancel edit</button></div>
 </form>
 </section>
-<section><div class="row"><h2 id="library">Library</h2><button class="secondary" id="refresh">Refresh</button></div>
-<p>Hide a video to remove its listing. Direct file links remain public. Folders with no visible videos disappear automatically.</p>
-<div id="list"></div></section>
-<section id="featured"><h2>Homepage featured testimonials</h2>
-<p>Choose five different patient stories, then use the arrows to change their order. Edit the stories on the Testimonials page in Page Studio.</p>
-<div id="review-options"></div><button id="save-featured" type="button" disabled>Save featured testimonials</button>
+<section id="videos"><div class="row"><h2 id="library">Video library</h2><button class="secondary" id="refresh">Refresh</button></div>
+<p id="counts"></p>
+<label>Arrange videos in<select id="scope"></select></label>
+<p id="instructions"></p>
+<small>Drag the dotted handles or use the arrows. Hidden videos stay off the page. Direct file links remain public.</small>
+<div id="list"></div>
+<div class="savebar" id="video-actions" hidden><strong>Order changed</strong><button class="secondary" id="reset-order">Reset</button><button id="save-order">Save order</button></div></section>
+<section id="featured" hidden><h2>Homepage featured testimonials</h2>
+<p>Choose five stories. Drag to reorder or select a replacement. The first three appear together on desktop.</p>
+<div id="review-options"></div><div class="savebar"><button class="secondary" id="reset-stories">Reset</button><button id="save-featured" type="button" disabled>Save testimonials</button></div>
 </section>
 </div>
 </main>
