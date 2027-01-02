@@ -33,7 +33,7 @@ For a lesson, paste its YouTube URL and enter the title, description and categor
 
 ## Optional Google connection
 
-The clinic-reviews function makes no Google requests without configuration. Set credentials only in the Supabase project's Edge Function secrets. Never put them in the repository, public Studio settings or browser code.
+The clinic-reviews function makes no Google requests without configuration. Use Studio → Google reviews to connect the verified clinic through OAuth and Supabase Vault. Manual Edge Function secrets are also supported. Never put them in the repository, public Studio settings or browser code.
 
 - For the rating and count, set `NCW_PLACES_KEY` for a billing-enabled Google Cloud project. Restrict the server key to Places API (New). The function requests only rating and userRatingCount for the clinic. The database permits up to 900 Places calls per Pacific calendar month across the site. Other usage on the same billing account can affect fees.
 - For full reviews, use the clinic's [approved Business Profile API project](https://developers.google.com/my-business/content/prereqs) and verified location. An authorized profile manager must grant offline OAuth access with the business.manage scope. Set `NCW_GBP_CLIENT_ID`, `NCW_GBP_CLIENT_SECRET`, `NCW_GBP_REFRESH_TOKEN` and `NCW_GBP_LOCATION` (format `accounts/123/locations/456`). The function uses only the read endpoint. Business Profile alone can supply both summary and reviews.

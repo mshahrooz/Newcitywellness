@@ -43,9 +43,16 @@ async function places(): Promise<Summary | null> {
   return summary(data.rating,data.userRatingCount)
 }
 async function profile(full: boolean): Promise<Feed | null> {
-  const location=secret("NCW_GBP_LOCATION")
-  const client_id=secret("NCW_GBP_CLIENT_ID"), client_secret=secret("NCW_GBP_CLIENT_SECRET")
-  const refresh_token=secret("NCW_GBP_REFRESH_TOKEN")
+  let location=secret("NCW_GBP_LOCATION")
+  let client_id=secret("NCW_GBP_CLIENT_ID"), client_secret=secret("NCW_GBP_CLIENT_SECRET")
+  let refresh_token=secret("NCW_GBP_REFRESH_TOKEN")
+  const service=secret("SUPABASE_SERVICE_ROLE_KEY")
+  if(service){
+    const connection=await request(secret("SUPABASE_URL")+"/rest/v1/rpc/read_clinic_google_connection",{
+      method:"POST",headers:{apikey:service,Authorization:"Bearer "+service,"Content-Type":"application/json"},body:"{}"
+    }).catch(()=>null)
+    if(connection)({location,client_id,client_secret,refresh_token}=connection)
+  }
   if (!/^accounts\/[0-9]+\/locations\/[0-9]+$/.test(location) || !client_id || !client_secret || !refresh_token) return null
   const token=await request("https://oauth2.googleapis.com/token", {
     method:"POST", body:new URLSearchParams({client_id,client_secret,refresh_token,grant_type:"refresh_token"})

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://wiwujlfmqqirswhbvvyy.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Google reviews · New City Wellness Studio</title>
+<script defer src="../publisher-config.js"></script>
+<script defer src="connect.js?v=1"></script>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.55 system-ui,sans-serif;color:#173b2a;background:#faf7ef;margin:0}
+main{width:min(680px,94%);margin:5vh auto}
+section{background:white;border:1px solid #d9ded3;padding:clamp(18px,5vw,36px);border-radius:20px;margin:18px 0}
+h1,h2{font:normal 2.2rem/1.12 Georgia,serif;letter-spacing:-.03em;margin:0 0 12px}
+h2{font-size:1.55rem;margin-top:20px}
+a,summary{color:#184c35;font-weight:600;cursor:pointer}
+label{font-weight:600}input,code{display:block;padding:12px;margin:6px 0 16px;width:100%;border:1px solid #bac7bc;background:#fffefa;border-radius:10px;overflow-wrap:anywhere}
+code{user-select:all}button,input{font:inherit}
+button,#authorize{display:inline-block;border:0;border-radius:32px;background:#153a2b;color:white;padding:12px 22px;font-weight:600;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.55}small{display:block;margin:14px 0;color:#51695b}
+#message:not(:empty){padding:14px;border-radius:12px;background:#edf4eb}
+li+li{margin-top:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<a href="../">← Studio</a>
+<section>
+<h1>Google reviews</h1>
+<p id="message" role="status" aria-live="polite"></p>
+<div id="intro" hidden>
+<p>Connect New City Acupuncture &amp; Wellness Center to refresh its rating, review count and newest reviews when visitors open the site.</p>
+<details><summary>Prepare your approved Google Cloud project</summary>
+<ol>
+<li>In the approved project, enable <a href="https://console.cloud.google.com/apis/library/mybusiness.googleapis.com" target="_blank" rel="noopener">Google My Business</a>, <a href="https://console.cloud.google.com/apis/library/mybusinessaccountmanagement.googleapis.com" target="_blank" rel="noopener">Account Management</a> and <a href="https://console.cloud.google.com/apis/library/mybusinessbusinessinformation.googleapis.com" target="_blank" rel="noopener">Business Information</a>.</li>
+<li>In <a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener">Google Auth Platform</a>, configure branding, support email and audience. For an external app in Testing, add the clinic manager as a test user. Testing access may expire after seven days. For ongoing access, complete Google's applicable production requirements.</li>
+<li>Under <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener">Clients</a>, create a <strong>Web application</strong>. Add this exact authorized redirect URI, including the final slash.
+<code>https://mshahrooz.github.io/Newcitywellness/studio/google-reviews/</code></li>
+<li>Download the client JSON when you create it. Keep it private. Select it below after signing in to Studio.</li>
+</ol></details>
+<form id="login">
+<h2>Sign in to Studio</h2>
+<label>Studio email<input type="email" autocomplete="username" required id="email"></label>
+<label>Studio password<input type="password" autocomplete="current-password" required id="password"></label>
+<button>Continue</button>
+</form>
+<div id="client" hidden>
+<h2>Connect the clinic</h2>
+<label>Google OAuth web client JSON<input id="file" type="file" accept=".json,application/json"></label>
+<small>Use a client you created in your approved project. Studio sends the credentials to the clinic’s server for encrypted storage only after Google authorization. Keep this tab open.</small>
+<a id="authorize" hidden target="_blank" rel="noopener noreferrer">Continue with Google ↗</a>
+<p>Choose the clinic owner or manager account. Google requests business management permission. This integration only reads profile and review data. A successful connection replaces any previous one.</p>
+</div>
+</div>
+<a id="done" hidden href="../../testimonials/">View testimonials →</a>
+</section></main></body></html>

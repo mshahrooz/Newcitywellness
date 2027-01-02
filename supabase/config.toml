@@ -9,3 +9,6 @@ verify_jwt = true
 # Anonymous read-only endpoint with a project publishable key and fixed Google location.
 [functions.clinic-reviews]
 verify_jwt = false
+
+[functions.connect-clinic-reviews]
+verify_jwt = true
