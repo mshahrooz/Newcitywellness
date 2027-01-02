@@ -253,6 +253,7 @@ function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
 
   const form = doc.querySelector('form.contact-page-form');
   if (form && !preview) {
+    let previous, inquiryId;
     const button = form.querySelector('button[type=submit]');
     const message = form.querySelector('[role=status]');
     const notify = (text, state) => {
@@ -279,27 +280,36 @@ function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
       button.disabled = true;
       form.setAttribute('aria-busy', 'true');
       notify('Sending your message…', 'sending');
-      const abort = new win.AbortController();
-      const timeout = win.setTimeout(() => abort.abort(), 25000);
+      const fingerprint=JSON.stringify(payload);
+      if(previous!==fingerprint){previous=fingerprint;inquiryId=win.crypto.randomUUID();}
+      // Independent receipts. FormSubmit activation or outages never block the clinic inbox.
+      const send=async (url,options,confirm)=>{
+        const abort=new win.AbortController();
+        const timer=win.setTimeout(()=>abort.abort(),16000);
+        try{
+          const res=await win.fetch(url,{...options,method:'POST',signal:abort.signal,keepalive:true,
+            credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'});
+          if(!res.ok||!confirm(await res.json()))throw Error('Unconfirmed');
+        }finally{win.clearTimeout(timer);}
+      };
       try {
-        const response = await win.fetch('https://formsubmit.co/ajax/newcitywellness@gmail.com', {
-          method: 'POST', headers: { Accept: 'application/json' },
-          body: new win.URLSearchParams(payload), signal: abort.signal,
-          credentials: 'omit', referrerPolicy: 'strict-origin-when-cross-origin',
-        });
-        const result = await response.json();
-        if (/activat|confirm your email/i.test(result.message || '')) {
-          notify('The clinic needs to activate this form. Please call 845-579-2428 or use the email link above.', 'error');
-        } else if (response.ok && String(result.success) === 'true') {
-          form.reset();
-          win.dataLayer?.push({event:'contact_form_success'});
-          if (['newcitywellness.com','www.newcitywellness.com'].includes(win.location.hostname))(function(){ win.dataLayer?.push(arguments); })('event','contact_form_success',{send_to:'G-0SWB66EGWM'});
-          notify('Thank you. Your message has been submitted. We’ll reply to your email address.', 'success');
-        } else { throw new Error('Submission was not confirmed'); }
+        await Promise.any([
+          send('https://wiwujlfmqqirswhbvvyy.supabase.co/functions/v1/contact-inbox',{
+            headers:{'Content-Type':'application/json',apikey:'sb_publishable_p3fPRgdxoULE3ul161X9kQ_UMC0R_za'},
+            body:JSON.stringify({action:'submit',id:inquiryId,name:payload.name,email,phone:payload.phone,message:payload.message,_honey:''})
+          },result=>result.saved===true),
+          send('https://formsubmit.co/ajax/newcitywellness@gmail.com',{
+            headers:{Accept:'application/json'},body:new win.URLSearchParams(payload)
+          },result=>String(result.success)==='true'&&!/activat|confirm your email/i.test(result.message||''))
+        ]);
+        previous=null;
+        form.reset();
+        win.dataLayer?.push({event:'contact_form_success'});
+        if (['newcitywellness.com','www.newcitywellness.com'].includes(win.location.hostname))(function(){ win.dataLayer?.push(arguments); })('event','contact_form_success',{send_to:'G-0SWB66EGWM'});
+        notify('Thank you. Your message has been submitted. We’ll reply to your email address.', 'success');
       } catch {
         notify('We couldn’t confirm delivery. Your message is still here. Please try again or call 845-579-2428.', 'error');
       } finally {
-        win.clearTimeout(timeout);
         button.disabled = false;
         form.removeAttribute('aria-busy');
       }

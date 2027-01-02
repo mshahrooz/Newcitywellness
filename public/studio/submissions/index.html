@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://wiwujlfmqqirswhbvvyy.supabase.co; form-action 'none'; base-uri 'none'">
+<title>Form submissions · New City Wellness Studio</title>
+<link rel="stylesheet" href="inbox.css"><script defer src="../publisher-config.js"></script><script defer src="inbox.js"></script>
+</head><body><main>
+<nav><a href="../">← Studio</a><span>New City Wellness</span><button class="light" id="logout" hidden>Sign out</button></nav>
+<section id="login"><small>Private workspace</small><h1>Form submissions</h1>
+<p>Sign in with your Studio publisher account to review general inquiries.</p>
+<form id="signin"><label>Email<input type="email" required autocomplete="username" name="email"></label>
+<label>Password<input type="password" required autocomplete="current-password" name="password"></label>
+<button>Sign in</button></form></section>
+<p id="notice" role="status"></p>
+<div id="inbox" hidden>
+<header><div><small>Contact form</small><h1>Form submissions</h1></div>
+<div class="row"><button class="light" id="refresh">Refresh</button><button id="csv">Export CSV ↓</button></div></header>
+<div class="stats"><div>Total<strong id="total">—</strong></div><div>New<strong id="fresh">—</strong></div><div>Open<strong id="open">—</strong></div><div>Closed<strong id="closed">—</strong></div></div>
+<section>
+<div class="row"><label class="search">Search inquiries<input id="search" type="search" maxlength="100" placeholder="Name, email, phone or message"></label>
+<label>Status<select id="filter"><option value="">All statuses</option><option>New</option><option>Reviewed</option><option>Replied</option><option>Closed</option></select></label></div>
+<div class="entry labels"><span>Received · New York</span><span>Contact</span><span>Message</span><span>Status</span></div>
+<div id="entries"></div>
+<footer><span id="range" role="status"></span><div class="row"><button id="prev" class="light">Previous</button><button id="next" class="light">Next</button></div></footer>
+</section>
+<p class="hint">Saved independently of FormSubmit email delivery. Open an inquiry to reply, change its status or add private notes. CSV exports include all matching entries and notes.</p>
+</div>
+<dialog id="record" aria-labelledby="who"><form id="edit">
+<header><small>General inquiry</small><button type="button" class="light" id="close">Close ×</button></header>
+<h2 id="who"></h2><p id="when"></p><div class="row"><a id="email"></a><a id="phone"></a></div>
+<p id="message"></p>
+<label>Processing status<select id="status"><option>New</option><option>Reviewed</option><option>Replied</option><option>Closed</option></select></label>
+<label>Private notes<textarea id="notes" rows="4" maxlength="3000" placeholder="Follow-up reminders for staff"></textarea></label>
+<p class="hint">Keep medical, insurance and payment details out of this inbox. Status changes do not send emails.</p>
+<p id="problem" role="alert"></p><div class="row"><button>Save changes</button><a id="reply">Reply by email ↗</a></div>
+</form></dialog>
+</main></body></html>

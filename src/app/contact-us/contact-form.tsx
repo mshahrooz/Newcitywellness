@@ -2,7 +2,7 @@
 export function ContactForm() {
   return (
     <form className="contact-page-form" method="post" aria-describedby="contact-form-note">
-      <p id="contact-form-note">For general questions only. Please leave out medical, insurance and payment details.</p>
+      <p id="contact-form-note">General inquiries are saved in the clinic’s private inbox and sent through FormSubmit for email delivery. Please leave out medical, insurance and payment details.</p>
       <div className="contact-page-fields">
         <label>First name<input name="firstName" autoComplete="given-name" maxLength={80} /></label>
         <label>Last name<input name="lastName" autoComplete="family-name" maxLength={80} /></label>

@@ -12,3 +12,7 @@ verify_jwt = false
 
 [functions.connect-clinic-reviews]
 verify_jwt = true
+
+# Public contact intake. All reads and edits require a verified Studio publisher.
+[functions.contact-inbox]
+verify_jwt = false
