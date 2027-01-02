@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Video Studio · New City Wellness</title>
+<title>Wellness Studio · New City Wellness</title>
 <script defer src="../publisher-config.js"></script>
-<script defer src="manager.js?v=7"></script>
+<script defer src="manager.js?v=8"></script>
 <style>
 *{box-sizing:border-box}
 body{background:#faf7ef;color:#173b2a;margin:0;font:16px/1.55 system-ui,sans-serif}
@@ -38,7 +38,7 @@ small{display:block;color:#506453}
 #status:not(:empty){background:#fff3cd;padding:14px;border-radius:10px;position:sticky;top:8px;z-index:2}
 [hidden]{display:none!important}
 @media(max-width:560px){article div{flex-basis:100%}h1{font-size:2rem}}
-.tabs{padding:5px;background:#e6ecdf;border-radius:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px!important}
+.tabs{padding:5px;background:#e6ecdf;border-radius:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:3px!important}
 .tabs button{color:#244534;background:transparent;border-radius:12px;padding:12px 4px}
 .tabs [aria-pressed=true]{background:#173d30;color:white}
 #workspace section{box-shadow:0 6px 28px #143b2c08}
@@ -67,7 +67,7 @@ small{display:block;color:#506453}
  .entry{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px}
  .entry img{display:none}.entry .actions{grid-column:2;flex-wrap:wrap}
  .entry button.secondary,.savebar button{padding:8px;font-size:14px}
- .tabs button{font-size:13px}.savebar strong{flex-basis:100%}
+ .tabs{grid-template-columns:1fr 1fr}.tabs button{font-size:13px}.savebar strong{flex-basis:100%}
 }
 textarea{resize:vertical}
 #categories{min-width:0;margin-bottom:8px}
@@ -79,6 +79,29 @@ textarea{resize:vertical}
 #topic-status{margin-top:6px}
 #lookup:empty{display:none}
 #preview{display:block;width:min(100%,320px);aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:8px 0 14px}
+#display fieldset{min-width:0;margin:16px 0;padding-top:12px;border-top:1px solid #d9ded3}
+#display legend{padding-right:12px;color:#476652;font-size:1rem}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:0 16px}
+#display input{accent-color:#153a2b}
+#display .google-feed{background:#faf7ef;padding:14px;border-radius:14px;margin:12px auto}
+#display .reviews-grid{display:grid;gap:12px;align-items:start}
+#display .reviews-grid[data-tone=white] .reviews-card{background:white}
+#display .reviews-grid[data-tone=sage] .reviews-card{background:#edf3ea}
+#display .reviews-grid[data-spacing=compact] .reviews-card{padding:14px}
+#display .reviews-grid[data-spacing=roomy] .reviews-card{padding:30px}
+#display .reviews-card{display:block;background:#fffdf6;border:1px solid #dedbca;border-radius:16px;padding:20px;overflow-wrap:anywhere}
+#display .reviews-card-header,#display figcaption{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#display h3{margin:0;font:1.35rem Georgia,serif}
+#display .reviews-card-header span{color:#896221}
+#display figure,#display blockquote{margin:0}
+#display blockquote p{white-space:pre-wrap;font-size:.94rem}
+#display figcaption{border-top:1px solid #d9ded3;padding-top:10px;font-size:.84rem}
+#display .reviews-more,#display .eyebrow{text-align:center;margin:14px 0}
+#display .eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em}
+#display .savebar{z-index:1;flex-wrap:wrap;gap:8px}
+#display .google-feed.phone{max-width:375px}
+#display .google-feed.wide{width:min(1260px,94vw);position:relative;left:50%;transform:translateX(-50%);box-shadow:0 6px 30px #193c301a}
+@media(max-width:900px){#display .google-feed.wide{width:100%}}
 </style>
 </head>
 <body>
@@ -88,7 +111,7 @@ textarea{resize:vertical}
 <p role="status" id="status"></p>
 <section id="login">
 <h2>Publisher sign in</h2>
-<p>Use your Page Studio publisher account to manage videos and featured testimonials.</p>
+<p>Use your Page Studio publisher account to manage videos, testimonials and review settings.</p>
 <form id="signin">
 <label>Email<input name="email" required type="email" autocomplete="username"></label>
 <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
@@ -99,6 +122,7 @@ textarea{resize:vertical}
 <nav class="tabs" aria-label="Manage content">
 <button data-pane="videos" aria-pressed="true">Videos</button>
 <button data-pane="featured" aria-pressed="false">Testimonials</button>
+<button data-pane="display" aria-pressed="false">Review settings</button>
 <button data-pane="compose" aria-pressed="false" id="new-video">+ Add video</button>
 </nav>
 <section id="compose" hidden>
@@ -132,6 +156,21 @@ textarea{resize:vertical}
 <small>Drag the dotted handles or use the arrows. Hidden videos stay off the page. Direct file links remain public.</small>
 <div id="list"></div>
 <div class="savebar" id="video-actions" hidden><strong>Order changed</strong><button class="secondary" id="reset-order">Reset</button><button id="save-order">Save order</button></div></section>
+<section id="display" hidden>
+<div class="row"><h2>Google review settings</h2><a href="../../testimonials/#google-reviews" target="_blank" rel="noopener">View live page ↗</a></div>
+<p>Customize the Google feed on Testimonials. The homepage stories and sitewide rating stay separate.</p>
+<div class="row"><span id="feed-state" role="status"></span><button class="secondary" id="reload-feed">Reload settings</button></div>
+<div id="settings-body" hidden>
+<form id="display-form">
+<fieldset><legend>Layout &amp; order</legend><div id="arrangement" class="options"></div></fieldset>
+<fieldset><legend>Review cards</legend><div id="appearance" class="options"></div></fieldset>
+<fieldset><legend>Browsing</legend><div id="browsing" class="options"></div><div class="options" id="switches"></div></fieldset>
+</form>
+<div class="savebar"><button id="commit-feed">Save settings</button><button class="secondary" id="undo-feed">Undo changes</button><button class="secondary" id="defaults-feed">Use defaults</button><small id="feed-feedback" role="status"></small></div>
+<div class="row"><h3>Preview</h3><button id="phone" class="secondary" aria-pressed="false">Phone width</button></div>
+<p id="feed-empty"></p>
+<div class="google-feed wide" id="sample" hidden><div class="eyebrow"></div><div class="reviews-grid"></div><div class="reviews-more"></div></div>
+</div></section>
 <section id="featured" hidden><h2>Homepage featured testimonials</h2>
 <p>Choose five stories. Drag to reorder or select a replacement. The first three appear together on desktop.</p>
 <div id="review-options"></div><div class="savebar"><button class="secondary" id="reset-stories">Reset</button><button id="save-featured" type="button" disabled>Save testimonials</button></div>

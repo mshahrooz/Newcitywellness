@@ -212,35 +212,9 @@ function enableStudioPageBehavior(doc, editing = () => false, preview = false) {
         if(open)open.textContent='Google Maps ↗';
       });
       if(!feed || !reviews?.length)return;
-      const grid=feed.querySelector('.reviews-grid'), load=feed.querySelector('button'), status=feed.querySelector('[role=status]');
-      if(!grid || !load || !status)return;
-      const make=(tag,text)=>{const el=doc.createElement(tag);if(text)el.textContent=text;return el};
-      let displayed=0;
-      function append(){
-        for(const r of reviews.slice(displayed,displayed+3)){
-          const card=make('article'), title=make('div'), stars=make('span','★'.repeat(r.rating)+'☆'.repeat(5-r.rating));
-          card.className='reviews-card';title.className='reviews-card-header';
-          stars.setAttribute('aria-label',r.rating+' out of 5 stars');
-          title.append(make('h3',r.name),stars);
-          const body=make('figure'), caption=make('figcaption');
-          if(r.comment){
-            const quote=make('blockquote');quote.setAttribute('dir','auto');quote.append(make('p',r.comment));body.append(quote);
-          }
-          const date=make('time',new Date(r.created).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/New_York'}));
-          date.dateTime=r.created;caption.append(date,make('small','Google Maps'));
-          body.append(caption);card.append(title,body);grid.append(card);
-          displayed++;
-        }
-        status.textContent='Showing '+displayed+' of '+reviews.length+' reviews';
-        load.hidden=displayed>=reviews.length;
-      }
-      on(load,'click',()=>{
-        const first=displayed;
-        append();
-        const item=grid.children[first];item.tabIndex=-1;item.focus({preventScroll:true});
-        item.scrollIntoView({block:'nearest'});
-      });
-      append();feed.hidden=false;
+      const {render,readSettings}=await import('./review-display.js?v=1');
+      const options=await readSettings().catch(()=>({settings:{}}));
+      if(!controller.signal.aborted)render(feed,reviews,options.settings,controller.signal);
     }catch{/* The clinic's summary and direct Maps link remain available offline. */}
   })();
 

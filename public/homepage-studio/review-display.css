@@ -1,0 +1,13 @@
+.google-feed .gr-tools{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0}
+.google-feed .gr-tools:empty,.google-feed [hidden]{display:none!important}
+.google-feed .gr-tools :is(button,select,input),.google-feed .gr-button{width:auto;max-width:100%;margin:0;background:white;color:#173b2a;border:1px solid #b4c3b6;border-radius:24px;font:600 15px/1.4 system-ui;padding:11px 18px;cursor:pointer}
+.google-feed .gr-tools input{cursor:text;font-size:16px}
+.google-feed .gr-tools button:disabled{opacity:.45;cursor:default}
+.google-feed .gr-tools button:hover:not(:disabled){background:#173b2a;color:white}
+.google-feed blockquote .gr-button{border:0;padding:8px 0;background:transparent;text-decoration:underline}
+.google-feed .reviews-grid[data-tone=white] .reviews-card{background:#fff}
+.google-feed .reviews-grid[data-tone=sage] .reviews-card{background:#edf3ea}
+.google-feed .reviews-grid[data-spacing=compact] .reviews-card{padding:14px}
+.google-feed .reviews-grid[data-spacing=roomy] .reviews-card{padding:clamp(22px,3vw,38px)}
+.google-feed .reviews-grid .reviews-card-header{flex-wrap:wrap}
+.google-feed .reviews-grid .reviews-card-header h3{min-width:0}

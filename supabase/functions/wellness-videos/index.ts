@@ -67,6 +67,28 @@ Deno.serve(async req => {
       if(!/^[A-Za-z0-9_-]{11}$/.test(source))return reply({error:"Invalid YouTube video ID."},400)
       return reply(await youtubeDetails(source))
     }
+    if(body.action==="save-review-display"){
+      const input=body.settings
+      const choices:Record<string,(string|boolean|number)[]>={
+        layout:["grid","list","carousel"],sort:["new","old","high","low","long"],
+        columns:[2,3,4],initial:[3,4,6,8,9,12],batch:[3,4,6,8,9,12],
+        tone:["cream","white","sage"],spacing:["compact","regular","roomy"],
+        length:[0,160,320,500],date:["full","month","none"],
+        visible:[true,false],count:[true,false],visitorSort:[true,false],search:[true,false],
+        paging:["more","pages","all"]
+      }
+      const settings:Record<string,unknown>={}
+      for(const [key,options] of Object.entries(choices)){
+        if(!options.includes(input?.[key]))return reply({error:"Invalid review setting: "+key},400)
+        settings[key]=input[key]
+      }
+      if(typeof body.revision!=="string"||!/^[a-f0-9-]{36}$/.test(body.revision))return reply({error:"Refresh the settings."},400)
+      const {data,error}=await db.from("wellness_review_display").update({settings,revision:crypto.randomUUID()})
+        .eq("id","google").eq("revision",body.revision).select("settings,revision").maybeSingle()
+      if(error)throw error
+      if(!data)return reply({error:"Another publisher changed these settings. Reload settings before saving."},409)
+      return reply(data)
+    }
     const videos = () => db.from("wellness_videos")
     const files = db.storage.from(bucket)
     if (body.action === "featured") {

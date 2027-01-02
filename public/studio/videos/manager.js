@@ -8,17 +8,18 @@
   const show = signed => {
     byId("workspace").hidden = byId("logout").hidden = !signed
     byId("login").hidden = signed
-    if (!signed) {featured=[];original=[];activeScope="";byId("video-actions").hidden=true;pane("videos");session = ""; rows = []; byId("list").replaceChildren(); byId("review-options").replaceChildren(); reset()}
+    if (!signed) {displaySettings?.clear();featured=[];original=[];activeScope="";byId("video-actions").hidden=true;pane("videos");session = ""; rows = []; byId("list").replaceChildren(); byId("review-options").replaceChildren(); reset()}
   }
   async function run(operation) {
     if (busy || dragging) return
     busy = true
-    document.querySelectorAll("button, input, select, textarea").forEach(el=>el.disabled=true)
+    const locked=Array.from(document.querySelectorAll("button:enabled, input:enabled, select:enabled, textarea:enabled"))
+    locked.forEach(el=>el.disabled=true)
     try { await operation() }
     catch(error) {tell(error.message || "Please try again.")}
     finally {
       busy = false
-      document.querySelectorAll("button, input, select, textarea").forEach(el=>el.disabled=false)
+      locked.forEach(el=>el.disabled=false)
     }
   }
   async function call(action, values={}) {
@@ -179,6 +180,7 @@
   const changed=()=>!byId("video-actions").hidden
   const selected=()=>Array.from(stories.querySelectorAll("select"),s=>s.value)
   const storyDirty=()=>featured.length && selected().join()!==featured.join()
+  let displaySettings
   function pane(id){
     for(const b of document.querySelectorAll("[data-pane]")){
       const active=b.dataset.pane===id
@@ -186,10 +188,17 @@
       byId(b.dataset.pane).hidden=!active
     }
     tell("")
+    if(id==="display")run(async()=>{
+      if(!displaySettings){
+        const module=await import("./settings.js?v=1")
+        displaySettings=module.setup({call,run,url,key})
+      }
+      await displaySettings.open()
+    })
   }
   document.querySelectorAll("[data-pane]").forEach(b=>b.onclick=()=>pane(b.dataset.pane))
   window.addEventListener("beforeunload",e=>{
-    if(changed()||storyDirty()){e.preventDefault();e.returnValue=""}
+    if(changed()||storyDirty()||displaySettings?.dirty()){e.preventDefault();e.returnValue=""}
   })
   function renumber(box){
     Array.from(box.children).forEach((row,i)=>{
@@ -342,6 +351,7 @@
       const options=[...doc.querySelectorAll(".reviews-card h3[id]")]
       featured=[...new Set([...selection.ids,"story-ab","story-sb","story-dg","story-pp","story-ch"])].slice(0,5)
       renderStories(options)
+      byId("save-featured").disabled=false
       byId("reset-stories").onclick=()=>{renderStories(options);tell("Selection reset.")}
       byId("save-featured").onclick=()=>run(async()=>{
         const ids=[...byId("review-options").querySelectorAll("select")].map(s=>s.value)
@@ -370,7 +380,7 @@
       if(!res.ok) throw Error("Unable to sign in. Check your publisher email and password.")
       session=(await res.json()).access_token
       try {await refresh()} catch(error){show(false);throw error}
-    })
+    }).then(()=>{if(session&&location.hash==="#review-settings")pane("display")})
   }
   byId("logout").onclick=()=>run(async()=>{
     const auth=session;show(false);login.reset();tell("Signed out of Video Studio.")
