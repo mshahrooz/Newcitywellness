@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://wiwujlfmqqirswhbvvyy.supabase.co; base-uri 'none'; form-action 'none'">
 <title>Google reviews · New City Wellness Studio</title>
 <script defer src="../publisher-config.js"></script>
-<script defer src="connect.js?v=1"></script>
+<script defer src="connect.js?v=2"></script>
 <style>
 *{box-sizing:border-box}
 body{font:16px/1.55 system-ui,sans-serif;color:#173b2a;background:#faf7ef;margin:0}
@@ -22,7 +22,19 @@ code{user-select:all}button,input{font:inherit}
 button,#authorize{display:inline-block;border:0;border-radius:32px;background:#153a2b;color:white;padding:12px 22px;font-weight:600;cursor:pointer;text-decoration:none}
 button:disabled{opacity:.55}small{display:block;margin:14px 0;color:#51695b}
 #message:not(:empty){padding:14px;border-radius:12px;background:#edf4eb}
-li+li{margin-top:10px}
+#setup{border:1px solid #d9ded3;border-radius:14px;padding:15px;background:#f9fbf7}
+#setup ol{padding:0;list-style:none;counter-reset:step;margin:0}
+#setup li{counter-increment:step;position:relative;padding:16px 0 0 36px}
+#setup li:before{content:counter(step);position:absolute;left:0;top:16px;background:#e2eadf;color:#173b2a;border-radius:50%;width:26px;line-height:26px;text-align:center;font-weight:650}
+#setup li+li{border-top:1px solid #d9ded3;margin-top:16px}
+#setup p{font-size:.94rem;margin:6px 0 0}
+#setup #project{margin:12px 0 0;font-weight:600}
+#setup code{font-size:.85rem;margin-bottom:8px}
+#copy{font-size:.9rem;padding:9px 15px;background:#e2eadf;color:#153a2b}
+#setup a{text-underline-offset:3px}
+#setup small{margin:6px 0 0}
+#shortcut{display:block;text-align:right;margin:8px 0}
+#message{scroll-margin-top:16px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -33,14 +45,25 @@ li+li{margin-top:10px}
 <p id="message" role="status" aria-live="polite"></p>
 <div id="intro" hidden>
 <p>Connect New City Acupuncture &amp; Wellness Center to refresh its rating, review count and newest reviews when visitors open the site.</p>
-<details><summary>Prepare your approved Google Cloud project</summary>
+<details id="setup"><summary>Prepare your approved Google Cloud project</summary>
+<p id="project" hidden></p>
 <ol>
-<li>In the approved project, enable <a href="https://console.cloud.google.com/apis/library/mybusiness.googleapis.com" target="_blank" rel="noopener">Google My Business</a>, <a href="https://console.cloud.google.com/apis/library/mybusinessaccountmanagement.googleapis.com" target="_blank" rel="noopener">Account Management</a> and <a href="https://console.cloud.google.com/apis/library/mybusinessbusinessinformation.googleapis.com" target="_blank" rel="noopener">Business Information</a>.</li>
-<li>In <a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener">Google Auth Platform</a>, configure branding, support email and audience. For an external app in Testing, add the clinic manager as a test user. Testing access may expire after seven days. For ongoing access, complete Google's applicable production requirements.</li>
-<li>Under <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener">Clients</a>, create a <strong>Web application</strong>. Add this exact authorized redirect URI, including the final slash.
-<code>https://mshahrooz.github.io/Newcitywellness/studio/google-reviews/</code></li>
-<li>Download the client JSON when you create it. Keep it private. Select it below after signing in to Studio.</li>
+<li><a href="https://console.cloud.google.com/flows/enableapi?apiid=mybusiness.googleapis.com,mybusinessaccountmanagement.googleapis.com,mybusinessbusinessinformation.googleapis.com" target="_blank" rel="noopener">Enable the three APIs together ↗</a>
+<p>Check the project number in Google, then select Enable. Skip any services already enabled.</p>
+<small>Individual links if needed · <a href="https://console.cloud.google.com/apis/library/mybusiness.googleapis.com" target="_blank" rel="noopener">Google My Business</a>, <a href="https://console.cloud.google.com/apis/library/mybusinessaccountmanagement.googleapis.com" target="_blank" rel="noopener">Account Management</a> and <a href="https://console.cloud.google.com/apis/library/mybusinessbusinessinformation.googleapis.com" target="_blank" rel="noopener">Business Information</a>.</small></li>
+<li><a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener">Set up Google Auth Platform ↗</a>
+<p>If prompted, choose <b>Get started</b>. Use <b>New City Wellness Studio</b> as the app name, your email for support and contact, and <b>External</b> for the audience.</p>
+<p>If the app is in Testing, add the clinic manager’s Google email under <a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener">Audience → Test users</a>.</p>
+<small>Google limits this test connection to seven days. Complete the production requirements for ongoing access.</small></li>
+<li><a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener">Create an OAuth client ↗</a>
+<p>Choose <b>Web application</b>. Under <b>Authorized redirect URIs</b>, select Add URI and paste this exact address.</p>
+<code id="redirect">https://mshahrooz.github.io/Newcitywellness/studio/google-reviews/</code>
+<button type="button" id="copy" aria-live="polite">Copy redirect URI</button>
+<p>Choose <b>Create</b>, then <b>Download JSON</b> before closing the dialog. Keep this file private.</p></li>
+<li><strong>Authorize the clinic</strong>
+<p>Sign in below with your Studio login. Select the JSON file, then continue with the Google account that manages the clinic. Leave this tab open until you see the review count.</p></li>
 </ol></details>
+<a id="shortcut" href="#login" hidden>Already have the JSON? Sign in ↓</a>
 <form id="login">
 <h2>Sign in to Studio</h2>
 <label>Studio email<input type="email" autocomplete="username" required id="email"></label>
