@@ -1898,7 +1898,12 @@ function wireBehavior(){
 function busyCanvas(value){
   for(const id of ['add','add-section','section-order','revert','preview','publish','undo','redo','page-seo'])$(id).disabled=value;
 }
+// The canvas scrolls inside an iframe, independently of the Studio toolbar.
+const mobileChrome = window.matchMedia('(max-width:768px)');
+function showStudioBars(){document.body.classList.remove('canvas-scrolled');}
+mobileChrome.addEventListener('change',showStudioBars);
 function boot(){
+  showStudioBars();
   if(baselineReady)return;
   D=frame.contentDocument;
   const expected=new URL(canvasPath(),location.href);
@@ -1944,6 +1949,28 @@ function boot(){
   D.addEventListener('load',e=>{if(e.target?.closest?.('.bs-free-layer')){refreshFreeSizes();paint();}},true);
   D.fonts?.ready.then(()=>{if(current()){refreshFreeSizes();paint();}});
   D.addEventListener('submit',e=>{e.preventDefault();},true);
+  const canvasWindow=D.defaultView;
+  let peak=0,low=0;
+  D.addEventListener('scroll',()=>{
+    if(!current()||!mobileChrome.matches)return;
+    const y=Math.max(0,canvasWindow.scrollY);
+    const hidden=document.body.classList.contains('canvas-scrolled');
+    if(!popup.hidden||switching||StudioInline.contains(D.activeElement)){
+      peak=low=y;
+      return;
+    }
+    if(hidden){
+      peak=Math.max(peak,y);
+      if(y>4&&peak-y<42)return;
+      showStudioBars();
+      low=y;
+    }else{
+      low=Math.min(low,y);
+      if(y-low<72||D.scrollingElement.scrollHeight<window.innerHeight+90)return;
+      document.body.classList.add('canvas-scrolled');
+      peak=Math.min(y,D.scrollingElement.scrollHeight-canvasWindow.innerHeight);
+    }
+  },{passive:true});
   D.addEventListener('scroll',()=>{paint();if(!popup.hidden&&now())adjustPopup(now());},{passive:true,capture:true});
   D.defaultView.addEventListener('resize',()=>{refreshFreeSizes();paint();});
   (async()=>{

@@ -169,3 +169,8 @@ body:has(#popup[data-panel=publish]:not([hidden]))::before{content:"";position:f
 }
 @media(max-width:420px){.studio-action .out-arrow{display:none}}
 @media(max-width:355px){.studio-action{white-space:normal;text-align:center}.studio-action svg{width:16px}}
+
+@media(max-width:768px){
+  body.canvas-scrolled > .studio-bar,
+  body.canvas-scrolled > #subbar{display:none}
+}
